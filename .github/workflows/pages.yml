@@ -31,6 +31,7 @@ jobs:
           trap 'kill "$server"' EXIT
           python tests/smoke.py
           python tests/presets.py
+          python tests/studio.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

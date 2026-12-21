@@ -142,3 +142,20 @@ body{background:radial-gradient(ellipse at 65% -15%,#45225d 0%,#26173d 35%,#1b10
 .vault-controls input,.vault-controls select{min-width:0;flex:1;font-size:12px}
 
 .genre-bar{display:flex;align-items:center;gap:8px;margin-top:12px}.genre-bar select{flex:1}.genre-bar span{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* Studio projects and composition tools */
+.compose-open{color:var(--accent);border-color:#ab7487}
+.cell-note{font-size:10px;font-weight:800;color:#352047;display:block;text-align:center;letter-spacing:-.4px}
+.compose-card,.project-current,.project-new{border:1px solid #62447b;border-radius:12px;background:#33204b;padding:14px;margin-bottom:13px}
+.compose-card h3,.project-new h3{margin-top:0}.compose-card .hint{margin:4px 0 12px}.compose-card .line{gap:7px}
+.compose-card .line .field-label,.sheet .line .field-label{flex:1;min-width:100px}.compose-card .field-label select,.sheet .line .field-label select{width:100%;margin-top:3px}
+.scale-notes{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.scale-notes span{background:#51346b;border:1px solid #93639b;color:#ffd4af;border-radius:7px;padding:8px 11px;font-size:13px;font-weight:650}
+.project-current{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(125deg,#583469,#37234e)}
+.project-current small{font-size:10px;letter-spacing:1px}.project-current h3{font-size:20px;color:#ffcf9f;margin:5px 0}.project-current p{color:var(--muted);font-size:12px}
+.project-badge{border-radius:999px;padding:5px 9px;background:#f9bd88;color:#321a42;font-size:11px;font-weight:650}
+.project-new>input{width:100%;margin-bottom:8px}.project-new .line select{flex:1;min-width:0}.project-list{max-height:240px;overflow:auto}
+.project-row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #5b3d71;gap:6px}
+.project-row>div{flex:1;min-width:0}.project-row b{display:block;overflow-wrap:anywhere}.project-row small{display:block;font-size:11px;margin-top:3px}
+.track-actions{margin-top:14px}.vel-list label select{width:78px;font-size:12px}.vel-list label input{min-width:48px}
+@media(max-width:440px){.quicktools{gap:5px}.quicktools .compose-open{padding:8px 6px}.bottom-info{gap:6px}.bottom-info button{font-size:12px;padding:8px 7px}.bottom-info input{width:70px}.project-new .line select{max-width:60%}.arrangement-panel>.section-head .line{gap:4px;justify-content:flex-end}.arrangement-panel>.section-head .line button{font-size:11px;padding:8px 9px}}
