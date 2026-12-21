@@ -1,4 +1,4 @@
-import {arrangement,audible,stepTime,type Catalog,type Project,type Hit,type Pad} from './model';
+import {arrangement,audible,stepTime,soundFor,type Catalog,type Project,type Hit,type Pad,type Pattern} from './model';
 const base=import.meta.env.BASE_URL;
 export const catalogURL=base+'packs/starter-01/catalog.json';
 export type PCM={rate:number;data:Float32Array[]};
@@ -16,16 +16,64 @@ export class Capture {
 }
 function master(ctx:BaseAudioContext){const gain=ctx.createGain();gain.gain.value=.56;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-8;comp.ratio.value=8;gain.connect(comp);comp.connect(ctx.destination);return {gain,comp}}
 export class Engine{
- ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; last=0; timer?:number; origin=0; scheduled:{time:number;step:number;pid:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode;
+ ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; timer?:number; scheduled:{time:number;step:number;pid:string;sectionId?:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode; activePatternId=''; private loading?:Promise<void>; private opening?:Promise<AudioContext>; private previewToken=0;
  constructor(c:Catalog){this.catalog=c}
- async unlock(){if(!this.ctx){this.ctx=new AudioContext();const m=master(this.ctx);this.bus=m.gain;if(this.ctx.audioWorklet){try{await this.ctx.audioWorklet.addModule(base+'capture-worklet.js');this.worklet=true;this.mixCapture=new Capture(this.ctx,m.comp)}catch{this.worklet=false}}}await this.ctx.resume();return this.ctx}
- async preload(){const ctx=await this.unlock();await Promise.all(Object.entries(this.catalog.assets).map(async ([id,a])=>{if(this.buffers.has(id))return;const r=await fetch(base+'packs/starter-01/'+a.path);if(!r.ok)throw new Error('Sound pack unavailable');this.buffers.set(id,await ctx.decodeAudioData(await r.arrayBuffer()))}))}
- bufferFor(ctx:BaseAudioContext,pad:Pad){const raw=this.clips.get(pad.clipId);if(!raw)return;const key=[pad.clipId,pad.start,pad.end,pad.reverse,ctx.sampleRate].join(':');let b=this.slices.get(key);if(!b){const p=slicePCM(raw,pad.start,pad.end);if(pad.reverse)p.data.forEach(x=>x.reverse());b=toBuffer(ctx,p);this.slices.set(key,b)}return b}
- trigger(ctx:BaseAudioContext,bus:AudioNode,p:Project,h:Hit,when:number,live=false){const t=p.tracks.find(t=>t.id===h.trackId);if(!t||!audible(t,p))return;const pad=h.pad===undefined?null:p.pads[h.pad];const a=this.catalog.assets[t.asset];const b=pad?this.bufferFor(ctx,pad):this.buffers.get(t.asset);if(!b)return;const src=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner(),filter=ctx.createBiquadFilter();src.buffer=b;let rate=pad?2**(pad.semitones/12):a?.bpm?p.bpm/a.bpm:h.midi!==undefined&&a?.rootMidi!==undefined?2**((h.midi-a.rootMidi)/12):1;src.playbackRate.value=rate;gain.gain.value=0;const level=t.gain*h.velocity*(pad?.gain??1),duration=b.duration/rate,fade=Math.min(.005,duration/2);gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+fade);gain.gain.setValueAtTime(level,when+duration-fade);gain.gain.linearRampToValueAtTime(0,when+duration);pan.pan.value=t.pan;filter.type='lowpass';filter.frequency.value=t.cutoff;src.connect(filter).connect(gain).connect(pan).connect(bus);if(live){this.voices.add(src);src.onended=()=>{this.voices.delete(src);src.disconnect();filter.disconnect();gain.disconnect();pan.disconnect()}}src.start(when);return src}
- async audition(id:string){const ctx=await this.unlock();this.preview?.stop();const b=this.buffers.get(id);if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=.45;s.buffer=b;s.connect(g).connect(ctx.destination);s.start();this.preview=s;s.onended=()=>{if(this.preview===s)this.preview=undefined}}}
- async pad(p:Project,i:number,midi?:number){const ctx=await this.unlock();this.trigger(ctx,this.bus!,p,{trackId:midi===undefined?'pads':'tone',step:0,velocity:.9,pad:midi===undefined?i:undefined,midi},ctx.currentTime,true)}
- start(get:()=>{p:Project;patternId:string;song:boolean},onEnd:()=>void){if(this.playing||!this.ctx)return;this.playing=true;this.step=0;this.next=this.ctx.currentTime+.08;this.scheduled=[];this.currentBpm=get().p.bpm;this.origin=this.next;const tick=()=>{if(!this.playing||!this.ctx)return;const {p,patternId,song}=get();let pat=p.patterns.find(x=>x.id===patternId)||p.patterns[0];const a=song?arrangement(p):null;const limit=a?a.steps:pat.bars*16;if(!limit){this.stop();onEnd();return}while(this.next<this.ctx.currentTime+.1){if(song&&this.step>=limit){if(this.ctx.currentTime>=this.next-.01){this.stop();onEnd()}break}if(this.step%16===0)this.currentBpm=p.bpm;const local=this.step%limit;const delta=(local%2?p.swing*.5:0)*15/this.currentBpm;const when=Math.max(this.ctx.currentTime,this.next+delta);const events=a?a.events.filter(e=>e.step===local).map(e=>e.hit):pat.hits.filter(h=>h.step===local);for(const h of events)this.trigger(this.ctx,this.bus!,p,h,when,true);this.scheduled.push({time:when,step:local,pid:pat.id});if(this.scheduled.length>64)this.scheduled.shift();this.next+=15/this.currentBpm;this.step++}};tick();this.timer=window.setInterval(tick,25)}
- playhead(){if(!this.ctx)return 0;return this.scheduled.filter(x=>x.time<=this.ctx!.currentTime).at(-1)?.step??0}
- stop(){this.playing=false;clearInterval(this.timer);for(const s of this.voices)try{s.stop()}catch{}this.voices.clear();this.scheduled=[]}
- async render(p:Project,id:string,song:boolean){const pat=p.patterns.find(x=>x.id===id)||p.patterns[0];const a=song?arrangement(p):{steps:pat.bars*16,events:pat.hits.map(h=>({hit:h,step:h.step}))};const duration=a.steps*15/p.bpm;if(duration<=0||duration>180)throw new Error('Export supports arrangements up to 3 minutes. Shorten the song or export a pattern.');const ctx=new OfflineAudioContext(2,Math.round(duration*44100),44100);const {gain}=master(ctx);for(const e of a.events)this.trigger(ctx,gain,p,e.hit,stepTime(e.step,p.bpm,p.swing));return wav(pcm(await ctx.startRendering()))}
+ async unlock(){
+  if(!this.ctx&&!this.opening)this.opening=(async()=>{const ctx=new AudioContext();this.ctx=ctx;const resume=ctx.resume();const m=master(ctx);this.bus=m.gain;if(ctx.audioWorklet){try{await ctx.audioWorklet.addModule(base+'capture-worklet.js');this.worklet=true;this.mixCapture=new Capture(ctx,m.comp)}catch{this.worklet=false}}await resume;return ctx})();
+  const ctx=await (this.opening??Promise.resolve(this.ctx!));await ctx.resume();return ctx;
+ }
+ async preload(){const ctx=await this.unlock();if(this.buffers.size===Object.keys(this.catalog.assets).length)return;if(!this.loading)this.loading=Promise.all(Object.entries(this.catalog.assets).map(async ([id,a])=>{if(this.buffers.has(id))return;const r=await fetch(base+'packs/starter-01/'+a.path);if(!r.ok)throw new Error('Sound pack unavailable');this.buffers.set(id,await ctx.decodeAudioData(await r.arrayBuffer()))})).then(()=>{}).finally(()=>{this.loading=undefined});await this.loading}
+ bufferFor(ctx:BaseAudioContext,pad:Pad){const raw=this.clips.get(pad.clipId);if(!raw)return;const key=[pad.clipId,pad.start,pad.end,pad.reverse,ctx.sampleRate].join(':');let b=this.slices.get(key);if(!b){const p=slicePCM(raw,pad.start,pad.end);if(pad.reverse)p.data.forEach(x=>x.reverse());b=toBuffer(ctx,p);if(this.slices.size>48)this.slices.clear();this.slices.set(key,b)}return b}
+ trigger(ctx:BaseAudioContext,bus:AudioNode,p:Project,h:Hit,when:number,live=false,pat?:Pattern,maxSteps?:number){
+  const t=p.tracks.find(t=>t.id===h.trackId);if(!t||!audible(t,p))return;
+  const pad=h.pad===undefined?null:p.pads[h.pad],asset=soundFor(p,pat,t.id),a=this.catalog.assets[asset];
+  const b=h.pad!==undefined?(pad?this.bufferFor(ctx,pad):undefined):this.buffers.get(asset);if(!b)return;
+  const src=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner(),filter=ctx.createBiquadFilter();src.buffer=b;
+  let rate=pad?2**(pad.semitones/12):a?.bpm?p.bpm/a.bpm:h.midi!==undefined&&a?.rootMidi!==undefined?2**((h.midi-a.rootMidi)/12):1;
+  if(pad&&h.fitSteps)rate=b.duration/(h.fitSteps*15/p.bpm);
+  if(!Number.isFinite(rate)||rate<.01||rate>100)return;
+  src.playbackRate.value=rate;gain.gain.value=0;
+  const natural=b.duration/rate,limit=maxSteps!==undefined&&(a?.kind==='loops'||h.fitSteps)?maxSteps*15/p.bpm:natural,duration=Math.min(natural,limit),fade=Math.min(.005,duration/2),level=t.gain*h.velocity*(pad?.gain??1);
+  if(duration<=0)return;
+  gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+fade);gain.gain.setValueAtTime(level,when+duration-fade);gain.gain.linearRampToValueAtTime(0,when+duration);
+  pan.pan.value=t.pan;filter.type='lowpass';filter.frequency.value=t.cutoff;src.connect(filter).connect(gain).connect(pan).connect(bus);
+  if(live)this.voices.add(src);src.onended=()=>{this.voices.delete(src);src.disconnect();filter.disconnect();gain.disconnect();pan.disconnect()};src.start(when);if(duration<natural)src.stop(when+duration);
+  return src;
+ }
+ stopPreview(){this.previewToken++;try{this.preview?.stop()}catch{}this.preview=undefined}
+ async audition(id:string){const ctx=await this.unlock();this.stopPreview();const b=this.buffers.get(id);if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=.45;s.buffer=b;s.connect(g).connect(ctx.destination);s.start();this.preview=s;s.onended=()=>{s.disconnect();g.disconnect();if(this.preview===s)this.preview=undefined}}}
+ async auditionPattern(p:Project,pat:Pattern){this.stopPreview();const token=this.previewToken,ctx=await this.unlock();const b=await this.renderBuffer({...p,normalize:false},pat.id,false,pat);if(token!==this.previewToken)return;const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start();this.preview=s;s.onended=()=>{s.disconnect();if(this.preview===s)this.preview=undefined}}
+ async pad(p:Project,i:number,midi?:number,pat?:Pattern){const ctx=await this.unlock();this.trigger(ctx,this.bus!,p,{trackId:midi===undefined?'pads':'tone',step:0,velocity:.9,pad:midi===undefined?i:undefined,midi},ctx.currentTime,true,pat)}
+ start(get:()=>{p:Project;patternId:string;song:boolean},onEnd:()=>void,fromStep=0){
+  if(this.playing||!this.ctx)return;this.stopPreview();this.playing=true;this.step=fromStep;this.next=this.ctx.currentTime+.08;this.scheduled=[];this.currentBpm=get().p.bpm;this.activePatternId=get().patternId;
+  let compiledProject:Project|undefined,compiled:ReturnType<typeof arrangement>|undefined;
+  const tick=()=>{if(!this.playing||!this.ctx)return;const {p,patternId,song}=get();if(song&&compiledProject!==p){compiled=arrangement(p);compiledProject=p}
+   if(!p.patterns.some(x=>x.id===this.activePatternId)){this.activePatternId=patternId;this.step=0}
+   const a=song?compiled:undefined;
+   while(this.next<this.ctx.currentTime+.1){
+    let pat=p.patterns.find(x=>x.id===this.activePatternId)||p.patterns[0];let limit=a?a.steps:pat.bars*16;
+    if(!limit){this.stop();onEnd();return}
+    if(this.step>=limit){if(song&&!p.songLoop){if(this.ctx.currentTime>=this.next-.01){this.stop();onEnd()}break}
+     this.step=0;if(!song){this.activePatternId=patternId;pat=p.patterns.find(x=>x.id===patternId)||p.patterns[0];limit=pat.bars*16}}
+    const local=this.step;if(local%16===0)this.currentBpm=p.bpm;
+    const delta=(local%2?p.swing*.5:0)*15/this.currentBpm,when=Math.max(this.ctx.currentTime,this.next+delta),tempoProject=p.bpm===this.currentBpm?p:{...p,bpm:this.currentBpm};
+    const section=a?.sections.find(s=>local>=s.start&&local<s.end);
+    if(a){for(const ev of a.events.filter(ev=>ev.step===local)){const pt=p.patterns.find(pt=>pt.id===ev.patternId);this.trigger(this.ctx,this.bus!,tempoProject,ev.hit,when,true,pt,ev.until-local)}}
+    else for(const h of pat.hits.filter(h=>h.step===local))this.trigger(this.ctx,this.bus!,tempoProject,h,when,true,pat,limit-local);
+    this.scheduled.push({time:when,step:local,pid:section?.patternId||pat.id,sectionId:section?.id});if(this.scheduled.length>64)this.scheduled.shift();this.next+=15/this.currentBpm;this.step++;
+   }
+  };tick();this.timer=window.setInterval(tick,25)
+ }
+ position(){return this.ctx?this.scheduled.filter(x=>x.time<=this.ctx!.currentTime).at(-1):undefined}
+ playhead(){return this.position()?.step??0}
+ stop(){this.playing=false;clearInterval(this.timer);for(const s of this.voices)try{s.stop()}catch{}this.voices.clear();this.scheduled=[];this.stopPreview()}
+ async renderBuffer(p:Project,id:string,song:boolean,override?:Pattern){
+  const pat=override||p.patterns.find(x=>x.id===id)||p.patterns[0];
+  const a=song?arrangement(p):{steps:pat.bars*16,events:pat.hits.map(h=>({hit:h,step:h.step,patternId:pat.id,until:pat.bars*16}))};
+  const duration=a.steps*15/p.bpm;if(duration<=0||duration>180)throw new Error('Export supports arrangements up to 3 minutes. Shorten the song or export a pattern.');
+  const ctx=new OfflineAudioContext(2,Math.round(duration*44100),44100);const {gain}=master(ctx);
+  for(const ev of a.events)this.trigger(ctx,gain,p,ev.hit,stepTime(ev.step,p.bpm,p.swing),false,song?p.patterns.find(x=>x.id===ev.patternId):pat,ev.until-ev.step);
+  return await ctx.startRendering();
+ }
+ async render(p:Project,id:string,song:boolean){const data=pcm(await this.renderBuffer(p,id,song));if(p.normalize){let peak=0;for(const a of data.data)for(const v of a)peak=Math.max(peak,Math.abs(v));if(peak>.0001){const gain=Math.min(4,.89/peak);for(const a of data.data)for(let i=0;i<a.length;i++)a[i]*=gain}}return wav(data)}
 }

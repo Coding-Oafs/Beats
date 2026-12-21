@@ -310,7 +310,8 @@
           "velocity": 0.9
         }
       ],
-      "suggestedLoop": "Lantern"
+      "suggestedLoop": "Lantern",
+      "genre": "Boom bap"
     },
     {
       "name": "Tide",
@@ -379,7 +380,8 @@
           "velocity": 0.9
         }
       ],
-      "suggestedLoop": "Tide"
+      "suggestedLoop": "Tide",
+      "genre": "House"
     },
     {
       "name": "Porch",
@@ -468,7 +470,8 @@
           "velocity": 0.9
         }
       ],
-      "suggestedLoop": "Porch"
+      "suggestedLoop": "Porch",
+      "genre": "Lo-fi"
     },
     {
       "name": "Relay",
@@ -557,7 +560,8 @@
           "velocity": 0.9
         }
       ],
-      "suggestedLoop": null
+      "suggestedLoop": null,
+      "genre": "Breakbeat"
     },
     {
       "name": "Bloom",
@@ -646,7 +650,8 @@
           "velocity": 0.9
         }
       ],
-      "suggestedLoop": null
+      "suggestedLoop": null,
+      "genre": "Funk"
     },
     {
       "name": "Drift",
@@ -733,6 +738,647 @@
           "asset": "Dust-rim",
           "step": 15,
           "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": null,
+      "genre": "Downtempo"
+    },
+    {
+      "name": "Dusk",
+      "bpm": 76,
+      "kit": "Dust",
+      "genre": "Trap",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Dust-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 7,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-snare",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 0,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 2,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 4,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 6,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 8,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 10,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 12,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 13,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 14,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 15,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Dust-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-open",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 11,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Circuit",
+      "bpm": 124,
+      "kit": "Glass",
+      "genre": "House",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Glass-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-clap",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-clap",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 0,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 3,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 4,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 7,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 8,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 11,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 12,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 15,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-open",
+          "step": 2,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-open",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-open",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 6,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Neon",
+      "bpm": 145,
+      "kit": "Glass",
+      "genre": "Garage",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Glass-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 13,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 1,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 3,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 6,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 7,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 9,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 11,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 14,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 15,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-open",
+          "step": 2,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-open",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 5,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 13,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Afterglow",
+      "bpm": 92,
+      "kit": "Ember",
+      "genre": "Boom bap",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Ember-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 3,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 0,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 2,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 3,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 6,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 8,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 10,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 11,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 14,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 15,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-clap",
+          "step": 12,
+          "velocity": 0.88
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Rush",
+      "bpm": 168,
+      "kit": "Glass",
+      "genre": "Drum & bass",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Glass-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 0,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 1,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 2,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 6,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 7,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 8,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 9,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 10,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 14,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 15,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Glass-open",
+          "step": 2,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-open",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 11,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Mosaic",
+      "bpm": 108,
+      "kit": "Ember",
+      "genre": "Funk",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Ember-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 3,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 9,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 11,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 0,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 2,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 5,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 6,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 8,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 10,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 13,
+          "velocity": 0.75
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 14,
+          "velocity": 0.56
+        },
+        {
+          "asset": "Ember-open",
+          "step": 7,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-open",
+          "step": 15,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 2,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 10,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 15,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Ember-clap",
+          "step": 12,
+          "velocity": 0.88
         }
       ],
       "suggestedLoop": null
