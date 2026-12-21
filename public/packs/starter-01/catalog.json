@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "assets": {
+    "Ember-kick": {
+      "path": "drums/Ember-kick.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "cd2888960a9be44d8755f8080193f545613194f00cefc552831f12a242a14fef",
+      "kit": "Ember",
+      "role": "kick"
+    },
+    "Ember-snare": {
+      "path": "drums/Ember-snare.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "68c7acf09a7f669c757eed5e55be34c7d13f519953a9020f33760be4a8b1b47a",
+      "kit": "Ember",
+      "role": "snare"
+    },
+    "Ember-hat": {
+      "path": "drums/Ember-hat.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "329253065b0d434ff2e2991882441b2e5865fb223655347a4dda6a2b30d355ef",
+      "kit": "Ember",
+      "role": "hat"
+    },
+    "Ember-open": {
+      "path": "drums/Ember-open.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "e859e7a73e85a5911fe06bddb4535202107946f60ac81bab7363077487e026ce",
+      "kit": "Ember",
+      "role": "open"
+    },
+    "Ember-clap": {
+      "path": "drums/Ember-clap.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "dfa15d7bed5370f335d7351ccd88b09dcc3128a46c16a49d5fd2f2110a93ecb4",
+      "kit": "Ember",
+      "role": "clap"
+    },
+    "Ember-rim": {
+      "path": "drums/Ember-rim.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "115cdd78b3463fe0114952a8b94c09ae43f7f3cb8a0a98a085e0b1dcef50802f",
+      "kit": "Ember",
+      "role": "rim"
+    },
+    "Glass-kick": {
+      "path": "drums/Glass-kick.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "69617209b9f278b996fb5d93311cc6ce526ee6527330a7fe0ef517ec67098a31",
+      "kit": "Glass",
+      "role": "kick"
+    },
+    "Glass-snare": {
+      "path": "drums/Glass-snare.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "cbc96d1c8221baf7297a209bdc06af4791e4164f338d4ed8ce2e334b200a802b",
+      "kit": "Glass",
+      "role": "snare"
+    },
+    "Glass-hat": {
+      "path": "drums/Glass-hat.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "1abb9e54384508b49551a048f149672e0bcf1ec92c82ff04e1e96f286dad32f8",
+      "kit": "Glass",
+      "role": "hat"
+    },
+    "Glass-open": {
+      "path": "drums/Glass-open.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "f3033f57533f07168300f4761b4d4ebb66b91db3158e0c52130e256d741b05e5",
+      "kit": "Glass",
+      "role": "open"
+    },
+    "Glass-clap": {
+      "path": "drums/Glass-clap.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "7ec9f827a1434192c249fffd91a054d784909f1f1387e6b27166995c9dc4c63c",
+      "kit": "Glass",
+      "role": "clap"
+    },
+    "Glass-rim": {
+      "path": "drums/Glass-rim.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "699cc08e811c211754e808cf94d70998fb0b656caa27a4d489fe85502d90cae6",
+      "kit": "Glass",
+      "role": "rim"
+    },
+    "Dust-kick": {
+      "path": "drums/Dust-kick.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "a84c69020414bbd7bfbf4a408d5af861f4f543aa053fa6bb33b78a8ae7adb46a",
+      "kit": "Dust",
+      "role": "kick"
+    },
+    "Dust-snare": {
+      "path": "drums/Dust-snare.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "8f79319ea080f4ca7c2882b5208d31525f17bbfdfc613c54f6672d74ad2df1aa",
+      "kit": "Dust",
+      "role": "snare"
+    },
+    "Dust-hat": {
+      "path": "drums/Dust-hat.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "d8cc9ceebcba01a37ad2a8736aeadf6c31e090166ef456dbd29dba41910d673f",
+      "kit": "Dust",
+      "role": "hat"
+    },
+    "Dust-open": {
+      "path": "drums/Dust-open.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "8d1fb1bd6847f5d867f9c071679c7ee7cf2d711d96c4de54e2a6df33871403e4",
+      "kit": "Dust",
+      "role": "open"
+    },
+    "Dust-clap": {
+      "path": "drums/Dust-clap.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "4fe7d2a25f0e77a8129063e5d756f80edfc91f17bc037b5d20b9db6214fa2d1b",
+      "kit": "Dust",
+      "role": "clap"
+    },
+    "Dust-rim": {
+      "path": "drums/Dust-rim.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "81fbf77879b9985d01441ec0226ea8bc9a1b81e85168606655ad333c6be0efdd",
+      "kit": "Dust",
+      "role": "rim"
+    },
+    "Sub": {
+      "path": "tones/Sub.wav",
+      "frames": 66150,
+      "kind": "tones",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "209be2584edb479b9b1165d3bd04db07a6d5bb037a72c29a030958a9ba83072f",
+      "rootMidi": 36
+    },
+    "Bell": {
+      "path": "tones/Bell.wav",
+      "frames": 66150,
+      "kind": "tones",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "c961e41371d5c7f88b7d5347ec301164594444ab296f1ea191da936487dae736",
+      "rootMidi": 60
+    },
+    "Reed": {
+      "path": "tones/Reed.wav",
+      "frames": 66150,
+      "kind": "tones",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "47733ab3e8aa4e39ef7c22f958f8c7a967977cde5615c39a16cf5ebe8a19c046",
+      "rootMidi": 60
+    },
+    "Velvet": {
+      "path": "tones/Velvet.wav",
+      "frames": 66150,
+      "kind": "tones",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "9a95de5e615f564e1c38ad28fa3a21c6af8dc524f42b0e5e14bde85503ccd941",
+      "rootMidi": 60
+    },
+    "Lantern": {
+      "path": "loops/Lantern.wav",
+      "frames": 235200,
+      "kind": "loops",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "48b75bbd0f79e9b68dc3af8d323380db9a19a18ded10bd95ee608af6081aa24f",
+      "bpm": 90,
+      "bars": 2,
+      "key": "A minor"
+    },
+    "Tide": {
+      "path": "loops/Tide.wav",
+      "frames": 176400,
+      "kind": "loops",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "ccf9767a085a22c57bd8678f809c088b985c5e44f47f49a4a3647717297a1572",
+      "bpm": 120,
+      "bars": 2,
+      "key": "A minor"
+    },
+    "Porch": {
+      "path": "loops/Porch.wav",
+      "frames": 252000,
+      "kind": "loops",
+      "origin": "Original synthesis via generate.py",
+      "sha256": "5c8088479b44296fd4507428bc211fd6e48c0acb8536826d537825d03ef3fa4c",
+      "bpm": 84,
+      "bars": 2,
+      "key": "A minor"
+    }
+  },
+  "patterns": [
+    {
+      "name": "Lantern",
+      "bpm": 90,
+      "kit": "Ember",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Ember-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 6,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 10,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 2,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 6,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 10,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 14,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 3,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 15,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": "Lantern"
+    },
+    {
+      "name": "Tide",
+      "bpm": 120,
+      "kit": "Glass",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Glass-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 2,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 6,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 10,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 14,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 7,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 15,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": "Tide"
+    },
+    {
+      "name": "Porch",
+      "bpm": 84,
+      "kit": "Dust",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Dust-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 3,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 9,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 11,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 2,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 5,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 6,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 10,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 13,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 14,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-snare",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-snare",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 6,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 14,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": "Porch"
+    },
+    {
+      "name": "Relay",
+      "bpm": 132,
+      "kit": "Glass",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Glass-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 7,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-kick",
+          "step": 10,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 2,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 6,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 10,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 11,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 12,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 14,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-hat",
+          "step": 15,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Glass-snare",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 3,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Glass-rim",
+          "step": 14,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Bloom",
+      "bpm": 100,
+      "kit": "Ember",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Ember-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 5,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-kick",
+          "step": 11,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 3,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 7,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 8,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 11,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-hat",
+          "step": 15,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-snare",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 2,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Ember-rim",
+          "step": 10,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": null
+    },
+    {
+      "name": "Drift",
+      "bpm": 75,
+      "kit": "Dust",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Dust-kick",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 10,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-kick",
+          "step": 13,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 0,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 2,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 6,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 7,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 8,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 10,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 12,
+          "velocity": 0.62
+        },
+        {
+          "asset": "Dust-hat",
+          "step": 14,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-snare",
+          "step": 4,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-snare",
+          "step": 12,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 5,
+          "velocity": 0.9
+        },
+        {
+          "asset": "Dust-rim",
+          "step": 15,
+          "velocity": 0.9
+        }
+      ],
+      "suggestedLoop": null
+    }
+  ]
+}

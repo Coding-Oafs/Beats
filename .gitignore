@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.beats
+test-results/
+__pycache__/
