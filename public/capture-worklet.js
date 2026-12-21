@@ -1,0 +1,5 @@
+class RollingCapture extends AudioWorkletProcessor {
+ constructor(options){super();this.n=Math.ceil(sampleRate*(options.processorOptions?.seconds||8));this.channels=options.processorOptions?.channels||2;this.ring=Array.from({length:this.channels},()=>new Float32Array(this.n));this.pos=0;this.count=0;this.port.onmessage=e=>{if(e.data.type==='clear'){this.pos=0;this.count=0;return;}if(e.data.type==='grab'){const length=Math.min(this.count,this.n);const start=(this.pos-length+this.n)%this.n;const data=this.ring.map(r=>{const a=new Float32Array(length);const first=Math.min(length,this.n-start);a.set(r.subarray(start,start+first));if(first<length)a.set(r.subarray(0,length-first),first);return a});this.port.postMessage({id:e.data.id,rate:sampleRate,data},data.map(a=>a.buffer));}}}
+ process(inputs,outputs){const input=inputs[0];if(input?.length){const n=input[0].length;for(let i=0;i<n;i++){for(let c=0;c<this.channels;c++)this.ring[c][this.pos]=(input[c]||input[0])[i];this.pos=(this.pos+1)%this.n;this.count++;}}for(const channel of outputs[0]||[])channel.fill(0);return true;}
+}
+registerProcessor('rolling-capture',RollingCapture);

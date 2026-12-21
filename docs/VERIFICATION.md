@@ -1,0 +1,5 @@
+# Verification — v0.1.0
+
+Validated in Chromium using a 390×844 mobile viewport, under /Beats/ (project subpath). The smoke test exercised the sequencer, audio playback, rolling mix capture, four-pad chop assignment, reverse, arrangement WAV with exact frame count, backup/restore, offline reload and playback. Physical iPhone and Safari checks remain open. Node tests cover the six starter patterns, timing math and invalid project validation. The pack verifier checks 25 runtime WAVs, checksums, PCM format, loop durations and event references. Production TypeScript and build pass.
+
+Known gaps versus the full design brief: pattern changes stop playback; no drag paint, gated pads, count-in, editable individual slice boundaries, or pitch-preserving time stretch. The browser must stay foregrounded for reliable recording/playback. Mix capture requires AudioWorklet. Recording and tab capture depend on the device and browser permission. No long-form background decoding; longer files are sampled via source playback. WAV exports have a 3-minute duration limit. Storage is local. Make backups.
