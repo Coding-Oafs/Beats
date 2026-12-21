@@ -8,13 +8,52 @@ export type Clip={id:string;name:string;sampleRate:number;frames:number;channels
 export type Pad={name:string;clipId:string;start:number;end:number;reverse:boolean;semitones:number;gain:number};
 export type Section={id:string;patternId:string;repeats:number;name?:string};
 export type SavedArrangement={id:string;name:string;sections:Section[];bpm:number;swing:number};
-export type Project={schemaVersion:1;title:string;id:string;bpm:number;swing:number;tracks:Track[];patterns:Pattern[];sections:Section[];pads:(Pad|null)[];clips:Clip[];favorites:string[];songLoop?:boolean;normalize?:boolean;arrangements?:SavedArrangement[]};
+export type ScaleMode='minor'|'major'|'pentatonic';
+export type MusicalKey={root:number;mode:ScaleMode};
+export type Project={schemaVersion:1;title:string;id:string;bpm:number;swing:number;tracks:Track[];patterns:Pattern[];sections:Section[];pads:(Pad|null)[];clips:Clip[];favorites:string[];songLoop?:boolean;normalize?:boolean;arrangements?:SavedArrangement[];key?:MusicalKey};
 export const uid=()=>crypto.randomUUID();
 export const roles=['kick','snare','hat','open','clap','rim'];
 export const names=['Kick','Snare','Closed hat','Open hat','Clap','Rim'];
 export const makeTrack=(id:string,name:string,asset:string,role?:string):Track=>({id,name,asset,role,gain:role==='hat'?.65:.85,pan:0,mute:false,solo:false,cutoff:20000});
 export function fromPreset(p:Preset):Project{
  const pid=uid();return {schemaVersion:1,title:p.name,id:uid(),bpm:p.bpm,swing:0,tracks:[...roles.map((r,i)=>makeTrack(r,names[i],p.kit+'-'+r,r)),makeTrack('tone','Keys','Velvet'),makeTrack('bass','Bass','Sub'),makeTrack('loop','Melody',p.suggestedLoop||''),makeTrack('pads','Sampler','')],patterns:[{id:pid,name:'Pattern A',bars:1,hits:p.events.map(e=>({trackId:e.asset.split('-').slice(1).join('-'),step:e.step,velocity:e.velocity}))}],sections:[{id:uid(),patternId:pid,repeats:4}],pads:Array(16).fill(null),clips:[],favorites:[]};
+}
+export const defaultKey:MusicalKey={root:9,mode:'minor'};
+export const scaleIntervals:Record<ScaleMode,number[]>={minor:[0,2,3,5,7,8,10],major:[0,2,4,5,7,9,11],pentatonic:[0,3,5,7,10]};
+export const scaleNote=(key:MusicalKey,octave:number,degree:number)=>12*(octave+1)+key.root+12*Math.floor(degree/scaleIntervals[key.mode].length)+scaleIntervals[key.mode][((degree%scaleIntervals[key.mode].length)+scaleIntervals[key.mode].length)%scaleIntervals[key.mode].length];
+export type PhraseStyle='laidback'|'groove'|'busy';
+export type PhraseTarget='tone'|'bass'|'both';
+// Replaces only the chosen melodic lane(s). Every generated note belongs to the chosen scale.
+export function composePhrase(pat:Pattern,key:MusicalKey,style:PhraseStyle,target:PhraseTarget,seed=0):Pattern{
+ const progression=key.mode==='major'?[0,4,5,3]:key.mode==='minor'?[0,5,2,6]:[0,3,1,4];
+ const rhythms={laidback:[0,8,12],groove:[0,3,6,10,14],busy:[0,2,4,7,8,11,13,15]};
+ const bassRhythms={laidback:[0,8],groove:[0,6,8,12],busy:[0,3,6,8,10,14]};
+ const tracks=target==='both'?['tone','bass']:[target],hits=pat.hits.filter(h=>!tracks.includes(h.trackId));
+ for(let b=0;b<pat.bars;b++){
+  const root=progression[b%progression.length], degrees=[0,2,4,2,0,4,1,2], scale=scaleIntervals[key.mode].length;
+  if(tracks.includes('tone'))rhythms[style].forEach((step,i)=>hits.push({trackId:'tone',step:b*16+step,midi:scaleNote(key,3,root+degrees[(i+seed+b)%degrees.length]),velocity:i===0?.82:.55+((i+seed)%3)*.09}));
+  if(tracks.includes('bass'))bassRhythms[style].forEach((step,i)=>hits.push({trackId:'bass',step:b*16+step,midi:scaleNote(key,1,root+(i%3===2?Math.min(4,scale-1):0)),velocity:i===0?.86:.62}));
+ }
+ return {...pat,hits};
+}
+export type DrumFill='quarters'|'eighths'|'sixteenths'|'backbeat'|'offbeat'|'syncopated';
+export function fillTrack(pat:Pattern,trackId:string,shape:DrumFill,bar?:number):Pattern{
+ const rhythms:Record<DrumFill,number[]>={quarters:[0,4,8,12],eighths:[0,2,4,6,8,10,12,14],sixteenths:Array.from({length:16},(_,i)=>i),backbeat:[4,12],offbeat:[2,6,10,14],syncopated:[0,3,7,10,14]};
+ const first=bar??0,last=bar!==undefined?bar+1:pat.bars;
+ const hits=pat.hits.filter(h=>h.trackId!==trackId||h.step<first*16||h.step>=last*16);
+ for(let b=first;b<last;b++)for(const step of rhythms[shape])hits.push({trackId,step:b*16+step,velocity:step%4===0?.9:step%2===0?.7:.52});
+ return {...pat,hits};
+}
+export type MixProfile='balanced'|'punch'|'warm'|'wide';
+export function mixProfile(p:Project,profile:MixProfile):Project {
+ const levels:Record<MixProfile,Record<string,number>>={
+  balanced:{kick:.9,snare:.76,hat:.55,open:.48,clap:.6,rim:.55,tone:.68,bass:.76,loop:.62,pads:.72},
+  punch:{kick:1.1,snare:.95,hat:.46,open:.42,clap:.77,rim:.58,tone:.58,bass:.88,loop:.58,pads:.75},
+  warm:{kick:.85,snare:.67,hat:.45,open:.36,clap:.54,rim:.55,tone:.78,bass:.83,loop:.79,pads:.72},
+  wide:{kick:.85,snare:.72,hat:.56,open:.5,clap:.65,rim:.64,tone:.69,bass:.77,loop:.75,pads:.75}
+ };
+ const spread:Record<string,number>={hat:-.24,open:.24,clap:.15,rim:-.15,tone:.22,loop:-.16};
+ return {...p,tracks:p.tracks.map(t=>({...t,gain:levels[profile][t.id]??t.gain,pan:profile==='wide'?(spread[t.id]??0)*2:profile==='balanced'||profile==='warm'?spread[t.id]??0:0,cutoff:profile==='warm'&&['hat','open','clap','rim','tone','loop'].includes(t.id)?6500:20000}))}
 }
 export function upgradeProject(p:Project):Project{return p.tracks.some(t=>t.id==='bass')?p:{...p,tracks:[...p.tracks.slice(0,-2),makeTrack('bass','Bass','Sub'),...p.tracks.slice(-2)]}}
 // Old projects inherit track defaults. Every new/copy pattern freezes its own instrument selection.
@@ -87,6 +126,7 @@ export function validateProject(p:unknown,c:Catalog):asserts p is Project{
  const finite=(x:number,a:number,b:number)=>Number.isFinite(x)&&x>=a&&x<=b;
  const distinct=(a:{id:string}[])=>a.every(x=>typeof x.id==='string'&&x.id.length>0)&&new Set(a.map(x=>x.id)).size===a.length;
  if(!distinct(q.tracks)||!distinct(q.patterns)||!distinct(q.sections)||!distinct(q.clips)||q.tracks.length>20||q.patterns.length>64||q.sections.length>128||q.clips.length>64)bad();
+ if(q.key!==undefined&&(!q.key||!Number.isInteger(q.key.root)||q.key.root<0||q.key.root>11||!Object.hasOwn(scaleIntervals,q.key.mode)))bad();
  if(q.songLoop!==undefined&&typeof q.songLoop!=='boolean'||q.normalize!==undefined&&typeof q.normalize!=='boolean')bad();
  for(const t of q.tracks)if(!finite(t.gain,0,2)||!finite(t.pan,-1,1)||!finite(t.cutoff,20,22000)||typeof t.name!=='string'||(t.asset&&!c.assets[t.asset]))bad();
  for(const clip of q.clips)if(!finite(clip.sampleRate,8000,192000)||!Number.isInteger(clip.frames)||clip.frames<1||clip.frames>clip.sampleRate*30||![1,2].includes(clip.channels)||typeof clip.name!=='string')bad();

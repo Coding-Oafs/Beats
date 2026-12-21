@@ -6,6 +6,15 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.3 — Project library and composition
+
+- **Project → New song** creates a blank studio or starts from a beat preset, automatically saving the current song separately. Duplicate the current project to try a different version, reopen a saved song, or explicitly delete a saved project. Restore a backup as a new project. The library and sample audio are local to this browser installation; they do not sync across devices. Each project backup covers that project only.
+- **Compose** selects a musical root and scale (natural minor, major, minor pentatonic). Generate editable keys and bass phrases in three rhythms, or create a separate pattern variation. Existing drums and samples remain intact. Note labels appear in the step grid; select a melodic track to change individual pitches and velocities for the selected bar. The key guides newly written notes and the playable pads, not existing notes or recorded loops.
+- Select a drum track to fill a bar or whole pattern with quarter, eighth, sixteenth, offbeat, backbeat or syncopated notes with accents. Undo any replacement. Use **Tap BPM** to set tempo by tapping several beats.
+- **Mixer** offers Balanced, Punchy drums, Warm & mellow, and Wide stereo settings; each is editable and undoable. Export a single track as a stereo WAV from the pattern or song mixer. The isolated track still goes through the master compressor, so these WAVs are not guaranteed to sum identically to the master mix.
+- Imported audio has a seek slider and ±10-second controls; play the chosen passage, then Grab source. Source recording keeps the existing rolling eight-second limit.
+- Existing projects open with the original A minor default and retain their notes and samples. Switching songs commits the current edit before changing projects.
+
 ## Quick workflow
 
 1. Tap **Presets** to filter 12 grooves by style, preview one, add it as a pattern or section, or build an editable six-section arrangement. Include bass and matching melody, and optionally match the preset BPM.
@@ -25,4 +34,4 @@ Desktop tab capture requires a shareable audio track; mobile support varies. Imp
 
 ## Checks
 
-`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs both the base smoke test and preset/arrangement workflow test in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
+`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, and local project/composition workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.

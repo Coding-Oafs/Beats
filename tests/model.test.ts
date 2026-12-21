@@ -52,3 +52,31 @@ test('saved arrangement restoration preserves previous song, tempo and shared pa
  assert.equal(restored.arrangements?.length,2);validateProject(restored,c);
  assert.equal(snapshotArrangement(restored),restored);
 });
+
+import {defaultKey,scaleIntervals,scaleNote,composePhrase,fillTrack,mixProfile,type ScaleMode} from '../src/model.ts';
+test('generated melodic phrases respect every key and scale and preserve drums and samples',()=>{
+ const p=fromPreset(c.patterns[0]),pat=resizePattern(p.patterns[0],4);
+ pat.hits.push({trackId:'pads',step:0,velocity:.8,pad:0});
+ for(const mode of ['minor','major','pentatonic'] as ScaleMode[])for(let root=0;root<12;root++){
+  const key={mode,root},q=composePhrase(pat,key,'groove','both',3);
+  assert.deepEqual(q.hits.filter(h=>!['tone','bass'].includes(h.trackId)),pat.hits);
+  assert.ok(q.hits.filter(h=>['tone','bass'].includes(h.trackId)).every(h=>scaleIntervals[mode].includes(((h.midi!-root)%12+12)%12)&&h.step<64));
+  validateProject({...p,key,patterns:[q]},c);
+ }
+ const first=composePhrase(pat,defaultKey,'busy','both'),second=composePhrase(first,defaultKey,'laidback','tone',2);
+ assert.deepEqual(first.hits.filter(h=>h.trackId==='bass'),second.hits.filter(h=>h.trackId==='bass'));
+ assert.equal(scaleNote({root:0,mode:'major'},4,7),72);
+ assert.throws(()=>validateProject({...p,key:{root:12,mode:'minor'}},c));
+});
+test('quick-fill rhythms replace only the selected track and bar',()=>{
+ const p=fromPreset(c.patterns[0]),pt=resizePattern(p.patterns[0],2),q=fillTrack(pt,'hat','offbeat',1);
+ assert.deepEqual(q.hits.filter(h=>h.trackId==='hat'&&h.step>=16).map(h=>h.step),[18,22,26,30]);
+ assert.deepEqual(q.hits.filter(h=>h.trackId!=='hat'||h.step<16),pt.hits.filter(h=>h.trackId!=='hat'||h.step<16));
+ validateProject({...p,patterns:[q]},c);
+});
+test('mix profiles do not change samples, patterns, or mute and solo choices',()=>{
+ const p=fromPreset(c.patterns[0]);p.tracks[0].solo=true;p.tracks[1].mute=true;
+ const q=mixProfile(p,'wide');assert.equal(q.patterns,p.patterns);assert.equal(q.tracks[0].solo,true);assert.equal(q.tracks[1].mute,true);
+ assert.ok(q.tracks.some(t=>t.pan!==0));assert.equal(q.tracks[0].pan,0);validateProject(q,c);
+ assert.equal(mixProfile(p,'warm').tracks.find(t=>t.id==='hat')?.cutoff,6500)
+});
