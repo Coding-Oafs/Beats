@@ -74,4 +74,6 @@ for i,(title,bpm,kit,kick,hat) in enumerate([
             for s,m in [(0,33 if b%2==0 else 29),(6,40 if b%2==0 else 31)]:add(demo,note(m,beat*1.4,'Sub'),b*16+s,.34)
         save('Lantern-demo',demo,.88,'preview')
         del assets['Lantern-demo']
+from presets import apply_presets
+patterns=apply_presets(patterns)
 Path('catalog.json').write_text(json.dumps(dict(version=1,sampleRate=R,assets=assets,patterns=patterns),indent=2)+'\n')

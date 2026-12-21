@@ -24,6 +24,7 @@ with sync_playwright() as pw:
  page.get_by_text('4 of 16 assigned').wait_for()
  page.get_by_label('Pad 1 Mix chop 1').click()
  page.get_by_role('button',name='Reverse',exact=True).click()
+ page.get_by_role('button',name='↻ Loop pad in pattern',exact=True).click()
  page.get_by_label('Stop',exact=True).click()
  page.get_by_role('button',name='Song',exact=False).first.click()
  with page.expect_download() as d:page.get_by_text('Export song · WAV').click()

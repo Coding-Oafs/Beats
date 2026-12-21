@@ -7,3 +7,5 @@ All WAVs are mono 44.1 kHz signed 16-bit PCM. Each pattern is one bar in 4/4. St
 Run python generate.py from this directory with NumPy and SciPy to rebuild, overwriting the catalog and WAVs. Run python verify.py to check. Use the shipped checksums when importing the shipped files. Regeneration can change checksums across environments.
 
 The app catalog excludes the listening demo. Regenerating will produce a preview file under preview/ that is not required for runtime.
+
+v0.2 expands the editable groove library to twelve original rhythms. `presets.py` maintains genre labels and six additional patterns using the same verified WAV assets. The app can layer a separate bass voice and matching melodic loops on the preset grooves.
