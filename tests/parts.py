@@ -48,8 +48,9 @@ with sync_playwright() as pw:
  btn('＋ Save as new pattern').click();page.get_by_label('Close',exact=True).click()
  assert page.get_by_label('Pattern',exact=True).locator('option:checked').inner_text().endswith('remix')
  page.get_by_text('Offline ready',exact=True).wait_for(state='attached',timeout=60000)
+ expect(page.locator('.studio-head .eyebrow')).to_contain_text('Saved on device',timeout=10000)
  ctx.set_offline(True);page.reload();page.get_by_label('Project title').wait_for()
- assert page.get_by_label('Tempo').input_value()=='174'
+ assert page.get_by_label('Tempo').input_value()=='174',page.get_by_label('Tempo').input_value()
  open_parts();select_part('kick');assert 'Punchy kick' in page.get_by_label('Saved part',exact=True).inner_text()
  page.get_by_label('Close',exact=True).click()
  btn('Play').click();btn('Stop').wait_for(timeout=30000);btn('Stop').click()
