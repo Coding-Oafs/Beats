@@ -26,7 +26,7 @@ export type Structure='pop'|'club'|'short';
 export function buildFromPattern(p:Project,source:Pattern,structure:Structure,locks:Locks):Project{
  if(p.patterns.length+6>64)throw Error('Need six free pattern slots. Start a new project or remove unused patterns.');
  const original=copyPattern(p,source,source.name+' hook');
- const make=(label:string,fn:(h:Hit)=>Hit|null)=>({...copyPattern(p,source,source.name+' '+label),hits:source.hits.flatMap(h=>{const locked=roles.includes(h.trackId)?locks.drums:h.trackId==='tone'?locks.keys:h.trackId==='bass'?locks.bass:locks.samples;const next=locked?{...h}:fn(h);return next?[next]:[]})});
+ const make=(label:string,fn:(h:Hit)=>Hit|null)=>({...copyPattern(p,source,source.name+' '+label),hits:source.hits.flatMap(h=>{const locked=roles.includes(h.trackId)?locks.drums:['tone','chords'].includes(h.trackId)?locks.keys:h.trackId==='bass'?locks.bass:locks.samples;const next=locked?{...h}:fn(h);return next?[next]:[]})});
  const intro=make('intro',h=>h.trackId==='bass'||h.trackId==='snare'||h.trackId==='clap'||h.trackId==='kick'&&h.step%16!==0?null:{...h,velocity:h.velocity*.66});
  const verse=make('verse',h=>h.trackId==='open'||h.trackId==='clap'||h.trackId==='tone'&&h.step%16>=8?null:{...h,velocity:h.velocity*.86});
  const bridge=make('bridge',h=>h.trackId==='kick'||h.trackId==='bass'||h.trackId==='rim'?null:{...h,velocity:h.velocity*.72});

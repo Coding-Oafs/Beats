@@ -37,6 +37,7 @@ jobs:
           python -m http.server 4173 --directory /tmp/beats-preview &
           server=$!
           trap 'kill "$server"' EXIT
+          python tests/parts.py
           python tests/smoke.py
           python tests/presets.py
           python tests/studio.py
