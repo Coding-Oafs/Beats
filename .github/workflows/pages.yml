@@ -44,6 +44,7 @@ jobs:
           python tests/expansion.py
           python tests/audio_session.py
           python tests/quick_create.py
+          python tests/parts.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

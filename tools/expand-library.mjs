@@ -2,6 +2,7 @@
 // The immutable starter WAVs/catalog remain unchanged for existing backups.
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {grooves,grooveHits,presetParts} from '../src/part-patterns.ts';
 const dir='public/packs/starter-01',out=dir+'/generated',sr=22050;
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 const c=JSON.parse(await readFile(dir+'/catalog.json','utf8'));
@@ -27,8 +28,18 @@ for(let k=0;k<toneNames.length;k++){for(let j=0;j<2;j++){const bass=j===1,id=ton
 const tempos=[76,142,132,110,104,68,112,118,90,82,150,96,135,124,93,140,108,116,102,84];
 for(let i=0;i<100;i++){const k=i%20,v=Math.floor(i/20),bpm=tempos[k]+v*2,root=(k*5+v*2)%12,mode=v%2?'major':'minor',scale=mode==='major'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10],bar=240/bpm,beat=60/bpm,name=kitNames[k]+' Loop '+(v+1),frames=Math.round(bar*2*sr);
  await asset(name,'loops',frames,t=>{const pos=t/(beat/2),step=Math.floor(pos),age=(pos-step)*beat/2,degree=[0,2,4,2,5,4,2,6,0,4,2,4,3,2,6,4][(step+v)%16],f=440*2**((48+root+scale[degree]-69)/12),env=Math.min(1,age/.012)*Math.exp(-age/(beat*.19));return .38*env*(osc(tau*f*age,(k+v)%4)+.24*Math.sin(tau*f*2*age))+.06*Math.sin(tau*f/2*t)*Math.min(1,age/.03)*Math.exp(-age/.16)},{bpm,bars:2,family:styles[k],key:{root,mode}});
- if(v<3){const kit=kitNames[k],rhythms=[[0,8,10],[4,12],[0,2,4,6,8,10,12,14],[6,14],[4,12],[3,11,15]],events=roles.flatMap((r,j)=>rhythms[j].filter((s,n)=>j<2||((s+n+k+v)%5!==0)).map((s,n)=>({asset:kit+'-'+r,step:(j===0&&n>0?(s+v*2)%16:s),velocity:j===0?.88:j===1?.76:.38+((s+k+v)%4)*.11})));
- c.patterns.push({name:kit+' '+['Essentials','Afterhours','Elevated'][v],bpm,kit,steps:16,events,suggestedLoop:name,genre:styles[k],instrument:toneNames[k]+' Keys',bassInstrument:toneNames[k]+' Bass',feel:['groove','laidback','busy'][v],key:{root,mode}})}
+ if(v<3){const kit=kitNames[k],parts=presetParts(styles[k],kit,v),groove=grooves.find(g=>g.id===parts.groove),events=grooveHits(groove,1,v).map(h=>({asset:kit+'-'+h.trackId,step:h.step,velocity:h.velocity}));
+ c.patterns.push({name:kit+' '+['Essentials','Afterhours','Elevated'][v],bpm,kit,steps:16,events,suggestedLoop:name,genre:styles[k],instrument:toneNames[k]+' Keys',bassInstrument:toneNames[k]+' Bass',feel:['groove','laidback','busy'][v],key:{root,mode},parts})}
+}
+// Additional styles use existing original instruments, but their own rhythms, tempos and harmony.
+for(const [genre,kit,keys,bass,names,bpm] of [
+ ['Drum & bass','Rift','Copper Keys','Quartz Bass',['Velocity','Night runner','Skyline'],174],
+ ['Indie','Mirror','Ivory Keys','Silk Bass',['Daybreak','Polaroid','Wide open'],126],
+ ['Bossa nova','Blue','Amber Keys','Velvet Bass',['Café','Sunlit terrace','Soft breeze'],112],
+ ['Breakbeat','Alley','Quartz Keys','Copper Bass',['Switchback','Cut & run','After the rain'],128],
+]) for(let v=0;v<3;v++){
+ const name=names[v],parts=presetParts(genre,name,v),g=grooves.find(g=>g.id===parts.groove);
+ c.patterns.push({name,bpm:bpm+[-2,0,2][v],kit,steps:16,events:grooveHits(g,1,v).map(h=>({asset:kit+'-'+h.trackId,step:h.step,velocity:h.velocity})),genre,instrument:keys,bassInstrument:bass,feel:['groove','laidback','busy'][v],key:{root:[0,5,9][v],mode:v===1?'major':'minor'},parts});
 }
 await writeFile(out+'/catalog.json',JSON.stringify(c));
 console.log(Object.keys(c.assets).length+' original sounds · '+c.patterns.length+' song templates (baseline retained)');
