@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  page.get_by_label('Preset style').select_option('House')
  assert page.locator('article.recipe').count()==2
  page.get_by_label('Preset style').select_option('all')
- assert page.locator('article.recipe').count()==12
+ assert page.locator('article.recipe').count()==20
  page.get_by_text('Match preset tempo (changes project BPM)').click()
  tide=page.locator('article.recipe').filter(has=page.get_by_role('heading',name='Tide',exact=True))
  tide.get_by_label('Preview preset Tide').click()

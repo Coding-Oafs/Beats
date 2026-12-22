@@ -225,6 +225,204 @@
       "bpm": 84,
       "bars": 2,
       "key": "A minor"
+    },
+    "FM Keys": {
+      "path": "tones/FM-Keys.wav",
+      "frames": 74970,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "eedc95303584532bcfac73cb5df97111aa6fc6398cff85445c7d3c3c84c0a694",
+      "rootMidi": 60,
+      "family": "Keys"
+    },
+    "Mellow Piano": {
+      "path": "tones/Mellow-Piano.wav",
+      "frames": 70560,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "dc9ea1cd77820dfece3beb0f92ce2db727ebbf5f3405d38eabc4a1e0e39c87b5",
+      "rootMidi": 60,
+      "family": "Keys"
+    },
+    "Organ": {
+      "path": "tones/Organ.wav",
+      "frames": 55125,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "42d1db10ab5730c59ed5493390529252a9ba1c47f3860ed978d39bcbdff8fcdd",
+      "rootMidi": 60,
+      "family": "Keys"
+    },
+    "Glass Pluck": {
+      "path": "tones/Glass-Pluck.wav",
+      "frames": 37485,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "458c73755a24eba185a66298c74a7e188d6ae24d58de6b985fe96ad841ed9610",
+      "rootMidi": 60,
+      "family": "Pluck"
+    },
+    "Chime": {
+      "path": "tones/Chime.wav",
+      "frames": 57330,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "577c0118119b32b2f925fadbe1014436ab21d9fa6a2de84a9575c44909808a77",
+      "rootMidi": 72,
+      "family": "Pluck"
+    },
+    "Saw Lead": {
+      "path": "tones/Saw-Lead.wav",
+      "frames": 59535,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "ca786fde5cb2651b147c6512a378ef49885499fc777ee577cc360715388c08c5",
+      "rootMidi": 60,
+      "family": "Lead"
+    },
+    "Warm Pad": {
+      "path": "tones/Warm-Pad.wav",
+      "frames": 79380,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "b792ec4826feb54093fd6ea903bc7c1b9b3c9d8a97fbb1ff2df48b36e0c457ba",
+      "rootMidi": 60,
+      "family": "Pad"
+    },
+    "String Pad": {
+      "path": "tones/String-Pad.wav",
+      "frames": 79380,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "15fbfe39c697380cfce37104191315d149fe5652399001f8afdcda51d5138b98",
+      "rootMidi": 60,
+      "family": "Pad"
+    },
+    "Electric Bass": {
+      "path": "tones/Electric-Bass.wav",
+      "frames": 52920,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "1265353a92ff7f4ed3875e84067f14d1a8c29f93da2eb360b8c8a56860969874",
+      "rootMidi": 36,
+      "family": "Bass"
+    },
+    "Acid Bass": {
+      "path": "tones/Acid-Bass.wav",
+      "frames": 48510,
+      "kind": "tones",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "c61162ad34aa8cce81eb14cde47d9beedc6ce84fead2909298b27ef6eefcd1c4",
+      "rootMidi": 36,
+      "family": "Bass"
+    },
+    "Pulse-kick": {
+      "path": "drums/Pulse-kick.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "c5a9e5364ae249b37831d26b55208b44c7b1287e3dd2648b7a04d195064e19c7",
+      "kit": "Pulse",
+      "role": "kick"
+    },
+    "Pulse-snare": {
+      "path": "drums/Pulse-snare.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "9df9bd64f50655c270d721dafc77730b3fc3e4b1a33b4a2afec6664edfd4c3ef",
+      "kit": "Pulse",
+      "role": "snare"
+    },
+    "Pulse-hat": {
+      "path": "drums/Pulse-hat.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "2c663b56da2e733286e459b97ed37e192c7ae37250cf40f50ef631c5205aa0ba",
+      "kit": "Pulse",
+      "role": "hat"
+    },
+    "Pulse-open": {
+      "path": "drums/Pulse-open.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "e9498c53e851ab1db23f7238bb85823d4e8f0e344035c4cbb6acebd7f5b914e2",
+      "kit": "Pulse",
+      "role": "open"
+    },
+    "Pulse-clap": {
+      "path": "drums/Pulse-clap.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "f625061030083bf3ca37b24d65a96a787ec09dbbb58bf6fb0f57f846b8c74df5",
+      "kit": "Pulse",
+      "role": "clap"
+    },
+    "Pulse-rim": {
+      "path": "drums/Pulse-rim.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "052bc403504ec54763c1624e1e956f904b70c3ef886c195847a8d17a23e53c54",
+      "kit": "Pulse",
+      "role": "rim"
+    },
+    "Noir-kick": {
+      "path": "drums/Noir-kick.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "f9cc3d086027db58f62414b09a3085c893866d85120f890a1bfaa67a9e5218e2",
+      "kit": "Noir",
+      "role": "kick"
+    },
+    "Noir-snare": {
+      "path": "drums/Noir-snare.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "d984b1a7d6b6373a96a051442fe5a6f8ac3d4aea839eccb0ff9a87c8be3a43fc",
+      "kit": "Noir",
+      "role": "snare"
+    },
+    "Noir-hat": {
+      "path": "drums/Noir-hat.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "8b0e2af9b32ec657371f430007fe4dad20b4bcf9bdf15698a8e8139d285f9ada",
+      "kit": "Noir",
+      "role": "hat"
+    },
+    "Noir-open": {
+      "path": "drums/Noir-open.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "452059565247f8374ca61e738ddf8cb7895ba27f882a65f4af8303be375dadff",
+      "kit": "Noir",
+      "role": "open"
+    },
+    "Noir-clap": {
+      "path": "drums/Noir-clap.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "ee22007418fb0fca3dbfdc1ed1ddb4f8427fbf78dff860d15560667baabdcd00",
+      "kit": "Noir",
+      "role": "clap"
+    },
+    "Noir-rim": {
+      "path": "drums/Noir-rim.wav",
+      "frames": 22050,
+      "kind": "drums",
+      "origin": "Original synthesis via expand.py",
+      "sha256": "5450ee21e2e0a064996cef0665e1124f29acfae2b1582da52f73dafeb0c687b4",
+      "kit": "Noir",
+      "role": "rim"
     }
   },
   "patterns": [
@@ -1382,6 +1580,812 @@
         }
       ],
       "suggestedLoop": null
+    },
+    {
+      "name": "Mirage",
+      "bpm": 110,
+      "kit": "Pulse",
+      "genre": "Afrobeats",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Pulse-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 3,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 5,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 7,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 8,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 13,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 15,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 11,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 14,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 14,
+          "velocity": 0.88
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Glass Pluck",
+      "bassInstrument": "Electric Bass",
+      "feel": "groove",
+      "key": {
+        "root": 9,
+        "mode": "minor"
+      }
+    },
+    {
+      "name": "Lowlight",
+      "bpm": 74,
+      "kit": "Noir",
+      "genre": "Trip-hop",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Noir-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 11,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 5,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 8,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 10,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 13,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 15,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Noir-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Mellow Piano",
+      "bassInstrument": "Electric Bass",
+      "feel": "laidback",
+      "key": {
+        "root": 2,
+        "mode": "minor"
+      }
+    },
+    {
+      "name": "Horizon",
+      "bpm": 112,
+      "kit": "Pulse",
+      "genre": "Synthwave",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Pulse-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-snare",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-snare",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 6,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 8,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 12,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 14,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 2,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 12,
+          "velocity": 0.88
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Saw Lead",
+      "bassInstrument": "Acid Bass",
+      "feel": "groove",
+      "key": {
+        "root": 0,
+        "mode": "minor"
+      }
+    },
+    {
+      "name": "Solstice",
+      "bpm": 94,
+      "kit": "Noir",
+      "genre": "Reggaeton",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Noir-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 3,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 11,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-snare",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 6,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 8,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 12,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 14,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Noir-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "FM Keys",
+      "bassInstrument": "Electric Bass",
+      "feel": "groove",
+      "key": {
+        "root": 7,
+        "mode": "minor"
+      }
+    },
+    {
+      "name": "Overpass",
+      "bpm": 140,
+      "kit": "Pulse",
+      "genre": "Dubstep",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Pulse-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-snare",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 3,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 6,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 7,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 11,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 14,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 15,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 14,
+          "velocity": 0.88
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Saw Lead",
+      "bassInstrument": "Acid Bass",
+      "feel": "busy",
+      "key": {
+        "root": 2,
+        "mode": "minor"
+      }
+    },
+    {
+      "name": "Prism",
+      "bpm": 128,
+      "kit": "Pulse",
+      "genre": "Disco",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Pulse-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 6,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 8,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 12,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 14,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 2,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 6,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 10,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-open",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 11,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Organ",
+      "bassInstrument": "Electric Bass",
+      "feel": "groove",
+      "key": {
+        "root": 5,
+        "mode": "major"
+      }
+    },
+    {
+      "name": "Cloudroom",
+      "bpm": 68,
+      "kit": "Noir",
+      "genre": "Ambient",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Noir-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 4,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 10,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Noir-hat",
+          "step": 14,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Noir-rim",
+          "step": 12,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Noir-open",
+          "step": 6,
+          "velocity": 0.88
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Warm Pad",
+      "bassInstrument": "Sub",
+      "feel": "laidback",
+      "key": {
+        "root": 0,
+        "mode": "major"
+      }
+    },
+    {
+      "name": "Bounce",
+      "bpm": 150,
+      "kit": "Pulse",
+      "genre": "Jersey club",
+      "steps": 16,
+      "events": [
+        {
+          "asset": "Pulse-kick",
+          "step": 0,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 8,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 11,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-kick",
+          "step": 14,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 4,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-clap",
+          "step": 12,
+          "velocity": 0.88
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 0,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 2,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 6,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 8,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 10,
+          "velocity": 0.78
+        },
+        {
+          "asset": "Pulse-hat",
+          "step": 14,
+          "velocity": 0.54
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 3,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 7,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 11,
+          "velocity": 0.52
+        },
+        {
+          "asset": "Pulse-rim",
+          "step": 15,
+          "velocity": 0.52
+        }
+      ],
+      "suggestedLoop": null,
+      "instrument": "Chime",
+      "bassInstrument": "Acid Bass",
+      "feel": "busy",
+      "key": {
+        "root": 5,
+        "mode": "minor"
+      }
     }
   ]
 }
