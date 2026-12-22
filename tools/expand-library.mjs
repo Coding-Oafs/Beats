@@ -6,6 +6,8 @@ import {grooves,grooveHits,presetParts} from '../src/part-patterns.ts';
 const dir='public/packs/starter-01',out=dir+'/generated',sr=22050;
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 const c=JSON.parse(await readFile(dir+'/catalog.json','utf8'));
+await import('./prepare-acoustic.mjs');
+const acoustic=JSON.parse(await readFile(dir+'/acoustic/catalog.json','utf8'));Object.assign(c.assets,acoustic);
 const roles=['kick','snare','hat','open','clap','rim'],styles=['Lo-fi','Trap','UK garage','Afrobeats','Synthwave','Ambient','Funk','Disco','R&B','Cinematic','Jersey club','Reggaeton','Techno','House','Boom bap','Dubstep','Jazz','Experimental','Latin','Downtempo'];
 const kitNames=['Cinder','Dusk','Alley','Coral','Neon','Mist','Velour','Mirror','Honey','Atlas','Metro','Sol','Forge','Circuit','Ashen','Rift','Blue','Orbit','Palma','Drift'];
 const toneNames=['Glass','Silk','Copper','Vapor','Velvet','Amber','Ivory','Crystal','Night','Sunset','Satin','Cloud','Marble','Cedar','Quartz','Orchid','Moon','Lunar','Echo','Halo','Coral','Solstice','Ember','Fern','Nova'];
@@ -41,5 +43,17 @@ for(const [genre,kit,keys,bass,names,bpm] of [
  const name=names[v],parts=presetParts(genre,name,v),g=grooves.find(g=>g.id===parts.groove);
  c.patterns.push({name,bpm:bpm+[-2,0,2][v],kit,steps:16,events:grooveHits(g,1,v).map(h=>({asset:kit+'-'+h.trackId,step:h.step,velocity:h.velocity})),genre,instrument:keys,bassInstrument:bass,feel:['groove','laidback','busy'][v],key:{root:[0,5,9][v],mode:v===1?'major':'minor'},parts});
 }
+// A few hand-matched acoustic arrangements demonstrate the new recorded library.
+for(const [name,genre,style,bpm,kit,instrument,bassInstrument,chordInstrument,root,mode,v] of [
+ ['Chamber at dusk','Chamber','Cinematic',82,'Mist','Solo Violin','Upright Bass','Cello Ensemble',2,'minor',0],
+ ['Sunday on strings','Acoustic','Indie',102,'Velour','Nylon Guitar','Upright Bass','Upright Piano',0,'major',1],
+ ['Midnight sax','Jazz','Jazz',94,'Blue','Tenor Saxophone','Upright Bass','Upright Piano',5,'minor',0],
+ ['Woodland reeds','Chamber','Downtempo',78,'Drift','Clarinet','Bassoon','Concert Harp',7,'major',1],
+ ['Courtyard guitar','Acoustic','Latin',110,'Palma','Steel String Guitar','Upright Bass','Nylon Guitar',9,'minor',2],
+ ['Golden hour brass','Jazz','Funk',112,'Velour','Trumpet','Upright Bass','French Horn',0,'major',2],
+]){
+ const parts=presetParts(style,name,v),g=grooves.find(g=>g.id===parts.groove);
+ c.patterns.push({name,genre,bpm,kit,steps:16,events:grooveHits(g,1,v).map(h=>({asset:kit+'-'+h.trackId,step:h.step,velocity:h.velocity})),instrument,bassInstrument,chordInstrument,feel:['groove','laidback','busy'][v],key:{root,mode},parts});
+}
 await writeFile(out+'/catalog.json',JSON.stringify(c));
-console.log(Object.keys(c.assets).length+' original sounds · '+c.patterns.length+' song templates (baseline retained)');
+console.log(Object.keys(c.assets).length+' sounds · '+c.patterns.length+' song templates (baseline retained)');

@@ -5,3 +5,5 @@ test-results/
 __pycache__/
 
 public/packs/starter-01/generated/
+
+public/packs/starter-01/acoustic/

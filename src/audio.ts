@@ -1,4 +1,4 @@
-import {arrangement,audible,stepTime,soundFor,assetIds,type Catalog,type Project,type Hit,type Pad,type Pattern} from './model';
+import {arrangement,audible,stepTime,soundFor,assetIds,nearestZone,type Catalog,type Project,type Hit,type Pad,type Pattern} from './model';
 import {stretchSupported} from './dsp';
 import {EffectsRack,hasEffects} from './effects';
 import {compileTimeline,automatedTrack,synthPCM,eqDefault,type MasterMode} from './studio';
@@ -24,7 +24,7 @@ function setMaster(m:ReturnType<typeof master>,mode:MasterMode){m.gain.gain.valu
 export const stretchKey=(pad:Pad,bpm:number,steps:number)=>[pad.clipId,pad.start,pad.end,pad.reverse,pad.semitones,bpm,steps].join(':');
 export function stretchSignature(p:Project){return [...new Set(p.patterns.flatMap(pat=>pat.hits.flatMap(h=>h.pitchLock&&h.fitSteps&&h.pad!==undefined&&p.pads[h.pad]?[stretchKey(p.pads[h.pad]!,p.bpm,h.fitSteps)]:[])))].sort().join('|')}
 export class Engine{
- ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; timer?:number; scheduled:{time:number;step:number;pid:string;sectionId?:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode; activePatternId=''; private loading?:Promise<void>;private pinned=new Set<string>();private clicks=new Set<OscillatorNode>();metronome=false; private captureTask?:Promise<boolean>;private recording=false;private meterTap?:AudioNode;private mediaTest?:HTMLAudioElement;onAudioProblem?:(message:string)=>void; private previewToken=0;private rack?:EffectsRack;private stretched=new Map<string,AudioBuffer>();private stretchJob=Promise.resolve();private processedRevision=0;private masterNodes?:ReturnType<typeof master>;private meters:AnalyserNode[]=[];private synthCache=new Map<string,AudioBuffer>();private lastMaster?:MasterMode;
+ ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; timer?:number; scheduled:{time:number;step:number;pid:string;sectionId?:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode; activePatternId=''; private loading?:Promise<void>;private pinned=new Set<string>();private zoneBuffers=new Map<string,Map<string,AudioBuffer>>();private clicks=new Set<OscillatorNode>();metronome=false; private captureTask?:Promise<boolean>;private recording=false;private meterTap?:AudioNode;private mediaTest?:HTMLAudioElement;onAudioProblem?:(message:string)=>void; private previewToken=0;private rack?:EffectsRack;private stretched=new Map<string,AudioBuffer>();private stretchJob=Promise.resolve();private processedRevision=0;private masterNodes?:ReturnType<typeof master>;private meters:AnalyserNode[]=[];private synthCache=new Map<string,AudioBuffer>();private lastMaster?:MasterMode;
  constructor(c:Catalog){this.catalog=c}
  // This method is called from the original Play/pad gesture. Resume and a zero-valued
  // one-frame source are started synchronously, before any fetch or worklet promise.
@@ -89,12 +89,12 @@ export class Engine{
  async preload(project?:Project,extra:string[]=[]){
   const ctx=await this.unlock();
   if(project)this.pinned=new Set(assetIds(project));
-  const required=[...new Set([...Object.keys(this.catalog.assets).filter(id=>!this.catalog.assets[id].path.startsWith('generated/')),...(project?assetIds(project):[]),...extra])];
+  const required=[...new Set([...Object.keys(this.catalog.assets).filter(id=>!this.catalog.assets[id].path.startsWith('generated/')&&!this.catalog.assets[id].recorded),...(project?assetIds(project):[]),...extra])];
   const job=(this.loading||Promise.resolve()).catch(()=>{}).then(async()=>{
    const pending=required.filter(id=>this.catalog.assets[id]&&!this.buffers.has(id));
-   const load=async()=>{while(pending.length){const id=pending.shift()!,a=this.catalog.assets[id];const r=await deadline(fetch(base+'packs/starter-01/'+a.path),12000,'Sound pack download timed out. Try again.');if(!r.ok)throw Error('Sound pack unavailable. Reconnect and try again.');const b=await deadline(ctx.decodeAudioData(await r.arrayBuffer()),12000,'Sound decoding timed out. Try Restart audio.');this.buffers.set(id,b)}};
+   const load=async()=>{while(pending.length){const id=pending.shift()!,a=this.catalog.assets[id];const decode=async(path:string)=>{const r=await deadline(fetch(base+'packs/starter-01/'+path),12000,'Sound pack download timed out. Try again.');if(!r.ok)throw Error('Sound pack unavailable. Reconnect and try again.');return await deadline(ctx.decodeAudioData(await r.arrayBuffer()),12000,'Sound decoding timed out. Try Restart audio.')};if(a.zones?.length){const zones=new Map<string,AudioBuffer>();for(const z of a.zones)zones.set(z.path,await decode(z.path));this.zoneBuffers.set(id,zones);this.buffers.set(id,zones.get(a.path)!)}else this.buffers.set(id,await decode(a.path))}};
    await Promise.all(Array.from({length:appleMobile()?4:8},load));
-   const evictable=[...this.buffers.entries()].filter(([id])=>this.catalog.assets[id]?.path.startsWith('generated/')&&!this.pinned.has(id)&&!extra.includes(id));let bytes=evictable.reduce((n,[,b])=>n+b.length*b.numberOfChannels*4,0);for(const [id,b] of evictable){if(bytes<=12*1024*1024)break;this.buffers.delete(id);bytes-=b.length*b.numberOfChannels*4}
+   const evictable=[...this.buffers.entries()].filter(([id])=>(this.catalog.assets[id]?.path.startsWith('generated/')||this.catalog.assets[id]?.recorded)&&!this.pinned.has(id)&&!extra.includes(id));const bytesFor=(id:string,b:AudioBuffer)=>this.zoneBuffers.has(id)?[...this.zoneBuffers.get(id)!.values()].reduce((n,b)=>n+b.length*b.numberOfChannels*4,0):b.length*b.numberOfChannels*4;let bytes=evictable.reduce((n,[id,b])=>n+bytesFor(id,b),0);for(const [id,b] of evictable){if(bytes<=12*1024*1024)break;bytes-=bytesFor(id,b);this.buffers.delete(id);this.zoneBuffers.delete(id)}
   });
   this.loading=job;try{await job}finally{if(this.loading===job)this.loading=undefined}
  }
@@ -143,20 +143,21 @@ export class Engine{
  trigger(ctx:BaseAudioContext,bus:AudioNode,p:Project,h:Hit,when:number,live=false,pat?:Pattern,maxSteps?:number,rack?:EffectsRack,songStep?:number,kicks?:number[]){
   const original=p.tracks.find(t=>t.id===h.trackId);if(!original||!audible(original,p))return;const t=songStep===undefined?original:automatedTrack(p,original,songStep);
   const pad=h.pad===undefined?null:p.pads[h.pad],asset=soundFor(p,pat,t.id),synth=h.clipId?undefined:p.synths?.find(s=>'synth:'+s.id===asset),sampleRoot=asset.startsWith('sample:')?p.clips.find(c=>'sample:'+c.id===asset)?.rootMidi:undefined,a=this.catalog.assets[asset]||(synth?{kind:'tones',rootMidi:60,bpm:undefined}:sampleRoot!==undefined?{kind:'tones',rootMidi:sampleRoot,bpm:undefined}:undefined);
-  const direct=h.clipId?this.dynamicBuffer(ctx,p,'sample:'+h.clipId):undefined;const locked=!!(pad&&h.fitSteps&&h.pitchLock),b=h.clipId?direct:locked?this.stretched.get(stretchKey(pad!,p.bpm,h.fitSteps!)):h.pad!==undefined?(pad?this.bufferFor(ctx,pad):undefined):(this.buffers.get(asset)||this.dynamicBuffer(ctx,p,asset));if(!b)return;
+  const zone=h.midi!==undefined&&!h.clipId&&h.pad===undefined&&this.catalog.assets[asset]?nearestZone(this.catalog.assets[asset],h.midi):undefined;const direct=h.clipId?this.dynamicBuffer(ctx,p,'sample:'+h.clipId):undefined;const locked=!!(pad&&h.fitSteps&&h.pitchLock),b=h.clipId?direct:locked?this.stretched.get(stretchKey(pad!,p.bpm,h.fitSteps!)):h.pad!==undefined?(pad?this.bufferFor(ctx,pad):undefined):((zone?this.zoneBuffers.get(asset)?.get(zone.path):undefined)||this.buffers.get(asset)||this.dynamicBuffer(ctx,p,asset));if(!b)return;
   const src=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner(),filter=ctx.createBiquadFilter();src.buffer=b;
-  let rate=h.clipId?1:pad?2**(pad.semitones/12):a?.bpm?p.bpm/a.bpm:h.midi!==undefined&&a?.rootMidi!==undefined?2**((h.midi-a.rootMidi)/12):1;
+  let rate=h.clipId?1:pad?2**(pad.semitones/12):a?.bpm?p.bpm/a.bpm:h.midi!==undefined&&a?.rootMidi!==undefined?2**((h.midi-(zone?.rootMidi??a.rootMidi))/12):1;
   if(pad&&h.fitSteps)rate=locked?1:b.duration/(h.fitSteps*15/p.bpm);
   if(!Number.isFinite(rate)||rate<.01||rate>100)return;
   src.playbackRate.value=rate;gain.gain.value=0;
   const offset=h.clipId?Math.max(0,h.clipOffset||0):0;if(offset>=b.duration)return;let natural=(b.duration-offset)/rate;
   const intended=h.lengthSteps!==undefined?Math.min(h.lengthSteps,maxSteps??h.lengthSteps)*15/p.bpm:undefined;
   if(h.clipId&&h.loopAudio&&intended!==undefined){src.loop=true;src.loopStart=0;src.loopEnd=b.duration;natural=intended}
-  if(intended!==undefined&&a?.kind==='tones'&&sampleRoot===undefined&&!h.clipId&&intended>natural&&b.duration>.06){
+  if(intended!==undefined&&zone?.loopStart!==undefined&&zone.loopEnd!==undefined&&intended>natural){src.loop=true;src.loopStart=zone.loopStart;src.loopEnd=zone.loopEnd;natural=intended}
+  else if(!zone&&intended!==undefined&&a?.kind==='tones'&&sampleRoot===undefined&&!h.clipId&&intended>natural&&b.duration>.06){
    const period=1/(440*2**(((a.rootMidi??60)-69)/12));const start=Math.ceil(Math.min(.12,b.duration*.22)/period)*period,end=Math.floor(Math.min(.36,b.duration*.72)/period)*period;
    if(end>start+period*2){src.loop=true;src.loopStart=start;src.loopEnd=end;natural=intended}
   }
-  const limit=intended??(maxSteps!==undefined&&(a?.kind==='loops'||h.fitSteps)?maxSteps*15/p.bpm:natural),duration=Math.min(natural,limit),fade=Math.min(.005,duration/2),level=t.gain*h.velocity*(pad?.gain??1);
+  const limit=intended??(maxSteps!==undefined&&(a?.kind==='loops'||h.fitSteps)?maxSteps*15/p.bpm:natural),duration=Math.min(natural,limit),fade=Math.min(zone?.loopEnd!==undefined?.018:.005,duration/2),level=t.gain*h.velocity*(pad?.gain??1);
   if(duration<=0)return;
   if(synth){const attack=Math.min(synth.attack,duration*.4),release=Math.min(synth.release,duration*.4),decay=Math.min(synth.decay,Math.max(0,duration-attack-release));gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+attack);gain.gain.linearRampToValueAtTime(level*synth.sustain,when+attack+decay);gain.gain.setValueAtTime(level*synth.sustain,when+duration-release);gain.gain.linearRampToValueAtTime(0,when+duration)}
   else {gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+fade);gain.gain.setValueAtTime(level,when+duration-fade);gain.gain.linearRampToValueAtTime(0,when+duration)}

@@ -2,8 +2,11 @@
 import type {Hit,Pattern,MusicalKey,Preset} from './model.ts';
 export const drumRoles=['kick','snare','hat','open','clap','rim'] as const;
 export type DrumRole=typeof drumRoles[number];
-export type Part='drums'|DrumRole|'bass'|'tone'|'chords';
-export const partNames:Record<Part,string>={drums:'Full drums',kick:'Kick',snare:'Snare',hat:'Closed hat',open:'Open hat',clap:'Clap',rim:'Percussion',bass:'Bass',tone:'Melody',chords:'Chords'};
+export type MelodyLayer=`melody-${number}`;
+export const isMelodyLayer=(id:string):id is MelodyLayer=>/^melody-[1-8]$/.test(id);
+export const isPitchedTrack=(id:string)=>['tone','bass','chords'].includes(id)||isMelodyLayer(id);
+export type Part='drums'|DrumRole|'bass'|'tone'|'chords'|MelodyLayer;
+export const partNames:Record<string,string>={drums:'Full drums',kick:'Kick',snare:'Snare',hat:'Closed hat',open:'Open hat',clap:'Clap',rim:'Percussion',bass:'Bass',tone:'Melody',chords:'Chords'};
 export const partIds=Object.keys(partNames) as Part[];
 export const partTracks=(part:Part):string[]=>part==='drums'?[...drumRoles]:[part];
 const intervals={minor:[0,2,3,5,7,8,10],major:[0,2,4,5,7,9,11],pentatonic:[0,3,5,7,10]};
@@ -117,7 +120,7 @@ const chordShapes=[
  phrase('Arpeggiated chords',[0,2,4,6,8,10,12,14],[0,2,4],[2],'Broken chord voicing'),
 ];
 export type PartChoice={id:string;name:string;description:string;genre?:string};
-const phraseList=(part:Part)=>part==='bass'?bassPhrases:part==='tone'?leadPhrases:chordShapes;
+const phraseList=(part:Part)=>part==='bass'?bassPhrases:(part==='tone'||isMelodyLayer(part))?leadPhrases:chordShapes;
 const isDrum=(part:Part)=>part==='drums'||drumRoles.includes(part as DrumRole);
 const extraRhythms=[['Four on the floor',[0,4,8,12]],['Backbeat',[4,12]],['Half time',[8]],['Offbeat',[2,6,10,14]],['Eighths',[0,2,4,6,8,10,12,14]],['Sixteenths',Array.from({length:16},(_,i)=>i)],['Tresillo',[0,6,12]],['Clave',[0,3,6,10,12]],['Gallop',[0,3,4,7,8,11,12,15]],['Sparse',[0]],['Pickup',[7,15]],['Silence',[]]] as const;
 export function choicesFor(part:Part):PartChoice[]{
@@ -136,6 +139,7 @@ export function grooveHits(g:Groove,bars:number,variant=0):Hit[]{
  });return hits;
 }
 export function partHits(part:Part,id:string,bars:number,key:MusicalKey,harmony=defaultHarmony(key),variant=0):Hit[]{
+ if(isMelodyLayer(part))return partHits('tone',id,bars,key,harmony,variant).map(h=>({...h,trackId:part}));
  const tracks=partTracks(part);
  if(isDrum(part)){
   const groove=grooves.find(g=>g.id===id);
@@ -170,7 +174,7 @@ export function mutatePart(pattern:Pattern,part:Part,key:MusicalKey,strength:'su
  // Keep the motif, accents and most onsets. Shift one non-downbeat hit and optionally change a pitch.
  const next=current.map(h=>({...h})),n=next.findIndex((h,i)=>h.step%4!==0&&i>=Math.floor(rng()*Math.max(1,next.length/2)));
  const j=n<0?Math.max(0,Math.floor(rng()*next.length)):n,h=next[j];
- if(h){const step=h.step+(h.step%16===15?-1:1);if(step<pattern.bars*16&&!next.some((t,i)=>i!==j&&t.trackId===h.trackId&&t.step===step&&t.midi===h.midi)){h.step=step;if(h.lengthSteps)h.lengthSteps=Math.min(h.lengthSteps,pattern.bars*16-step)}h.velocity=clamp(h.velocity*.85+.035,.05,1);if((part==='tone'||part==='bass')&&h.midi!==undefined){const delta=rng()<.5?-1:1;for(let n=1;n<=3;n++){const midi=h.midi+delta*n;if(midi>=0&&midi<=127&&intervals[key.mode].includes((midi-key.root+120)%12)&&!next.some((t,i)=>i!==j&&t.step===h.step&&t.midi===midi)){h.midi=midi;break}}}}
+ if(h){const step=h.step+(h.step%16===15?-1:1);if(step<pattern.bars*16&&!next.some((t,i)=>i!==j&&t.trackId===h.trackId&&t.step===step&&t.midi===h.midi)){h.step=step;if(h.lengthSteps)h.lengthSteps=Math.min(h.lengthSteps,pattern.bars*16-step)}h.velocity=clamp(h.velocity*.85+.035,.05,1);if((part==='tone'||part==='bass'||isMelodyLayer(part))&&h.midi!==undefined){const delta=rng()<.5?-1:1;for(let n=1;n<=3;n++){const midi=h.midi+delta*n;if(midi>=0&&midi<=127&&intervals[key.mode].includes((midi-key.root+120)%12)&&!next.some((t,i)=>i!==j&&t.step===h.step&&t.midi===midi)){h.midi=midi;break}}}}
  return replacePart(pattern,part,next.map((h,i)=>i===j?h:{...h,velocity:clamp(h.velocity*(.96+rng()*.08),.05,1)}));
 }
 export type PresetParts={groove:string;variant:number;bass:string;lead:string;chords:string;harmony:string;swing:number};
@@ -188,7 +192,8 @@ export function presetNoteHits(preset:Preset,bars:number,key:MusicalKey,withChor
 }
 export type SavedPart={id:string;name:string;part:Part;bars:number;key:MusicalKey;hits:Hit[]};
 export function capturePart(pattern:Pattern,part:Part,key:MusicalKey,name:string):SavedPart{
- return {id:crypto.randomUUID(),name:name.trim().slice(0,48)||partNames[part]+' phrase',part,bars:pattern.bars,key:{...key},hits:pattern.hits.filter(h=>partTracks(part).includes(h.trackId)).map(({trackId,step,velocity,midi,lengthSteps,timing})=>({trackId,step,velocity,...(midi!==undefined?{midi}:{}),...(lengthSteps!==undefined?{lengthSteps}:{}),...(timing!==undefined?{timing}:{})}))};
+ const savedPart=isMelodyLayer(part)?'tone':part;
+ return {id:crypto.randomUUID(),name:name.trim().slice(0,48)||partNames[savedPart]+' phrase',part:savedPart,bars:pattern.bars,key:{...key},hits:pattern.hits.filter(h=>partTracks(part).includes(h.trackId)).map(({trackId,step,velocity,midi,lengthSteps,timing})=>({trackId:isMelodyLayer(part)?'tone':trackId,step,velocity,...(midi!==undefined?{midi}:{}),...(lengthSteps!==undefined?{lengthSteps}:{}),...(timing!==undefined?{timing}:{})}))};
 }
 export function recallPart(saved:SavedPart,bars:number,key:MusicalKey):Hit[]{
  const delta=((key.root-saved.key.root+18)%12)-6,notes=intervals[key.mode],hits:Hit[]=[];
