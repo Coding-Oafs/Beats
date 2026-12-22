@@ -80,3 +80,15 @@ test('mix profiles do not change samples, patterns, or mute and solo choices',()
  assert.ok(q.tracks.some(t=>t.pan!==0));assert.equal(q.tracks[0].pan,0);validateProject(q,c);
  assert.equal(mixProfile(p,'warm').tracks.find(t=>t.id==='hat')?.cutoff,6500)
 });
+
+test('pitch-lock metadata, duration and FX validate, and note length clamps during resize',()=>{
+ const p=fromPreset(c.patterns[0]);const pat={...p.patterns[0],bars:2,hits:[{trackId:'tone',step:14,midi:57,lengthSteps:6,velocity:.8},{trackId:'pads',step:0,pad:0,fitSteps:32,pitchLock:true,velocity:.8}]};
+ p.patterns=[pat];p.tracks[0].fx={reverb:.5,delay:.6,drive:.7,highpass:80};p.exportTail=true;validateProject(p,c);
+ const q=resizePattern(pat,1);assert.equal(q.hits[0].lengthSteps,2);assert.equal(q.hits[1].fitSteps,16);assert.ok(q.hits[1].pitchLock);
+ p.tracks[0].fx!.delay=5;assert.throws(()=>validateProject(p,c));
+});
+test('expanded genre templates contain original instruments, bass and editable notes',()=>{
+ const p=fromPreset(c.patterns[0]);const newer=c.patterns.filter((x:any)=>x.instrument);
+ assert.equal(newer.length,8);assert.equal(Object.keys(c.assets).length,47);
+ for(const preset of newer){const q=songRecipe(p,preset,true,true);validateProject(q,c);const main=q.patterns.find(pt=>pt.id===q.sections[1].patternId)!;assert.equal(soundFor(q,main,'tone'),preset.instrument);assert.ok(main.hits.some(h=>h.trackId==='tone'&&h.lengthSteps));assert.ok(main.hits.some(h=>h.trackId==='bass'))}
+});

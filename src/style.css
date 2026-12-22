@@ -159,3 +159,29 @@ body{background:radial-gradient(ellipse at 65% -15%,#45225d 0%,#26173d 35%,#1b10
 .project-row>div{flex:1;min-width:0}.project-row b{display:block;overflow-wrap:anywhere}.project-row small{display:block;font-size:11px;margin-top:3px}
 .track-actions{margin-top:14px}.vel-list label select{width:78px;font-size:12px}.vel-list label input{min-width:48px}
 @media(max-width:440px){.quicktools{gap:5px}.quicktools .compose-open{padding:8px 6px}.bottom-info{gap:6px}.bottom-info button{font-size:12px;padding:8px 7px}.bottom-info input{width:70px}.project-new .line select{max-width:60%}.arrangement-panel>.section-head .line{gap:4px;justify-content:flex-end}.arrangement-panel>.section-head .line button{font-size:11px;padding:8px 9px}}
+
+/* Piano roll, sampler cut markers and per-track FX */
+.roll-panel{padding:14px}.roll-tools,.roll-bars,.roll-edit-buttons,.fx-presets{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.roll-tools select{flex:1;min-width:110px}.roll-tools button,.roll-bars button,.roll-edit-buttons button{font-size:12px;padding:8px}
+.roll-bars{margin:12px 0 8px}.roll-bars small{margin-left:auto;font-size:11px}
+.roll-scroll{overflow:auto;max-height:435px;overscroll-behavior:contain;border:1px solid #694983;border-radius:10px;background:#211433;scrollbar-width:thin}
+.roll-grid{display:grid;grid-template-columns:56px repeat(16,minmax(35px,1fr));grid-template-rows:30px;grid-auto-rows:30px;min-width:616px;position:relative}
+.roll-corner,.roll-time{font-size:10px;color:var(--muted);display:grid;place-items:center;background:#332049;border-bottom:1px solid #72518a;position:sticky;top:0;z-index:5}
+.roll-corner{left:0;z-index:6}.roll-key,.roll-cell{border-radius:0;min-height:0;padding:0;border:0;border-bottom:1px solid #47325d;border-right:1px solid #47325d}
+.roll-key{background:#ece0eb;color:#2c153b;text-align:right;padding-right:7px;font-size:11px;font-weight:700;position:sticky;left:0;z-index:4}
+.roll-key.black-key{background:#2f2043;color:#cdb7de}.roll-key.scale-key{border-right:3px solid #ffc38b}
+.roll-cell{background:#2d1c42}.roll-cell.in-scale{background:#38254e}.roll-cell.beat-line{border-left:1px solid #8c609e}.roll-cell:hover{background:#5a376c}
+.roll-cell.roll-live,.roll-time.roll-live{background:#674765;color:#ffc38b}
+.roll-note{z-index:3;min-height:0;height:25px;margin:2px 1px;border:1px solid #ffd5ab;border-radius:5px;background:linear-gradient(125deg,#ffcd9c,#e8a56e);color:#321842;text-align:left;padding:2px 4px;font-size:10px;font-weight:750;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+.roll-note.note-selected{outline:2px solid #ebc1ff;outline-offset:0;opacity:1!important;z-index:4}
+.note-handle{position:absolute;right:0;top:0;bottom:0;width:9px;background:#71425866;border-left:1px solid #744b50;cursor:ew-resize}
+.roll-inspector{border:1px solid #67477f;border-radius:10px;margin-top:13px;padding:10px 12px;background:#35224b}
+.roll-inspector h3{margin:0}.roll-inspector .section-head{margin-bottom:5px}.roll-inspector .section-head button{min-height:32px;padding:3px 11px}
+.roll-settings{display:flex;gap:12px;margin:8px 0;align-items:center}.roll-settings label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.roll-settings input[type=number]{width:65px}.roll-settings label:last-child{flex:1}.roll-settings input[type=range]{min-width:35px;width:100%}
+.fx-panel{background:linear-gradient(135deg,#36234e,#2a1b40);border:1px solid #63437c;border-radius:12px;padding:13px;margin:15px 0}
+.fx-panel .section-head{margin-bottom:8px}.fx-panel h3{font-size:15px;margin:0}.fx-panel p{margin-top:4px}.fx-presets button{flex:1;font-size:12px;min-height:38px;padding:6px}
+.fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fx-control{display:flex;flex-direction:column;gap:7px;border:1px solid #604379;border-radius:9px;background:#26183c;padding:10px;font-size:12px}
+.fx-control span{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}.fx-control b{font-size:11px;color:#ffce9a}.fx-control input{width:100%;height:25px}
+.chop-options{padding:10px 0;display:flex;flex-direction:column;gap:8px}.wave{position:relative}.wave-cut{position:absolute;top:3px;bottom:3px;border-left:2px solid #ffdcaa;pointer-events:none}.wave-cut small{position:absolute;top:0;left:2px;font-size:9px;color:#241334;background:#ffca97;border-radius:3px;padding:1px 3px}
+@media(max-width:440px){.views button{font-size:13px}.roll-panel{padding:9px}.roll-scroll{max-height:390px}.roll-tools button{font-size:11px}.roll-tools select{font-size:12px}.roll-edit-buttons button{min-height:40px;font-size:11px}.roll-settings{gap:6px}.roll-settings input[type=number]{width:54px}.fx-control{padding:8px}.fx-control span{font-size:11px}}

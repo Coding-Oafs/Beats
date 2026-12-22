@@ -6,6 +6,14 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.4 — Creative studio
+
+- **Sample → Detect transients** locates attacks in the selected range, displays slice boundaries, and assigns up to 16 playable chops. Set sensitivity and maximum slices; use equal slices for smooth sustained sounds. Trim individual samples in Pads.
+- **Pads → Fit to repeat interval → Pitch lock** fits an imported or recorded sample to 1, 2 or 4 bars without linking tempo to pitch. Vinyl mode retains the old speed-and-pitch behavior. Pitch-locked fits are prepared on a background worker before playback/export, with a supported duration ratio of 0.25–4× and a maximum fitted duration of 16 seconds. Extreme stretches and complex material may produce artifacts.
+- **Roll** is a polyphonic piano roll for keys and bass. Tap empty cells to add notes; drag notes to move them, drag their right edge to resize, or use the precise inspector. Change octave, bar, instrument, velocity, length, and pitch, with the project scale highlighted. Notes snap to the sixteenth-note grid.
+- **Mixer → FX** offers per-track reverb, tempo-synced delay, distortion and high-pass filtering. Try Space, Echo, Grit, and Dry presets. Live, track and full-song WAV rendering use the same effects; optionally include a 2.5-second effects tail in the song export.
+- The original library now includes 47 WAV files, five drum kits, fourteen pitched instruments, three melodic loops, and twenty editable groove/song templates. New styles span Afrobeats, trip-hop, synthwave, reggaeton, dubstep, disco, ambient and Jersey club.
+
 ## v0.3 — Project library and composition
 
 - **Project → New song** creates a blank studio or starts from a beat preset, automatically saving the current song separately. Duplicate the current project to try a different version, reopen a saved song, or explicitly delete a saved project. Restore a backup as a new project. The library and sample audio are local to this browser installation; they do not sync across devices. Each project backup covers that project only.
@@ -17,16 +25,16 @@ Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`
 
 ## Quick workflow
 
-1. Tap **Presets** to filter 12 grooves by style, preview one, add it as a pattern or section, or build an editable six-section arrangement. Include bass and matching melody, and optionally match the preset BPM.
+1. Tap **Presets** to filter 20 grooves by style, preview one, add it as a pattern or section, or build an editable six-section arrangement. Include bass and matching melody, and optionally match the preset BPM.
 2. In **Beat**, edit the step grid. Patterns have their own kit and sound assignments. Choose another pattern during playback to switch at the loop boundary. Duplicate a pattern, generate a drum-fill variation, expand its length (existing bars repeat), or copy/paste a bar in Edit pattern.
 3. In **Sounds**, preview a loop and tap + Loop to insert it immediately. Loops follow the project BPM (pitch changes with playback rate).
-4. In **Sample**, grab the live mix or import permitted audio; trim and assign chops. In Pads, play samples, edit their start/end, and repeat a chosen pad each 1, 2 or 4 bars. Optional fitting changes pitch. Record pad performances over a beat.
+4. In **Sample**, grab the live mix or import permitted audio; trim and assign chops. In Pads, play samples, edit their start/end, and repeat a chosen pad each 1, 2 or 4 bars. Choose Pitch lock or Vinyl fitting. Record pad performances over a beat.
 5. In **Song**, set section repeats, duplicate or make an independent copy, reorder, edit, preview from a section, and loop the arrangement. Save or recall named arrangements; the song builder automatically archives your previous arrangement. Saved arrangements share the patterns and samples.
 6. Export stereo WAV with optional peak normalization. In Project, export a portable .beats backup.
 
 The GitHub Pages workflow runs tests, builds and publishes on main. Enable GitHub Actions as Pages source in Settings → Pages if needed. Once deployed, visit the Pages address in iPhone Safari, tap Share → Add to Home Screen → Open as Web App → Add. Wait for Offline ready before disconnecting. Backups are essential; Safari and standalone storage may differ.
 
-All audio stays local. The included original starter pack has three kits, twelve patterns, four pitched sounds, and three loops. See public/packs/starter-01/README.md. Keep personal recordings out of Git. Use permitted samples and clear rights before sharing music. No Spotify stream ripping or background/system audio promise.
+All audio stays local. The included original starter pack has five kits, twenty patterns, fourteen pitched sounds, and three loops. See public/packs/starter-01/README.md. Keep personal recordings out of Git. Use permitted samples and clear rights before sharing music. No Spotify stream ripping or background/system audio promise.
 
 ## Current limitations
 
@@ -34,4 +42,4 @@ Desktop tab capture requires a shareable audio track; mobile support varies. Imp
 
 ## Checks
 
-`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, and local project/composition workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
+`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, and creative studio workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.

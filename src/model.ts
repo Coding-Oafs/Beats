@@ -1,8 +1,10 @@
-export type Asset = {path:string; frames:number; kind:string; origin:string; sha256:string; kit?:string; role?:string; rootMidi?:number; bpm?:number; bars?:number};
-export type Preset={name:string;bpm:number;kit:string;steps:number;events:{asset:string;step:number;velocity:number}[];suggestedLoop?:string;genre?:string};
+export type FX={reverb:number;delay:number;drive:number;highpass:number};
+export const defaultFX:FX={reverb:0,delay:0,drive:0,highpass:0};
+export type Asset = {path:string; frames:number; kind:string; origin:string; sha256:string; kit?:string; role?:string; rootMidi?:number; bpm?:number; bars?:number;family?:string};
+export type Preset={name:string;bpm:number;kit:string;steps:number;events:{asset:string;step:number;velocity:number}[];suggestedLoop?:string;genre?:string;instrument?:string;bassInstrument?:string;feel?:PhraseStyle;key?:MusicalKey};
 export type Catalog={version:number;sampleRate:number;assets:Record<string,Asset>;patterns:Preset[]};
-export type Track={id:string;name:string;asset:string;gain:number;pan:number;mute:boolean;solo:boolean;cutoff:number;role?:string};
-export type Hit={trackId:string;step:number;velocity:number;pad?:number;midi?:number;fitSteps?:number};
+export type Track={id:string;name:string;asset:string;gain:number;pan:number;mute:boolean;solo:boolean;cutoff:number;role?:string;fx?:FX};
+export type Hit={trackId:string;step:number;velocity:number;pad?:number;midi?:number;fitSteps?:number;pitchLock?:boolean;lengthSteps?:number};
 export type Pattern={id:string;name:string;bars:number;hits:Hit[];sounds?:Record<string,string>;color?:string};
 export type Clip={id:string;name:string;sampleRate:number;frames:number;channels:number;source:string};
 export type Pad={name:string;clipId:string;start:number;end:number;reverse:boolean;semitones:number;gain:number};
@@ -10,7 +12,7 @@ export type Section={id:string;patternId:string;repeats:number;name?:string};
 export type SavedArrangement={id:string;name:string;sections:Section[];bpm:number;swing:number};
 export type ScaleMode='minor'|'major'|'pentatonic';
 export type MusicalKey={root:number;mode:ScaleMode};
-export type Project={schemaVersion:1;title:string;id:string;bpm:number;swing:number;tracks:Track[];patterns:Pattern[];sections:Section[];pads:(Pad|null)[];clips:Clip[];favorites:string[];songLoop?:boolean;normalize?:boolean;arrangements?:SavedArrangement[];key?:MusicalKey};
+export type Project={schemaVersion:1;title:string;id:string;bpm:number;swing:number;tracks:Track[];patterns:Pattern[];sections:Section[];pads:(Pad|null)[];clips:Clip[];favorites:string[];songLoop?:boolean;normalize?:boolean;exportTail?:boolean;arrangements?:SavedArrangement[];key?:MusicalKey};
 export const uid=()=>crypto.randomUUID();
 export const roles=['kick','snare','hat','open','clap','rim'];
 export const names=['Kick','Snare','Closed hat','Open hat','Clap','Rim'];
@@ -31,8 +33,8 @@ export function composePhrase(pat:Pattern,key:MusicalKey,style:PhraseStyle,targe
  const tracks=target==='both'?['tone','bass']:[target],hits=pat.hits.filter(h=>!tracks.includes(h.trackId));
  for(let b=0;b<pat.bars;b++){
   const root=progression[b%progression.length], degrees=[0,2,4,2,0,4,1,2], scale=scaleIntervals[key.mode].length;
-  if(tracks.includes('tone'))rhythms[style].forEach((step,i)=>hits.push({trackId:'tone',step:b*16+step,midi:scaleNote(key,3,root+degrees[(i+seed+b)%degrees.length]),velocity:i===0?.82:.55+((i+seed)%3)*.09}));
-  if(tracks.includes('bass'))bassRhythms[style].forEach((step,i)=>hits.push({trackId:'bass',step:b*16+step,midi:scaleNote(key,1,root+(i%3===2?Math.min(4,scale-1):0)),velocity:i===0?.86:.62}));
+  if(tracks.includes('tone'))rhythms[style].forEach((step,i)=>hits.push({trackId:'tone',step:b*16+step,midi:scaleNote(key,3,root+degrees[(i+seed+b)%degrees.length]),lengthSteps:Math.min(16-step,style==='laidback'?4:style==='groove'?2:1),velocity:i===0?.82:.55+((i+seed)%3)*.09}));
+  if(tracks.includes('bass'))bassRhythms[style].forEach((step,i)=>hits.push({trackId:'bass',step:b*16+step,midi:scaleNote(key,1,root+(i%3===2?Math.min(4,scale-1):0)),lengthSteps:Math.min(16-step,style==='laidback'?5:style==='groove'?3:2),velocity:i===0?.86:.62}));
  }
  return {...pat,hits};
 }
@@ -62,22 +64,26 @@ export const soundsFor=(p:Project,pat:Pattern)=>Object.fromEntries(p.tracks.map(
 export function assetIds(p:Project){return [...new Set([...p.tracks.map(t=>t.asset),...p.patterns.flatMap(pat=>Object.values(pat.sounds||{}))].filter(Boolean))]}
 export function uniquePatternName(p:Project,name:string){const names=new Set(p.patterns.map(x=>x.name));if(!names.has(name))return name;for(let i=2;;i++){if(!names.has(name+' '+i))return name+' '+i}}
 export function copyPattern(p:Project,pat:Pattern,name=pat.name+' copy'):Pattern{return {...structuredClone(pat),id:uid(),name:uniquePatternName(p,name),sounds:soundsFor(p,pat)}}
+export function boundHit(h:Hit,step:number,limit:number):Hit{
+ return {...h,step,...(h.fitSteps!==undefined?{fitSteps:Math.min(h.fitSteps,limit-step)}:{}),...(h.lengthSteps!==undefined?{lengthSteps:Math.min(h.lengthSteps,limit-step)}:{})};
+}
 export function resizePattern(pat:Pattern,bars:number,repeat=true):Pattern {
- const hits=pat.hits.filter(h=>h.step<bars*16).map(h=>({...h, ...(h.fitSteps!==undefined?{fitSteps:Math.min(h.fitSteps,bars*16-h.step)}:{})}));
- if(repeat&&bars>pat.bars)for(let offset=pat.bars*16;offset<bars*16;offset+=pat.bars*16)for(const h of pat.hits)if(h.step+offset<bars*16)hits.push({...h,step:h.step+offset,...(h.fitSteps!==undefined?{fitSteps:Math.min(h.fitSteps,bars*16-h.step-offset)}:{})});
+ const hits=pat.hits.filter(h=>h.step<bars*16).map(h=>boundHit(h,h.step,bars*16));
+ if(repeat&&bars>pat.bars)for(let offset=pat.bars*16;offset<bars*16;offset+=pat.bars*16)for(const h of pat.hits)if(h.step+offset<bars*16)hits.push(boundHit(h,h.step+offset,bars*16));
  return {...pat,bars,hits};
 }
 export function presetPattern(p:Project,preset:Preset,melody=true):Pattern{
  const withLoop=!!preset.suggestedLoop&&melody,bars=2;
  const sounds=Object.fromEntries(p.tracks.map(t=>[t.id,t.role?preset.kit+'-'+t.role:t.asset]));
- if(withLoop)sounds.loop=preset.suggestedLoop!;if(melody&&p.tracks.some(t=>t.id==='bass'))sounds.bass='Sub';
+ if(withLoop)sounds.loop=preset.suggestedLoop!;if(melody&&p.tracks.some(t=>t.id==='bass'))sounds.bass=preset.bassInstrument||'Sub';if(melody&&preset.instrument)sounds.tone=preset.instrument;
  const hits:Hit[]=[];
  for(let b=0;b<bars;b++)for(const event of preset.events)hits.push({trackId:event.asset.split('-').slice(1).join('-'),step:event.step+b*16,velocity:event.velocity});
  if(withLoop)hits.push({trackId:'loop',step:0,velocity:.72});
  if(melody&&p.tracks.some(t=>t.id==='bass')){
   const notes=[{step:0,midi:33},{step:8,midi:33},{step:16,midi:29},{step:24,midi:31}];for(const note of notes)hits.push({trackId:'bass',velocity:.43,...note});
  }
- return {id:uid(),name:uniquePatternName(p,preset.name),bars,hits,sounds};
+ const result={id:uid(),name:uniquePatternName(p,preset.name),bars,hits,sounds};
+ return melody&&preset.feel?composePhrase(result,preset.key||p.key||defaultKey,preset.feel,'both'):result;
 }
 export type Variation='intro'|'main'|'break'|'fill';
 export function variation(p:Project,source:Pattern,kind:Variation,name=source.name+' '+kind):Pattern{
@@ -104,9 +110,9 @@ export function recallArrangement(p:Project,id:string):Project{
 }
 export function songRecipe(p:Project,preset:Preset,matchTempo=false,melody=true){
  const groove=presetPattern(p,preset,melody),intro=variation(p,groove,'intro',preset.name+' intro'),brk=variation(p,groove,'break',preset.name+' break'),fill=variation(p,groove,'fill',preset.name+' fill');
- const specs:[Pattern,string,number][]=[[intro,'Intro',2],[groove,'Main',4],[fill,'Transition',1],[brk,'Breakdown',2],[groove,'Return',4],[intro,'Outro',1]];
+ const specs:[Pattern,string,number][]=preset.feel==='busy'?[[intro,'Intro',1],[groove,'Drop',4],[fill,'Fill',1],[brk,'Breakdown',2],[groove,'Second drop',4],[intro,'Outro',1]]:preset.feel==='laidback'?[[intro,'Intro',2],[groove,'Verse',3],[brk,'Interlude',2],[groove,'Hook',4],[fill,'Turnaround',1],[intro,'Outro',2]]:[[intro,'Intro',2],[groove,'Main',4],[fill,'Transition',1],[brk,'Breakdown',2],[groove,'Return',4],[intro,'Outro',1]];
  const patterns=[intro,groove,brk,fill], sections=specs.map(([pat,name,repeats])=>({id:uid(),patternId:pat.id,name,repeats}));
- return {...snapshotArrangement(p),bpm:matchTempo?preset.bpm:p.bpm,patterns:[...p.patterns,...patterns],sections};
+ return {...snapshotArrangement(p),bpm:matchTempo?preset.bpm:p.bpm,...(melody&&preset.key?{key:preset.key}:{}),patterns:[...p.patterns,...patterns],sections};
 }
 export function addLoop(pat:Pattern,trackId:string,assetBars:number,replace=true):Pattern {
  const hits=replace?pat.hits.filter(h=>h.trackId!==trackId):pat.hits.slice();
@@ -127,12 +133,12 @@ export function validateProject(p:unknown,c:Catalog):asserts p is Project{
  const distinct=(a:{id:string}[])=>a.every(x=>typeof x.id==='string'&&x.id.length>0)&&new Set(a.map(x=>x.id)).size===a.length;
  if(!distinct(q.tracks)||!distinct(q.patterns)||!distinct(q.sections)||!distinct(q.clips)||q.tracks.length>20||q.patterns.length>64||q.sections.length>128||q.clips.length>64)bad();
  if(q.key!==undefined&&(!q.key||!Number.isInteger(q.key.root)||q.key.root<0||q.key.root>11||!Object.hasOwn(scaleIntervals,q.key.mode)))bad();
- if(q.songLoop!==undefined&&typeof q.songLoop!=='boolean'||q.normalize!==undefined&&typeof q.normalize!=='boolean')bad();
- for(const t of q.tracks)if(!finite(t.gain,0,2)||!finite(t.pan,-1,1)||!finite(t.cutoff,20,22000)||typeof t.name!=='string'||(t.asset&&!c.assets[t.asset]))bad();
+ if(q.songLoop!==undefined&&typeof q.songLoop!=='boolean'||q.normalize!==undefined&&typeof q.normalize!=='boolean'||q.exportTail!==undefined&&typeof q.exportTail!=='boolean')bad();
+ for(const t of q.tracks){if(t.fx!==undefined&&(!t.fx||!finite(t.fx.reverb,0,1)||!finite(t.fx.delay,0,1)||!finite(t.fx.drive,0,1)||!finite(t.fx.highpass,0,2000)))bad();if(!finite(t.gain,0,2)||!finite(t.pan,-1,1)||!finite(t.cutoff,20,22000)||typeof t.name!=='string'||(t.asset&&!c.assets[t.asset]))bad();}
  for(const clip of q.clips)if(!finite(clip.sampleRate,8000,192000)||!Number.isInteger(clip.frames)||clip.frames<1||clip.frames>clip.sampleRate*30||![1,2].includes(clip.channels)||typeof clip.name!=='string')bad();
  for(const pad of q.pads)if(pad){const clip=q.clips.find(x=>x.id===pad.clipId);if(!clip||!Number.isInteger(pad.start)||!Number.isInteger(pad.end)||pad.start<0||pad.end<=pad.start||pad.end>(clip?.frames??0)||!finite(pad.semitones,-24,24)||!finite(pad.gain,0,2))bad()}
  for(const pat of q.patterns){if(![1,2,4].includes(pat.bars)||!Array.isArray(pat.hits)||typeof pat.name!=='string'||pat.hits.length>2048)bad();if(pat.sounds!==undefined&&(typeof pat.sounds!=='object'||pat.sounds===null||Array.isArray(pat.sounds)||Object.entries(pat.sounds).some(([k,v])=>!q.tracks.some(t=>t.id===k)||typeof v!=='string'||v!==''&&!c.assets[v])))bad();
- for(const h of pat.hits){if(!q.tracks.some(t=>t.id===h.trackId)||!Number.isInteger(h.step)||h.step<0||h.step>=16*pat.bars||!finite(h.velocity,0,1)|| (h.pad!==undefined&&(!Number.isInteger(h.pad)||h.pad<0||h.pad>15))||(h.midi!==undefined&&!finite(h.midi,0,127))||(h.fitSteps!==undefined&&(!Number.isInteger(h.fitSteps)||h.pad===undefined||h.fitSteps<1||h.fitSteps>pat.bars*16-h.step)))bad()}}
+ for(const h of pat.hits){if(!q.tracks.some(t=>t.id===h.trackId)||!Number.isInteger(h.step)||h.step<0||h.step>=16*pat.bars||!finite(h.velocity,0,1)|| (h.pad!==undefined&&(!Number.isInteger(h.pad)||h.pad<0||h.pad>15))||(h.midi!==undefined&&(!Number.isInteger(h.midi)||!finite(h.midi,0,127)))||(h.pitchLock!==undefined&&(typeof h.pitchLock!=='boolean'||h.fitSteps===undefined))||(h.lengthSteps!==undefined&&(!Number.isInteger(h.lengthSteps)||h.midi===undefined||!['tone','bass'].includes(h.trackId)||h.lengthSteps<1||h.lengthSteps>pat.bars*16-h.step))||(h.fitSteps!==undefined&&(!Number.isInteger(h.fitSteps)||h.pad===undefined||h.fitSteps<1||h.fitSteps>pat.bars*16-h.step)))bad()}}
  const validSection=(s:Section)=>q.patterns.some(p=>p.id===s.patternId)&&Number.isInteger(s.repeats)&&s.repeats>=1&&s.repeats<=16&&(s.name===undefined||typeof s.name==='string');
  for(const s of q.sections)if(!validSection(s))bad();
  if(q.arrangements!==undefined){if(!Array.isArray(q.arrangements)||q.arrangements.length>32||!distinct(q.arrangements))bad();for(const a of q.arrangements){if(typeof a.name!=='string'||!finite(a.bpm,60,180)||!finite(a.swing,0,1)||!Array.isArray(a.sections)||a.sections.length>128||!distinct(a.sections)||!a.sections.every(validSection))bad()}}
