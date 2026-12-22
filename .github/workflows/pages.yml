@@ -22,7 +22,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Set up browser test runtime
+        timeout-minutes: 5
+        run: |
+          pip install playwright
+          if command -v google-chrome >/dev/null && google-chrome --version; then
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
       - run: |
           mkdir -p /tmp/beats-preview
           cp -r dist /tmp/beats-preview/Beats
