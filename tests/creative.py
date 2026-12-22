@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     p.get_by_text('Chop & assign 4 pads').wait_for()
     p.get_by_role('button',name='Detect transients',exact=True).click()
     p.get_by_text('3 onsets detected · 4 slices.',exact=False).wait_for()
-    assert p.locator('.wave-cut').count()==5
+    assert p.locator('.wave-marker').count()==5
     p.screenshot(path='/tmp/beats-v4-chops.png')
     p.get_by_text('Chop & assign 4 pads').click();p.get_by_text('4 of 16 assigned').wait_for()
     # Import a 2 second original 220 Hz test tone, fit to four seconds.

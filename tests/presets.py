@@ -13,9 +13,9 @@ with sync_playwright() as pw:
  page.screenshot(path='/tmp/beats-v2-mobile.png')
  page.get_by_role('button',name='✦ Presets',exact=True).click()
  page.get_by_label('Preset style').select_option('House')
- assert page.locator('article.recipe').count()==2
+ assert page.locator('article.recipe').count()==5
  page.get_by_label('Preset style').select_option('all')
- assert page.locator('article.recipe').count()==20
+ assert page.locator('article.recipe').count()==80
  page.get_by_text('Match preset tempo (changes project BPM)').click()
  tide=page.locator('article.recipe').filter(has=page.get_by_role('heading',name='Tide',exact=True))
  tide.get_by_label('Preview preset Tide').click()

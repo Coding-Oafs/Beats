@@ -6,6 +6,18 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.6 — Pocket creator
+
+- **Quick create**: generate an editable hook in Chill, Bounce or Hype mode; lock drums, bass, keys or samples; audition different seeds and keep a favorite as a new pattern. Build an archived short, verse/chorus or dance arrangement from your own beat. Smart loop matching ranks known key/scale and tempo, fits with pitch-preserving stretch and suggests transposition; unknown keys are not treated as a match. Fitted loops use a free sample pad, never overwrite existing pads.
+- **317 original WAV sounds / 80 templates**: 25 drum kits, 64 pitched sounds and 103 loops. The deterministic JavaScript generator builds 270 new sounds and 60 templates locally; the original 47 WAVs remain byte-identical. No external audio or account, and only required generated sounds are decoded. Expanded sounds are included in the offline service worker (about 24 MiB extra on first cache). All pack assets are original synthesis; generated waves and arrangements can be reused in your songs.
+- **Sample**: zoom/pan waveform, draggable trims and slice markers, 10 ms trim nudges, editable selected chop boundary, loop seam crossfade and granular texture (draft undo retains the original). Assign a captured sample to Keys using a chosen MIDI root, then play it chromatically in Roll or Pads. A single sample is not a multisample instrument.
+- **Effects / mixing**: chorus, tremolo, stepped-amplitude bit crush and modulated all-pass phaser, Dream and Retro profiles, approximate EQ response graph, automation point graph and rendered sample peak/RMS/side analysis. These are not continuous sample-accurate automation, LUFS or true-peak measurements.
+- **Timeline**: add independent audio lanes (maximum 20 tracks total). **Mixer**: export all active tracks as a ZIP of WAVs, up to 64 MiB; existing master-chain isolation means these are not lossless additive stems. Up to four-minute iPhone and six-minute other-device single WAV exports, subject to available memory; still one bounded offline render, not unlimited streaming.
+- **Project**: optional Spotify reference URL opens Spotify for listening; no access to account, Spotify audio or network dependency. Export/restore whole studio with current and saved projects plus personal samples, bounded to 80 MiB; additive import with checksums and no replacement of existing projects. Recovery checkpoints are separate. Use Files/iCloud Drive manually to move these backups. Drag across a drum row to paint or erase a group of steps with one undo.
+- Remains free, static, installable and offline-capable with no backend or required Spotify subscription. All personal audio and reference links stay in local project data unless you explicitly export a file.
+
+Still future work: true ML stem separation, cloud sync, arbitrary multi-sample mappings, certified loudness/true-peak limiting, continuous automation of sustained sound, freezing, full MIDI workflow, streaming long-form exports and physical-device performance validation.
+
 ## v0.5.1 — iPhone audio routing
 
 On supported Safari/iPhone Home Screen web apps, Beats requests the Audio Session API's music playback type from the Play or audition gesture, so playback is intended to continue with the device in Silent Mode. Recording temporarily requests play-and-record and restores playback on stop/cancel or denial. Browsers without this optional API retain their default behavior. This does not promise playback in the background or with the screen locked. Media volume still applies.
@@ -56,8 +68,10 @@ All audio stays local. The included original starter pack has five kits, twenty 
 
 ## Current limitations
 
-Desktop tab capture requires a shareable audio track; mobile support varies. Import previews the first 30 seconds of shorter decoded songs and offers real-time source capture for longer songs. Exports are limited to three minutes. Pad overdubs are quantized to the next step. Physical iPhone verification remains required. See docs/ for the original plan and verification results.
+Desktop tab capture requires a shareable audio track; mobile support varies. Import previews the first 30 seconds of shorter decoded songs and offers real-time source capture for longer songs. Exports have bounded memory and duration limits noted above. Pad overdubs are quantized to the next step. Physical iPhone verification remains required. See docs/ for the original plan and verification results.
 
 ## Checks
 
 `npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, creative studio, and studio expansion workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
+
+Quick create offers an audible matched-loop preview before adding. The piano roll also supports group selection, transposition, copy/paste and delete. On supporting devices, Project → Share last WAV opens the native share sheet for files up to 24 MiB; use the ordinary download for larger files. Metro click and one-bar record count-in use the same audio clock and cue output (not the mix recording bus); count-in is opt-in. Unused decoded expansion sounds are evicted past a small cache budget.
