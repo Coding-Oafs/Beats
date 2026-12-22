@@ -6,6 +6,18 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.5 — Studio expansion
+
+- **Timeline** is a separate, multitrack song editor. Convert Song sections into lane clips without altering them, or add pattern parts and recordings independently. Drag blocks to move and resize (quarter-beat snap), choose precise sixteenth-step positions, split, duplicate, loop source audio, change lanes, and zoom with buttons or a two-finger gesture. The timeline plays and exports using the same audio engine as Song. It supports up to 96 bars and 512 clips; export remains limited to three minutes.
+- **Sample tools** estimate tempo and pitch center / major-minor key when confident; audition chops individually or loop a preview, trim silence, apply fades, normalize and reverse the selected audio, and undo the last draft edit. Save selections to My samples, or place them on the timeline. Microphone recordings made while the timeline plays remember the current step; adjust their alignment in the inspector.
+- **Sounds → My samples** is a browser-local reusable library with search, tags, favorites, preview and independent copies in projects. Assign saved samples to drum lanes, then save and recall named custom kits within a project. Project backups include their copies, not the entire personal library.
+- **Live** launches patterns at loop boundaries, enlarges pad access, and offers sixteenth/eighth/quarter grid overdub recording. **Compose** adds chord progressions, arpeggios, higher counter-melodies, bounded timing/velocity humanization, and editable two-oscillator instrument presets with filter, ADSR, detune, layer waveform and vibrato. The Roll and Keys can play saved synths.
+- Import Standard MIDI type 0/1 notes as a new up-to-four-bar pattern, and export pitched Keys/Bass notes and tempo for a pattern, Song or Timeline. This is not a general-purpose MIDI project importer: channel 2 maps to bass, other pitched channels to keys, drums and MIDI control changes are omitted.
+- **Mixer** adds three-band EQ, per-voice compression, kick-triggered ducking, stereo peak meters, clean/warm/loud mastering and interpolated automation points for volume, pan, low-pass, reverb and delay. Automation is evaluated at scheduled note onsets rather than sample-accurate continuous automation of sustained notes. Effects and master chain are shared by live and offline rendering.
+- **Project** adds a quick-start guide and recovery checkpoints: up to three local snapshots spaced five minutes apart for projects under 24 MiB of decoded PCM, manual checkpoints, side-by-side metadata comparison and reopening a recovered version as a separate project.
+
+Experimental stereo center/side extraction is available on stereo samples. It is **not** AI-based vocal/drum/bass/instrument isolation. True local stem separation requires separate model/license, memory, speed and physical iPhone testing before inclusion. No recordings are sent to a server.
+
 ## v0.4 — Creative studio
 
 - **Sample → Detect transients** locates attacks in the selected range, displays slice boundaries, and assigns up to 16 playable chops. Set sensitivity and maximum slices; use equal slices for smooth sustained sounds. Trim individual samples in Pads.
@@ -42,4 +54,4 @@ Desktop tab capture requires a shareable audio track; mobile support varies. Imp
 
 ## Checks
 
-`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, and creative studio workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
+`npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, creative studio, and studio expansion workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
