@@ -74,4 +74,4 @@ Desktop tab capture requires a shareable audio track; mobile support varies. Imp
 
 `npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, creative studio, and studio expansion workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
 
-Quick create offers an audible matched-loop preview before adding. Metro click and one-bar record count-in use the same audio clock and cue output (not the mix recording bus); count-in is opt-in. Unused decoded expansion sounds are evicted past a small cache budget.
+Quick create offers an audible matched-loop preview before adding. The piano roll also supports group selection, transposition, copy/paste and delete. On supporting devices, Project → Share last WAV opens the native share sheet for files up to 24 MiB; use the ordinary download for larger files. Metro click and one-bar record count-in use the same audio clock and cue output (not the mix recording bus); count-in is opt-in. Unused decoded expansion sounds are evicted past a small cache budget.

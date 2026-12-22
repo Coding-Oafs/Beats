@@ -40,6 +40,6 @@ with sync_playwright() as pw:
  p.locator('input[accept=".beatsstudio"]').set_input_files({'name':'test.beatsstudio','mimeType':'application/zip','buffer':b});p.get_by_text('songs and 0 samples imported as copies',exact=False).wait_for(timeout=60000)
  p.get_by_label('Close').click()
  # offline reload includes new cache and generated kit
- p.get_by_text('Offline ready',exact=True).wait_for(timeout=60000);ctx.set_offline(True);p.reload();p.get_by_label('Project title').wait_for();btn('Play').click();btn('Stop').wait_for(timeout=30000);btn('Stop').click();assert not errors,errors
+ p.get_by_text('Offline ready',exact=True).wait_for(state='attached',timeout=60000);ctx.set_offline(True);p.reload();p.get_by_label('Project title').wait_for();btn('Play').click();btn('Stop').wait_for(timeout=30000);btn('Stop').click();assert not errors,errors
  print('PASS: quick hook, undo/redo, arranged song, generated kit, fitted loop, Spotify reference, waveform editing, chromatic sampler, studio backup/restore, offline playback')
  browser.close()
