@@ -33,6 +33,7 @@ jobs:
           python tests/presets.py
           python tests/studio.py
           python tests/creative.py
+          python tests/expansion.py
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
