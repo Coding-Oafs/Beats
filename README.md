@@ -6,6 +6,12 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.5.1 — iPhone audio routing
+
+On supported Safari/iPhone Home Screen web apps, Beats requests the Audio Session API's music playback type from the Play or audition gesture, so playback is intended to continue with the device in Silent Mode. Recording temporarily requests play-and-record and restores playback on stop/cancel or denial. Browsers without this optional API retain their default behavior. This does not promise playback in the background or with the screen locked. Media volume still applies.
+
+Project → **Audio output** displays the engine state and session type, plays a test tone or a plain device audio test, and restarts audio without touching project storage. A stalled recording worklet no longer blocks music playback. The v0.5 mixer, effects and master chain are unchanged.
+
 ## v0.5 — Studio expansion
 
 - **Timeline** is a separate, multitrack song editor. Convert Song sections into lane clips without altering them, or add pattern parts and recordings independently. Drag blocks to move and resize (quarter-beat snap), choose precise sixteenth-step positions, split, duplicate, loop source audio, change lanes, and zoom with buttons or a two-finger gesture. The timeline plays and exports using the same audio engine as Song. It supports up to 96 bars and 512 clips; export remains limited to three minutes.
