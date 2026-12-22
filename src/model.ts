@@ -1,9 +1,10 @@
-import {type PresetParts,type SavedPart,grooves,grooveHits,presetParts,presetNoteHits,partIds,partTracks,progressions} from './part-patterns.ts';
+import {type PresetParts,type SavedPart,grooves,grooveHits,presetParts,presetNoteHits,partIds,partTracks,progressions,isMelodyLayer,isPitchedTrack,type MelodyLayer,partHits,defaultHarmony} from './part-patterns.ts';
 import type {TimelineClip,Automation,Synth,MasterMode,EQ} from './studio.ts';
 export type FX={reverb:number;delay:number;drive:number;highpass:number;chorus?:number;tremolo?:number;crush?:number;phaser?:number};
 export const defaultFX:FX={reverb:0,delay:0,drive:0,highpass:0,chorus:0,tremolo:0,crush:0,phaser:0};
-export type Asset = {path:string; frames:number; kind:string; origin:string; sha256:string; kit?:string; role?:string; rootMidi?:number; bpm?:number; bars?:number;family?:string;key?:MusicalKey};
-export type Preset={name:string;bpm:number;kit:string;steps:number;events:{asset:string;step:number;velocity:number}[];suggestedLoop?:string;genre?:string;instrument?:string;bassInstrument?:string;feel?:PhraseStyle;key?:MusicalKey;parts?:PresetParts};
+export type SampleZone={path:string;frames:number;rootMidi:number;sha256:string;loopStart?:number;loopEnd?:number;source?:string;sourceSha256?:string};
+export type Asset = {path:string; frames:number; kind:string; origin:string; sha256:string; kit?:string; role?:string; rootMidi?:number; bpm?:number; bars?:number;family?:string;key?:MusicalKey;recorded?:boolean;zones?:SampleZone[]};
+export type Preset={name:string;bpm:number;kit:string;steps:number;events:{asset:string;step:number;velocity:number}[];suggestedLoop?:string;genre?:string;instrument?:string;bassInstrument?:string;chordInstrument?:string;feel?:PhraseStyle;key?:MusicalKey;parts?:PresetParts};
 export type Catalog={version:number;sampleRate:number;assets:Record<string,Asset>;patterns:Preset[]};
 export type Track={id:string;name:string;asset:string;gain:number;pan:number;mute:boolean;solo:boolean;cutoff:number;role?:string;fx?:FX;eq?:EQ};
 export type Hit={trackId:string;step:number;velocity:number;pad?:number;midi?:number;fitSteps?:number;pitchLock?:boolean;lengthSteps?:number;timing?:number;clipId?:string;clipOffset?:number;loopAudio?:boolean};
@@ -25,6 +26,25 @@ export function fromPreset(p:Preset):Project{
 export const defaultKey:MusicalKey={root:9,mode:'minor'};
 export const scaleIntervals:Record<ScaleMode,number[]>={minor:[0,2,3,5,7,8,10],major:[0,2,4,5,7,9,11],pentatonic:[0,3,5,7,10]};
 export const scaleNote=(key:MusicalKey,octave:number,degree:number)=>12*(octave+1)+key.root+12*Math.floor(degree/scaleIntervals[key.mode].length)+scaleIntervals[key.mode][((degree%scaleIntervals[key.mode].length)+scaleIntervals[key.mode].length)%scaleIntervals[key.mode].length];
+export const assetFiles=(a:Asset)=>a.zones?.length?a.zones:[a];
+export function nearestZone(a:Asset,midi:number){return a.zones?.reduce((best,z)=>Math.abs(z.rootMidi-midi)<Math.abs(best.rootMidi-midi)?z:best)}
+export const canAddLayer=(p:Project)=>p.tracks.filter(t=>isMelodyLayer(t.id)).length<8&&p.tracks.length<(p.tracks.some(t=>t.id==='audio')?20:19);
+export function addMelodyLayer(p:Project,patternId:string,asset:string,name:string,start:'blank'|'copy'|'phrase',source='tone',phrase='phrase-11'): {project:Project;id:MelodyLayer}{
+ if(!canAddLayer(p))throw Error('No free melody tracks in this project.');
+ const id=Array.from({length:8},(_,i)=>('melody-'+(i+1)) as MelodyLayer).find(id=>!p.tracks.some(t=>t.id===id))!;
+ const pattern=p.patterns.find(pt=>pt.id===patternId);if(!pattern)throw Error('Pattern not found');
+ const key=p.key||defaultKey;
+ const notes=start==='copy'?pattern.hits.filter(h=>h.trackId===source&&h.midi!==undefined).map(h=>({...h,trackId:id})):start==='phrase'?partHits(id,phrase,pattern.bars,key,pattern.harmony||defaultHarmony(key)):[];
+ if(pattern.hits.length+notes.length>2048)throw Error('Pattern has too many notes. Try an empty layer.');
+ const label=name.trim().slice(0,32)||'Melody '+id.slice(7),used=new Set(p.tracks.map(t=>t.name));let title=label;for(let n=2;used.has(title);n++)title=label.slice(0,28)+' '+n;
+ const t={...makeTrack(id,title,asset),gain:.55,pan:0.08*(Number(id.slice(7))%2?1:-1)};
+ const project={...p,tracks:[...p.tracks,t],patterns:p.patterns.map(pt=>pt.id===patternId?{...pt,hits:[...pt.hits,...notes]}:pt)};
+ return {project,id};
+}
+export function removeMelodyLayer(p:Project,id:string):Project{
+ if(!isMelodyLayer(id))return p;
+ return {...p,tracks:p.tracks.filter(t=>t.id!==id),patterns:p.patterns.map(pt=>{const sounds={...pt.sounds};delete sounds[id];return {...pt,sounds,hits:pt.hits.filter(h=>h.trackId!==id)}}),timeline:p.timeline?.filter(t=>t.trackId!==id),automation:p.automation?.filter(t=>t.trackId!==id)};
+}
 export type PhraseStyle='laidback'|'groove'|'busy';
 export type PhraseTarget='tone'|'bass'|'both';
 // Replaces only the chosen melodic lane(s). Every generated note belongs to the chosen scale.
@@ -82,7 +102,7 @@ export function presetPattern(p:Project,preset:Preset,melody=true):Pattern{
  const withLoop=!!preset.suggestedLoop&&melody&&!preset.parts,bars=2,r=preset.parts||presetParts(preset.genre||'',preset.name,[...preset.name].reduce((n,c)=>n+c.charCodeAt(0),0)%3);
  const sounds=Object.fromEntries(p.tracks.map(t=>[t.id,t.role?preset.kit+'-'+t.role:t.asset]));
  if(withLoop)sounds.loop=preset.suggestedLoop!;if(melody&&p.tracks.some(t=>t.id==='bass'))sounds.bass=preset.bassInstrument||'Sub';if(melody&&preset.instrument)sounds.tone=preset.instrument;
- if(melody&&p.tracks.some(t=>t.id==='chords'))sounds.chords=preset.instrument||'Velvet';
+ if(melody&&p.tracks.some(t=>t.id==='chords'))sounds.chords=preset.chordInstrument||preset.instrument||'Velvet';
  let hits:Hit[]=[];const groove=preset.parts&&grooves.find(g=>g.id===r.groove);
  if(groove)hits=grooveHits(groove,bars,r.variant);else for(let b=0;b<bars;b++)for(const event of preset.events)hits.push({trackId:event.asset.split('-').slice(1).join('-'),step:event.step+b*16,velocity:event.velocity});
  if(withLoop)hits.push({trackId:'loop',step:0,velocity:.54});
@@ -93,7 +113,7 @@ export function presetPattern(p:Project,preset:Preset,melody=true):Pattern{
 export type Variation='intro'|'main'|'break'|'fill';
 export function variation(p:Project,source:Pattern,kind:Variation,name=source.name+' '+kind):Pattern{
  const pat=copyPattern(p,source,name);
- if(kind==='intro')pat.hits=pat.hits.filter(h=>h.trackId==='loop'||h.trackId==='tone'||h.trackId==='chords'||h.trackId==='pads'||h.trackId==='hat'&&h.step%4===0||h.trackId==='kick'&&h.step%16===0).map(h=>({...h,velocity:h.velocity*.8}));
+ if(kind==='intro')pat.hits=pat.hits.filter(h=>h.trackId==='loop'||h.trackId==='tone'||h.trackId==='chords'||isMelodyLayer(h.trackId)||h.trackId==='pads'||h.trackId==='hat'&&h.step%4===0||h.trackId==='kick'&&h.step%16===0).map(h=>({...h,velocity:h.velocity*.8}));
  if(kind==='break')pat.hits=pat.hits.filter(h=>h.trackId!=='kick'&&h.trackId!=='bass'&&h.trackId!=='clap'&&!(h.trackId==='snare'&&h.step%16===4)).map(h=>({...h,velocity:h.velocity*.8}));
  if(kind==='fill'){
  const end=pat.bars*16;for(const step of [end-4,end-3,end-2,end-1])if(!pat.hits.some(h=>h.trackId==='rim'&&h.step===step))pat.hits.push({trackId:'rim',step,velocity:step===end-1?.85:.55});
@@ -151,7 +171,7 @@ export function validateProject(p:unknown,c:Catalog):asserts p is Project{
  for(const clip of q.clips)if(!finite(clip.sampleRate,8000,192000)||!Number.isInteger(clip.frames)||clip.frames<1||clip.frames>clip.sampleRate*30||![1,2].includes(clip.channels)||typeof clip.name!=='string'||(clip.rootMidi!==undefined&&(!Number.isInteger(clip.rootMidi)||!finite(clip.rootMidi,0,127))))bad();
  for(const pad of q.pads)if(pad){const clip=q.clips.find(x=>x.id===pad.clipId);if(!clip||!Number.isInteger(pad.start)||!Number.isInteger(pad.end)||pad.start<0||pad.end<=pad.start||pad.end>(clip?.frames??0)||!finite(pad.semitones,-24,24)||!finite(pad.gain,0,2))bad()}
  for(const pat of q.patterns){if(![1,2,4].includes(pat.bars)||!Array.isArray(pat.hits)||typeof pat.name!=='string'||pat.hits.length>2048)bad();if(pat.sounds!==undefined&&(typeof pat.sounds!=='object'||pat.sounds===null||Array.isArray(pat.sounds)||Object.entries(pat.sounds).some(([k,v])=>!q.tracks.some(t=>t.id===k)||typeof v!=='string'||!validAsset(v))))bad();
- for(const h of pat.hits){if(!q.tracks.some(t=>t.id===h.trackId)||!Number.isInteger(h.step)||h.step<0||h.step>=16*pat.bars||!finite(h.velocity,0,1)||(h.timing!==undefined&&!finite(h.timing,-.25,.25))|| (h.pad!==undefined&&(!Number.isInteger(h.pad)||h.pad<0||h.pad>15))||(h.midi!==undefined&&(!Number.isInteger(h.midi)||!finite(h.midi,0,127)))||(h.pitchLock!==undefined&&(typeof h.pitchLock!=='boolean'||h.fitSteps===undefined))||(h.lengthSteps!==undefined&&(!Number.isInteger(h.lengthSteps)||h.midi===undefined||!['tone','bass','chords'].includes(h.trackId)||h.lengthSteps<1||h.lengthSteps>pat.bars*16-h.step))||(h.fitSteps!==undefined&&(!Number.isInteger(h.fitSteps)||h.pad===undefined||h.fitSteps<1||h.fitSteps>pat.bars*16-h.step)))bad()}}
+ for(const h of pat.hits){if(!q.tracks.some(t=>t.id===h.trackId)||!Number.isInteger(h.step)||h.step<0||h.step>=16*pat.bars||!finite(h.velocity,0,1)||(h.timing!==undefined&&!finite(h.timing,-.25,.25))|| (h.pad!==undefined&&(!Number.isInteger(h.pad)||h.pad<0||h.pad>15))||(h.midi!==undefined&&(!Number.isInteger(h.midi)||!finite(h.midi,0,127)))||(h.pitchLock!==undefined&&(typeof h.pitchLock!=='boolean'||h.fitSteps===undefined))||(h.lengthSteps!==undefined&&(!Number.isInteger(h.lengthSteps)||h.midi===undefined||!isPitchedTrack(h.trackId)||h.lengthSteps<1||h.lengthSteps>pat.bars*16-h.step))||(h.fitSteps!==undefined&&(!Number.isInteger(h.fitSteps)||h.pad===undefined||h.fitSteps<1||h.fitSteps>pat.bars*16-h.step)))bad()}}
  if(q.partLibrary!==undefined){
   if(!Array.isArray(q.partLibrary)||q.partLibrary.length>64||!distinct(q.partLibrary))bad();
   for(const item of q.partLibrary){

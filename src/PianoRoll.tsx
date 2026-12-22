@@ -1,17 +1,20 @@
+import {isPitchedTrack} from './part-patterns';
+import {InstrumentOptions} from './InstrumentOptions';
 import React,{useEffect,useRef,useState} from 'react';
 import {boundHit,defaultKey,scaleIntervals,soundFor,type Catalog,type Hit,type Pattern,type Project} from './model';
 const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const label=(m:number)=>names[m%12]+(Math.floor(m/12)-1);
-type PitchedTrack='tone'|'bass'|'chords';
+type PitchedTrack=string;
 type Selected={step:number;midi:number};
-type Props={project:Project;pattern:Pattern;catalog:Catalog;playhead:number;playing:boolean;onEdit:(fn:(p:Pattern)=>Pattern)=>void;onSound:(id:string,asset:string)=>void;onNote:(id:PitchedTrack,midi:number)=>void};
+type Props={project:Project;pattern:Pattern;catalog:Catalog;playhead:number;playing:boolean;onEdit:(fn:(p:Pattern)=>Pattern)=>void;onSound:(id:string,asset:string)=>void;onNote:(id:PitchedTrack,midi:number)=>void;onAddLayer:()=>void};
 const same=(h:Hit,track:PitchedTrack,s:Selected)=>h.trackId===track&&h.step===s.step&&h.midi===s.midi;
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(max,n));
-export function PianoRoll({project,pattern,catalog,playhead,playing,onEdit,onSound,onNote}:Props){
+export function PianoRoll({project,pattern,catalog,playhead,playing,onEdit,onSound,onNote,onAddLayer}:Props){
  const [multi,setMulti]=useState(false),[group,setGroup]=useState<string[]>([]),[copied,setCopied]=useState<Hit[]>([]);
  const [track,setTrack]=useState<PitchedTrack>('tone'),[bar,setBar]=useState(0),[base,setBase]=useState(48),[selected,setSelected]=useState<Selected>(),[defaultLength,setDefaultLength]=useState(2),[defaultVelocity,setDefaultVelocity]=useState(.8),[ghost,setGhost]=useState<Hit|null>(null);
  const grid=useRef<HTMLDivElement>(null),scroll=useRef<HTMLDivElement>(null);
  const drag=useRef<{hit:Hit;x:number;y:number;width:number;resize:boolean;next:Hit;moved:boolean}|null>(null);
+ useEffect(()=>{if(!project.tracks.some(t=>t.id===track))setTrack('tone')},[project.tracks,track]);
  const hits=pattern.hits.filter(h=>h.trackId===track&&h.midi!==undefined);
  const active=selected?hits.find(h=>same(h,track,selected)):undefined,limit=pattern.bars*16,currentBar=Math.min(bar,pattern.bars-1),first=currentBar*16,last=first+16;
  const key=project.key||defaultKey;
@@ -53,7 +56,8 @@ export function PianoRoll({project,pattern,catalog,playhead,playing,onEdit,onSou
  const pitches=Array.from({length:24},(_,i)=>base+23-i);
  return <section className="panel roll-panel">
   <div className="section-head"><div><h2>Piano roll</h2><p>{pattern.name} · {names[key.root]} {key.mode}</p></div><div className="seg"><button className={track==='tone'?'on':''} onClick={()=>setTrack('tone')}>Keys</button><button className={track==='bass'?'on':''} onClick={()=>setTrack('bass')}>Bass</button>{project.tracks.some(t=>t.id==='chords')&&<button className={track==='chords'?'on':''} onClick={()=>setTrack('chords')}>Chords</button>}</div></div>
-  <div className="roll-tools"><select aria-label="Piano roll instrument" value={soundFor(project,pattern,track)} onChange={ev=>onSound(track,ev.target.value)}>{Object.entries(catalog.assets).filter(([,a])=>a.kind==='tones').map(([id,a])=><option key={id} value={id}>{id}{a.family?' · '+a.family:''}</option>)}{project.clips.filter(c=>c.rootMidi!==undefined).map(c=><option key={c.id} value={'sample:'+c.id}>{c.name} · sampler</option>)}{project.synths?.map(s=><option key={s.id} value={'synth:'+s.id}>{s.name}</option>)}</select><button aria-label="Piano roll lower octave" disabled={base===0} onClick={()=>setBase(x=>Math.max(0,x-12))}>Oct −</button><button aria-label="Piano roll higher octave" disabled={base===104} onClick={()=>setBase(x=>Math.min(104,x+12))}>Oct ＋</button></div>
+  <div className="line"><select className="roll-layer-select" aria-label="Piano roll track" value={track} onChange={e=>setTrack(e.target.value)}>{project.tracks.filter(t=>isPitchedTrack(t.id)).map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select><button onClick={onAddLayer}>＋ Layer</button></div>
+  <div className="roll-tools"><select aria-label="Piano roll instrument" value={soundFor(project,pattern,track)} onChange={ev=>onSound(track,ev.target.value)}><InstrumentOptions c={catalog} p={project}/></select><button aria-label="Piano roll lower octave" disabled={base===0} onClick={()=>setBase(x=>Math.max(0,x-12))}>Oct −</button><button aria-label="Piano roll higher octave" disabled={base===104} onClick={()=>setBase(x=>Math.min(104,x+12))}>Oct ＋</button></div>
   <div className="line roll-group"><button className={multi?'on':''} aria-pressed={multi} onClick={()=>{setMulti(x=>!x);setGroup([])}}>Multi-select</button>{multi&&<><button onClick={()=>setGroup(hits.filter(h=>h.step>=first&&h.step<last).map(groupKey))}>Select bar</button><button disabled={!group.length} onClick={()=>transposeGroup(-1)}>Pitch −</button><button disabled={!group.length} onClick={()=>transposeGroup(1)}>Pitch ＋</button><button disabled={!group.length} onClick={()=>setCopied(hits.filter(h=>group.includes(groupKey(h))).map(h=>({...h})))}>Copy group</button><button disabled={!copied.length} onClick={pasteGroup}>Paste to bar</button><button disabled={!group.length} onClick={()=>{onEdit(pt=>({...pt,hits:pt.hits.filter(h=>h.trackId!==track||!group.includes(groupKey(h)))}));setGroup([])}}>Delete group</button></>}</div><div className="roll-bars">{Array.from({length:pattern.bars},(_,i)=><button key={i} className={currentBar===i?'on':''} onClick={()=>setBar(i)}>Bar {i+1}</button>)}<small>{label(base)}–{label(base+23)} · 1/16 grid</small></div>
   <div className="roll-scroll" ref={scroll} aria-label="Scrollable piano roll">
    <div className="roll-grid" ref={grid}>

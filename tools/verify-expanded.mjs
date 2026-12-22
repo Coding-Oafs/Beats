@@ -1,11 +1,13 @@
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const dir='public/packs/starter-01',old=JSON.parse(await readFile(dir+'/catalog.json','utf8')),c=JSON.parse(await readFile(dir+'/generated/catalog.json','utf8'));
-if(Object.keys(c.assets).length!==317||c.patterns.length!==92)throw Error('Unexpected expanded catalog count');
+if(Object.keys(c.assets).length!==334||c.patterns.length!==98)throw Error('Unexpected expanded catalog count');
 for(const [id,a] of Object.entries(old.assets))if(c.assets[id].sha256!==a.sha256||c.assets[id].path!==a.path)throw Error('Old asset was replaced: '+id);
 for(const [id,a] of Object.entries(c.assets)){const b=await readFile(dir+'/'+a.path);if(createHash('sha256').update(b).digest('hex')!==a.sha256)throw Error('Checksum mismatch '+id);if(b.toString('ascii',0,4)!=='RIFF'||b.readUInt16LE(22)!==1||b.readUInt16LE(34)!==16||b.length!==44+2*a.frames)throw Error('Invalid PCM '+id);if(a.kind==='loops'&&Math.abs(a.frames-b.readUInt32LE(24)*240*a.bars/a.bpm)>1)throw Error('Invalid loop duration '+id);let peak=0;for(let i=44;i<b.length;i+=2)peak=Math.max(peak,Math.abs(b.readInt16LE(i)));if(peak<100||peak>=32767)throw Error('Invalid peak '+id)}
+const recorded=Object.entries(c.assets).filter(([,a])=>a.recorded);if(recorded.length!==17||recorded.reduce((n,[,a])=>n+a.zones.length,0)!==58)throw Error('Acoustic pack count');
+for(const [id,a] of recorded){if(a.zones.length<3||!a.zones.some(z=>z.path===a.path)||new Set(a.zones.map(z=>z.rootMidi)).size!==a.zones.length)throw Error('Invalid zones '+id);for(const z of a.zones){const b=await readFile(dir+'/'+z.path);if(createHash('sha256').update(b).digest('hex')!==z.sha256||b.toString('ascii',0,4)!=='RIFF'||b.readUInt16LE(22)!==1||b.readUInt16LE(34)!==16||b.length!==44+2*z.frames||!Number.isFinite(z.rootMidi)||z.rootMidi<0||z.rootMidi>127||!z.sourceSha256||!z.source.startsWith('https://raw.githubusercontent.com/')||(z.loopStart!==undefined&&!(z.loopStart>=0&&z.loopEnd>z.loopStart&&z.loopEnd<z.frames/b.readUInt32LE(24))))throw Error('Invalid acoustic zone '+z.path);}}
 for(const p of c.patterns){if(p.events.some(e=>!c.assets[e.asset]||e.step<0||e.step>=16||e.velocity<=0||e.velocity>1)||p.suggestedLoop&&c.assets[p.suggestedLoop]?.bpm!==p.bpm)throw Error('Invalid pattern '+p.name)}
 const actual=c.patterns.filter(p=>p.parts);
-if(actual.length!==72||new Set(actual.map(p=>p.events.map(e=>e.asset.split('-').at(-1)+':'+e.step).sort().join('|'))).size<60||new Set(actual.map(p=>p.parts.bass)).size<15||new Set(actual.map(p=>p.parts.lead)).size<20)throw Error('Insufficient musical variation in expanded presets');
-for(const p of actual)if(!c.assets[p.instrument]||!c.assets[p.bassInstrument])throw Error('Missing instrument '+p.name);
-console.log('Verified 317 original WAV assets, 92 templates, legacy checksums and exact loop durations');
+if(actual.length!==78||new Set(actual.map(p=>p.events.map(e=>e.asset.split('-').at(-1)+':'+e.step).sort().join('|'))).size<60||new Set(actual.map(p=>p.parts.bass)).size<15||new Set(actual.map(p=>p.parts.lead)).size<20)throw Error('Insufficient musical variation in expanded presets');
+for(const p of actual)if(!c.assets[p.instrument]||!c.assets[p.bassInstrument]||p.chordInstrument&&!c.assets[p.chordInstrument])throw Error('Missing instrument '+p.name);
+console.log('Verified 317 original sounds + 17 acoustic instruments (58 recorded notes), 98 templates, legacy checksums and exact loop durations');

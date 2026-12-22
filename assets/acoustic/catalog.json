@@ -1,0 +1,738 @@
+{
+  "Solo Violin": {
+    "kind": "tones",
+    "family": "Bowed strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/solo-violin-1.wav",
+        "frames": 46305,
+        "rootMidi": 54.99,
+        "sha256": "d56a07406ee01740751e77711dc08ccef1c1019c1c44e1fc20b0593c6d142c52",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G3_f.wav",
+        "sourceSha256": "80bae3776b0ccd3d4774f47429e829c7764f5fe6061ff844a8affc6ac68b7899"
+      },
+      {
+        "path": "acoustic/solo-violin-2.wav",
+        "frames": 46305,
+        "rootMidi": 67.007,
+        "sha256": "722c93663ffe2f44c36075ce569c0035cff3a4cd341c96dc0895eb4ca7bc5f11",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G4_f.wav",
+        "sourceSha256": "14e3ea3d5172722d4d2686bae5da3d603800a7a474fa295d98275a9410913822"
+      },
+      {
+        "path": "acoustic/solo-violin-3.wav",
+        "frames": 46305,
+        "rootMidi": 79.066,
+        "sha256": "3d7f7d93893ec5c9cadd4a7063395070a6c7827cb7ec6079b8d7fa03fe701e9e",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G5_f.wav",
+        "sourceSha256": "b5bb27541d6187e6eeb20baf50625ca35fc9d44c7f113936a9369bc7ce490a68"
+      },
+      {
+        "path": "acoustic/solo-violin-4.wav",
+        "frames": 46305,
+        "rootMidi": 90.912,
+        "sha256": "b491908da180844a46d9226381c0dc7151a7344f0e8935397524c94f73c755a7",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_G6_f.wav",
+        "sourceSha256": "68c49e55565810ea822866e3d39e51c1a5ad53cfa1a67bc25836ca7feac3fe0c"
+      }
+    ],
+    "path": "acoustic/solo-violin-1.wav",
+    "sha256": "d56a07406ee01740751e77711dc08ccef1c1019c1c44e1fc20b0593c6d142c52",
+    "frames": 46305,
+    "rootMidi": 54.99
+  },
+  "Pizzicato Violin": {
+    "kind": "tones",
+    "family": "Plucked strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/pizzicato-violin-1.wav",
+        "frames": 44100,
+        "rootMidi": 54.878,
+        "sha256": "3279690afcb2d0d7f49a19d3529d3f9468e76db6f48e6f810a073e16ae2aafc7",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G3_f_RR1.wav",
+        "sourceSha256": "dc56b8193aaa29d9a0704aeee8672437a00bd12ec5e964e9a02765ead48fcdf6"
+      },
+      {
+        "path": "acoustic/pizzicato-violin-2.wav",
+        "frames": 28649,
+        "rootMidi": 66.897,
+        "sha256": "8da115f3946e97b2edee2809b1e009fd918cd42d5f29c005571c72ba9883c484",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G4_f_RR1.wav",
+        "sourceSha256": "006bd7c4ae323a1b2076895ca74350a3cd7e2c82acfef3fcb1fb1b6f601c40dd"
+      },
+      {
+        "path": "acoustic/pizzicato-violin-3.wav",
+        "frames": 26316,
+        "rootMidi": 79.041,
+        "sha256": "7e1372ac30490100bcfac577c74d0693b4882fcb6f1e66d1125a2028f87f8432",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_G5_f_RR1.wav",
+        "sourceSha256": "855b7dfd084573bd84189a539ffd08ce05d701d7a2fcf7df7a87ce81e90af738"
+      },
+      {
+        "path": "acoustic/pizzicato-violin-4.wav",
+        "frames": 19854,
+        "rootMidi": 92.884,
+        "sha256": "2f1fdb5df1e0de69e0e7844f29b3c100b7bf9464fe7fb6b059b602a47c75f817",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Violin/Pizz/LLVln_Pizz_A6_f_RR1.wav",
+        "sourceSha256": "667b41d61ec54a033ff1f7024cff95ba6162f4d4bdb8b595740f306fd8588460"
+      }
+    ],
+    "path": "acoustic/pizzicato-violin-1.wav",
+    "sha256": "3279690afcb2d0d7f49a19d3529d3f9468e76db6f48e6f810a073e16ae2aafc7",
+    "frames": 44100,
+    "rootMidi": 54.878
+  },
+  "Viola Ensemble": {
+    "kind": "tones",
+    "family": "Bowed strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/viola-ensemble-1.wav",
+        "frames": 46305,
+        "rootMidi": 47.991,
+        "sha256": "8316c882967739751a1e66b9ff1389059851dd9b171f2ec47571fcfd07e7c38d",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_C2_v2_1.wav",
+        "sourceSha256": "09db4ed2c8eda02d1f6a27258a2292b56e65e94ecc0337265bbbac5d9978dc92"
+      },
+      {
+        "path": "acoustic/viola-ensemble-2.wav",
+        "frames": 46305,
+        "rootMidi": 69.037,
+        "sha256": "bb13889a919dbe6d46396e1ec1c936a40867596ed2f78be2ac3ef955bbabad70",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+        "sourceSha256": "35984c7bfffe781d8e33bee045f66427a827794ff5c53c3d3bb82baeee3272dd"
+      },
+      {
+        "path": "acoustic/viola-ensemble-3.wav",
+        "frames": 46305,
+        "rootMidi": 79.01,
+        "sha256": "a04135788993170be6999f6675a6cd27736a4b756676907eb5593e8664354f86",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Viola%20Section/susvib/ViolaEns_susvib_G4_v2_1.wav",
+        "sourceSha256": "b09b8338945b814b9ce6dd8980a49323d10e55f89f1c4dcf6d58b04cd672d99c"
+      }
+    ],
+    "path": "acoustic/viola-ensemble-2.wav",
+    "sha256": "bb13889a919dbe6d46396e1ec1c936a40867596ed2f78be2ac3ef955bbabad70",
+    "frames": 46305,
+    "rootMidi": 69.037
+  },
+  "Cello Ensemble": {
+    "kind": "tones",
+    "family": "Bowed strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/cello-ensemble-1.wav",
+        "frames": 46305,
+        "rootMidi": 35.989,
+        "sha256": "b897d5d5d5a53ddc4f23838c248adddd9d2e742099bb37aa06aeaf1c854a0bc0",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C1_v3_1.wav",
+        "sourceSha256": "19195ab85ab71626bd11e7100febdaeeba1c237ff5887b934fd0ffd8dfad82cb"
+      },
+      {
+        "path": "acoustic/cello-ensemble-2.wav",
+        "frames": 46305,
+        "rootMidi": 50.003,
+        "sha256": "f77895d27b6a75977da23c6220941c5f043ab45e0dea2dff7abd393f9f50ba14",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D2_v3_1.wav",
+        "sourceSha256": "fc946615cd6550570c8f05d61c0d59b9079bf9daba8bf25be7943487fea5a7ae"
+      },
+      {
+        "path": "acoustic/cello-ensemble-3.wav",
+        "frames": 46305,
+        "rootMidi": 59.982,
+        "sha256": "b7ea97417c687bc9a37eef9e60a40bc0dc4142dcc7012d029205ab2e3c7b6ec3",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_C3_v3_1.wav",
+        "sourceSha256": "51e884d54eea3bf4ba7ee35289a09f15ddb6a52cd849248d01bf18477ccbd07b"
+      },
+      {
+        "path": "acoustic/cello-ensemble-4.wav",
+        "frames": 46305,
+        "rootMidi": 74.007,
+        "sha256": "b4206bd24a6e711ac6773634a3e26a89ab1cfba8ea6ab5258bdad4d29ef674aa",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Cello%20Section/susvib/susvib_D4_v3_1.wav",
+        "sourceSha256": "2ea7f580738dbcf143b9c9f72703071aa7a8f6bfa33cdd2c2e5da961df1805bb"
+      }
+    ],
+    "path": "acoustic/cello-ensemble-3.wav",
+    "sha256": "b7ea97417c687bc9a37eef9e60a40bc0dc4142dcc7012d029205ab2e3c7b6ec3",
+    "frames": 46305,
+    "rootMidi": 59.982
+  },
+  "Upright Bass": {
+    "kind": "tones",
+    "family": "Plucked strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/upright-bass-1.wav",
+        "frames": 44100,
+        "rootMidi": 28.169,
+        "sha256": "9f0d1da18965c850fc571c75989f2011ddfd5193623a28056106a2e36677bd30",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E0_v1_rr1.wav",
+        "sourceSha256": "7901d4aa056d2a6057a264ce98fc9e66a7ce48575d077a30f14083aa798cd188"
+      },
+      {
+        "path": "acoustic/upright-bass-2.wav",
+        "frames": 44100,
+        "rootMidi": 45.268,
+        "sha256": "b08fb24f89b920bc74611828bd2999e101b574178379bde3ace55fc5165c4573",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+        "sourceSha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+      },
+      {
+        "path": "acoustic/upright-bass-3.wav",
+        "frames": 44100,
+        "rootMidi": 52.027,
+        "sha256": "4c65ade357112db629c2dbd637c8effbc1554bfe1e6cf446bfe7c1adae212854",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",
+        "sourceSha256": "b5c3dd4943ea9a3f1aa23ed07c827ec8851e28a7254bab7811b706c09fceb231"
+      }
+    ],
+    "path": "acoustic/upright-bass-3.wav",
+    "sha256": "4c65ade357112db629c2dbd637c8effbc1554bfe1e6cf446bfe7c1adae212854",
+    "frames": 44100,
+    "rootMidi": 52.027
+  },
+  "Concert Harp": {
+    "kind": "tones",
+    "family": "Plucked strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/concert-harp-1.wav",
+        "frames": 44100,
+        "rootMidi": 47.974,
+        "sha256": "064ae638aad36680b3a94525d62861fb59501f04a67e70bf2f57344c0f7a308b",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav",
+        "sourceSha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
+      },
+      {
+        "path": "acoustic/concert-harp-2.wav",
+        "frames": 44100,
+        "rootMidi": 64.991,
+        "sha256": "191772d35ff972246fdd057ab2a6cd5d1fa11f1f75afd9d461478abf623e68f3",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F4_mf.wav",
+        "sourceSha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+      },
+      {
+        "path": "acoustic/concert-harp-3.wav",
+        "frames": 44100,
+        "rootMidi": 71.888,
+        "sha256": "4cea88aa36f5dab15652ce3d27824d0d74e796229fb6d054bfdc3ca79560d5cf",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C5_mf.wav",
+        "sourceSha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517"
+      }
+    ],
+    "path": "acoustic/concert-harp-2.wav",
+    "sha256": "191772d35ff972246fdd057ab2a6cd5d1fa11f1f75afd9d461478abf623e68f3",
+    "frames": 44100,
+    "rootMidi": 64.991
+  },
+  "Clarinet": {
+    "kind": "tones",
+    "family": "Reeds",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/clarinet-1.wav",
+        "frames": 46305,
+        "rootMidi": 53.014,
+        "sha256": "222ae567fa99e6db006e419d2821bb712248cf93765db692721e91d277a81874",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav",
+        "sourceSha256": "36348e1fd1a1e53485c7f48983cfd758ced036f6af1a832671bf5ef1f8b00448"
+      },
+      {
+        "path": "acoustic/clarinet-2.wav",
+        "frames": 46305,
+        "rootMidi": 65.056,
+        "sha256": "da0f3bf150ed84ce65c99f63fbb1d20b0b77eb6262450c81278dd440ec5ad48d",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav",
+        "sourceSha256": "3c9a237651cd049cacdf4052ef85ff406da1d9e5d4f59439c20f45a7578ff431"
+      },
+      {
+        "path": "acoustic/clarinet-3.wav",
+        "frames": 46305,
+        "rootMidi": 77.06,
+        "sha256": "820d1fab1d8b9d4c18437c34f9e945e00fe455949fa690288d272cd28edbfa9b",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav",
+        "sourceSha256": "9988142d8fd2856af4217e3983316a42ef1d91b6381afd9fa138072d91122c2e"
+      },
+      {
+        "path": "acoustic/clarinet-4.wav",
+        "frames": 46305,
+        "rootMidi": 90,
+        "sha256": "c0f825c3d7a1ea88bc76a00c0fdf3915d8d9ad78f7725fab37dc7fe75ba4700d",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Clarinet/susLong/DCClar_susLong_F%235_v2_rr1_sum.wav",
+        "sourceSha256": "2f024789f1b2ecc25f0e07dcff06084e4c2def83ff74e693c098c28fbec319fc"
+      }
+    ],
+    "path": "acoustic/clarinet-2.wav",
+    "sha256": "da0f3bf150ed84ce65c99f63fbb1d20b0b77eb6262450c81278dd440ec5ad48d",
+    "frames": 46305,
+    "rootMidi": 65.056
+  },
+  "Oboe": {
+    "kind": "tones",
+    "family": "Reeds",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/oboe-1.wav",
+        "frames": 46305,
+        "rootMidi": 58.023,
+        "sha256": "62411342a61d6d2e89a871b20107cb50c7e797aaf3c98a3bb5b58cf0b4b26d67",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_A%232_v3_Main.wav",
+        "sourceSha256": "78333824a35f1187a8d30e039ca1965113ee194cd9710afe2c3a1e9eb5a486b6"
+      },
+      {
+        "path": "acoustic/oboe-2.wav",
+        "frames": 46305,
+        "rootMidi": 74.018,
+        "sha256": "179e07bfb2ee854d13880cd72eb12425fdfb78cd9c15c91797a6ba7d1c63c6e9",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav",
+        "sourceSha256": "d8ffaa22803a6238ae8c9d4664e9659e717916d70a2f2c48742f3eb519815497"
+      },
+      {
+        "path": "acoustic/oboe-3.wav",
+        "frames": 46305,
+        "rootMidi": 88.98,
+        "sha256": "4c00e8f05d1ec68c3abf7389355561c2ec5154a9985a70605bdafe4a03b38065",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Oboe/Sus/Oboe_Sus_F5_v3_Main.wav",
+        "sourceSha256": "9c24e524a1c8fdaf82a5874c944db46de26ff8ce4a0eb209d3e12fd65634e2f3"
+      }
+    ],
+    "path": "acoustic/oboe-1.wav",
+    "sha256": "62411342a61d6d2e89a871b20107cb50c7e797aaf3c98a3bb5b58cf0b4b26d67",
+    "frames": 46305,
+    "rootMidi": 58.023
+  },
+  "Bassoon": {
+    "kind": "tones",
+    "family": "Reeds",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/bassoon-1.wav",
+        "frames": 46305,
+        "rootMidi": 33.999,
+        "sha256": "1373cdbd1aceb197eeb75280d20d52ab0a6a4566da6ca183e539556f1f7772ec",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_A%230_v2_1.wav",
+        "sourceSha256": "6d3a270be26862e40c1689111c0f91ef0ff9439ecb9805db344f1aba6ff7fff5"
+      },
+      {
+        "path": "acoustic/bassoon-2.wav",
+        "frames": 46305,
+        "rootMidi": 55.003,
+        "sha256": "72456f46af8dae87ad4289b74308a9b0fd93046866c8d94a2dd18285cbd3fbf5",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav",
+        "sourceSha256": "74f59f6ad00584ed709b16c58769f099b64e4886c3af1bb74f2626719611f35c"
+      },
+      {
+        "path": "acoustic/bassoon-3.wav",
+        "frames": 46305,
+        "rootMidi": 72.007,
+        "sha256": "1a6f9f94ebd75a353dc22c7afd4fb2d15949f68aa9bea9d25e6d5d546d26dc84",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav",
+        "sourceSha256": "5609028197a4ab16724398b17618b08704bf27fd0ae6e9e3cdd3bcee88f8e438"
+      }
+    ],
+    "path": "acoustic/bassoon-2.wav",
+    "sha256": "72456f46af8dae87ad4289b74308a9b0fd93046866c8d94a2dd18285cbd3fbf5",
+    "frames": 46305,
+    "rootMidi": 55.003
+  },
+  "Concert Flute": {
+    "kind": "tones",
+    "family": "Woodwinds",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/concert-flute-1.wav",
+        "frames": 46305,
+        "rootMidi": 60.017,
+        "sha256": "3c60233de788a98ce34db631f832873ac6db43cb0160dcda02b198bd201cc4ac",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav",
+        "sourceSha256": "073631c8442b275d803e608e840c2ce6cad3b08320018e08510cf3cb57373154"
+      },
+      {
+        "path": "acoustic/concert-flute-2.wav",
+        "frames": 46305,
+        "rootMidi": 72.009,
+        "sha256": "2b20f0ddd11fa65e72973f88599b96edb07cc6927d1593243d0120ba0e70e4d3",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav",
+        "sourceSha256": "e88a0ff35e6b8c29fd88bc778a4c817d955b2c3a2934def97a7d093b72e2ae97"
+      },
+      {
+        "path": "acoustic/concert-flute-3.wav",
+        "frames": 46305,
+        "rootMidi": 83.978,
+        "sha256": "3e1f4570452a4198c37de627fad9c369ad2995cb61161d6df8fdbb2feead586d",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav",
+        "sourceSha256": "ecb78c59069866ea7c3327594851827cd2f50c5d411aad422269a88e53614fbe"
+      },
+      {
+        "path": "acoustic/concert-flute-4.wav",
+        "frames": 46305,
+        "rootMidi": 95.991,
+        "sha256": "43a862cfd95e5facdecfdf007bdc4b5dc8d49792c1f83b7f894cfdd13c8ede9a",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Woodwinds/Flute/susvib/LDFlute_susvib_C6_v1_1.wav",
+        "sourceSha256": "0ead172a529daad09ecbab66027027b92189afe79f50f71dc20ee58ca66c9135"
+      }
+    ],
+    "path": "acoustic/concert-flute-1.wav",
+    "sha256": "3c60233de788a98ce34db631f832873ac6db43cb0160dcda02b198bd201cc4ac",
+    "frames": 46305,
+    "rootMidi": 60.017
+  },
+  "Tenor Saxophone": {
+    "kind": "tones",
+    "family": "Reeds",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/tenor-saxophone-1.wav",
+        "frames": 46305,
+        "rootMidi": 46.003,
+        "sha256": "650a73a39481cb6381a3dbe437859026c250c5268d5fdeb02cce64d75389c4b0",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_A%231_vl2_rr1.wav",
+        "sourceSha256": "b50739153f4c33357ee6aaed7e151a9c6e4d675e7755627305190e4711a3fa30"
+      },
+      {
+        "path": "acoustic/tenor-saxophone-2.wav",
+        "frames": 46305,
+        "rootMidi": 60.004,
+        "sha256": "a4a8b12cc0b3e7fd65f8c8498e7c47f1c8aa203d1ba9d6de883287495386e42e",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_C3_vl2_rr1.wav",
+        "sourceSha256": "4afeef41e7f3a5df8c47a3f31389b5948837fe8b21c9e3e9e135829e44050677"
+      },
+      {
+        "path": "acoustic/tenor-saxophone-3.wav",
+        "frames": 46305,
+        "rootMidi": 81.998,
+        "sha256": "46b89f3b931ab81b29799a98c87f75bb7d213bcb7d7132268cdf25b35792aa11",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Non-Vibrato/BrettTenor_NV_Main_A%234_vl2_rr1.wav",
+        "sourceSha256": "7fbb710debcd2e22d68f54c3a6a78269a5b05ec601497f2eb5aecc2545ba6764"
+      }
+    ],
+    "path": "acoustic/tenor-saxophone-2.wav",
+    "sha256": "a4a8b12cc0b3e7fd65f8c8498e7c47f1c8aa203d1ba9d6de883287495386e42e",
+    "frames": 46305,
+    "rootMidi": 60.004
+  },
+  "Trumpet": {
+    "kind": "tones",
+    "family": "Brass",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/trumpet-1.wav",
+        "frames": 46305,
+        "rootMidi": 52.909,
+        "sha256": "037301fad9e029b248cf860318ec33bdba8c3aece57473d773d41051bf48be51",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav",
+        "sourceSha256": "31992fbdf596d77e9464dc57166718389f13870f8b9b1f1e83380f5ec2217c87"
+      },
+      {
+        "path": "acoustic/trumpet-2.wav",
+        "frames": 46305,
+        "rootMidi": 67.06,
+        "sha256": "1300b92130ee0a150cce9249c3a0860211186a2ae0cb2813b899df77530bab4e",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+        "sourceSha256": "e916631d4ef5c7d2afa356b76cb0d3a18ba2702d1229535edf4fb6d73c2e521c"
+      },
+      {
+        "path": "acoustic/trumpet-3.wav",
+        "frames": 46305,
+        "rootMidi": 83.999,
+        "sha256": "2ae17cf912b3abe9be25e8cf20745d41fa711eaf1fd0ec6c965639f739822edd",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav",
+        "sourceSha256": "ba7dc7050f277c5bba6c59a6dd330c2d50e29dc1d97bd19fb6bcbba4a8cad4d5"
+      }
+    ],
+    "path": "acoustic/trumpet-2.wav",
+    "sha256": "1300b92130ee0a150cce9249c3a0860211186a2ae0cb2813b899df77530bab4e",
+    "frames": 46305,
+    "rootMidi": 67.06
+  },
+  "French Horn": {
+    "kind": "tones",
+    "family": "Brass",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/french-horn-1.wav",
+        "frames": 46305,
+        "rootMidi": 45.956,
+        "sha256": "78066a98e82a808a89ffd1a017b633048e81a888661d93c74cc02f14cfedead7",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_A%231_v2_1.wav",
+        "sourceSha256": "1a65415731a0be8a1a51ce31f7989180fde674173821acceaceef0f3511d5f35"
+      },
+      {
+        "path": "acoustic/french-horn-2.wav",
+        "frames": 46305,
+        "rootMidi": 52.918,
+        "sha256": "b414ccb089683ae95c2b1a524257c8bc3c969de6a1d9815456f9c8b55790a705",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_F2_v2_1.wav",
+        "sourceSha256": "2e487a49c834ff2d76aff1c9755875fc03013bf202b949a5c5fe354d0c2123c2"
+      },
+      {
+        "path": "acoustic/french-horn-3.wav",
+        "frames": 46305,
+        "rootMidi": 59.963,
+        "sha256": "39424f25a3e1415d21c81d59238f124972957f88f56631a647efbcf174a76504",
+        "loopStart": 0.454966,
+        "loopEnd": 1.869977,
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/F%20Horn/sus/MOHorn_sus_C3_v2_1.wav",
+        "sourceSha256": "c0c0b157dcde094c4417b7c165d645897cde9ea6d74247bbab0c0e75355e78c3"
+      }
+    ],
+    "path": "acoustic/french-horn-3.wav",
+    "sha256": "39424f25a3e1415d21c81d59238f124972957f88f56631a647efbcf174a76504",
+    "frames": 46305,
+    "rootMidi": 59.963
+  },
+  "Upright Piano": {
+    "kind": "tones",
+    "family": "Acoustic keys",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/upright-piano-1.wav",
+        "frames": 44100,
+        "rootMidi": 35.949,
+        "sha256": "5eedbade91153ac94157ce915694d7eeac7026af23a83be2defaa807cd6a083b",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C2_mf_RR1.wav",
+        "sourceSha256": "2c865da6c7e27d5e8cbffcc1394ddaccf06f3c4513a184d65d08e33b72bdc160"
+      },
+      {
+        "path": "acoustic/upright-piano-2.wav",
+        "frames": 44100,
+        "rootMidi": 48.029,
+        "sha256": "bc81d0988a007c0ab8e3906718be37ac6707532a3aaa54a9483e6bfff8054a76",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C3_mf_RR1.wav",
+        "sourceSha256": "4b14e4babc7acab16fb8cafe6c286e347a99437c217bed5e125fc56c316b1579"
+      },
+      {
+        "path": "acoustic/upright-piano-3.wav",
+        "frames": 44100,
+        "rootMidi": 59.978,
+        "sha256": "bff526a79e7c59d223c1c4aa0af8e031fa6f789044e95de808fdf3a5f982adec",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C4_mf_RR1.wav",
+        "sourceSha256": "9f3a820c2ccbfb60209ff21ab8e80082d6bb7f09f7ff29027380d6cc43c69997"
+      },
+      {
+        "path": "acoustic/upright-piano-4.wav",
+        "frames": 44100,
+        "rootMidi": 72.047,
+        "sha256": "87cdb86767782d828ad3cf3ddc28561f8489459cd2823ce816e53ff319acc190",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C5_mf_RR1.wav",
+        "sourceSha256": "dacba2dd26c3fd581c093d8131321d2b46fb0f52d5031aad6f173aa7e357b0fb"
+      },
+      {
+        "path": "acoustic/upright-piano-5.wav",
+        "frames": 44100,
+        "rootMidi": 84.061,
+        "sha256": "6e49050deba3ab1252c0eb077dd77f3791aff259cb10d569c8bb7b84936d636b",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Keys/Upright%20Nr1/UR1_C6_mf_RR1.wav",
+        "sourceSha256": "425938849f04921dddc5251cfc74f7192d5f6b733ee51e58c4f8dd2cf2c3f547"
+      }
+    ],
+    "path": "acoustic/upright-piano-3.wav",
+    "sha256": "bff526a79e7c59d223c1c4aa0af8e031fa6f789044e95de808fdf3a5f982adec",
+    "frames": 44100,
+    "rootMidi": 59.978
+  },
+  "Marimba": {
+    "kind": "tones",
+    "family": "Mallets",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/marimba-1.wav",
+        "frames": 44100,
+        "rootMidi": 36.089,
+        "sha256": "af75c809d60be64fa3e951e9e9881cb56d20d90f121f59c4243305ede783fd8b",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav",
+        "sourceSha256": "bfad3b0e57d04c31e6079aba11fb0a6c5c84627fd4bc46e4e0923663586c460c"
+      },
+      {
+        "path": "acoustic/marimba-2.wav",
+        "frames": 44100,
+        "rootMidi": 60.05,
+        "sha256": "c5f1c34edd03c2dc97945e20c07757857b4e246305e3103d9c1d6d31eec012ef",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+        "sourceSha256": "4af539d47a452d7fad26e171b1c8adcca272cee97191f040d192680462c880b8"
+      },
+      {
+        "path": "acoustic/marimba-3.wav",
+        "frames": 39342,
+        "rootMidi": 84.023,
+        "sha256": "d8f8a3b3a68f9495e6f68d9c68ee5b2386dacc597f275b09f85dca59c9b18e3c",
+        "source": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav",
+        "sourceSha256": "2e42b1b6f6923f32e3daadc12b063e94d15af20fa410ddcb267eb906fd6e0e89"
+      }
+    ],
+    "path": "acoustic/marimba-2.wav",
+    "sha256": "c5f1c34edd03c2dc97945e20c07757857b4e246305e3103d9c1d6d31eec012ef",
+    "frames": 44100,
+    "rootMidi": 60.05
+  },
+  "Nylon Guitar": {
+    "kind": "tones",
+    "family": "Plucked strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/nylon-guitar-1.wav",
+        "frames": 44100,
+        "rootMidi": 45.022,
+        "sha256": "8f0c1a2e66001cb13f797a801cc6cf7cb92622a679f85b14018acb421958bf99",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringA_Vel01Finger_A2_01.ogg",
+        "sourceSha256": "bdccb28f3c24422351d9f8aece2c53efbb8b8ef69df571457aadc6612a882d9d"
+      },
+      {
+        "path": "acoustic/nylon-guitar-2.wav",
+        "frames": 44100,
+        "rootMidi": 60.003,
+        "sha256": "1c9c3fc779f36415be2a28e7e4c4eeff8472ce3459554341cea830ba342b93ef",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringD_Vel01Finger_C4_01.ogg",
+        "sourceSha256": "555892f930eccf423dedb120742ea456d614174f0ee6f6ad7f058b5a264f6de7"
+      },
+      {
+        "path": "acoustic/nylon-guitar-3.wav",
+        "frames": 44100,
+        "rootMidi": 71.988,
+        "sha256": "f92def9f4dbe45177439b656bf9082602c4b5073beffd808ad826ecf119d9ffa",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-nylon-guitar/ogg/INSGuitarNylon_StringB_Vel01Finger_C5_01.ogg",
+        "sourceSha256": "974b52c4cfd820c97d304c18bfea956a42efe8298d954f535200908ff2196863"
+      }
+    ],
+    "path": "acoustic/nylon-guitar-2.wav",
+    "sha256": "1c9c3fc779f36415be2a28e7e4c4eeff8472ce3459554341cea830ba342b93ef",
+    "frames": 44100,
+    "rootMidi": 60.003
+  },
+  "Steel String Guitar": {
+    "kind": "tones",
+    "family": "Plucked strings",
+    "recorded": true,
+    "origin": "CC0 acoustic instrument recordings",
+    "zones": [
+      {
+        "path": "acoustic/steel-string-guitar-1.wav",
+        "frames": 44100,
+        "rootMidi": 40.047,
+        "sha256": "671f97c538f3ffce6bf3be73b14930dca86a16bfd7f18bb052afd5d812bb4c17",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringLowE_Vel02_E2_01.ogg",
+        "sourceSha256": "07643f0430551e6cbba6c9884c0ca8a1ea2f7f23e3daa12fa141d9476d84fd6d"
+      },
+      {
+        "path": "acoustic/steel-string-guitar-2.wav",
+        "frames": 44100,
+        "rootMidi": 60.002,
+        "sha256": "162f262746f1874837d4230681905050c3570e2876caa4a8e34a33225edfb108",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringD_Vel02_C4_01.ogg",
+        "sourceSha256": "1832ca8e0a434c33daa2714bc0425b549a738de32202421f5d594aa72fff27ff"
+      },
+      {
+        "path": "acoustic/steel-string-guitar-3.wav",
+        "frames": 44100,
+        "rootMidi": 72.004,
+        "sha256": "67e345911cd71e581cc62a06fd7a4feb76352136ef0027e3421961dcdbabcbf7",
+        "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/a35af6ccc89efbb119778d41d12db03ecafb3889/systems/instruments/meta-steel-guitar/ogg/INSGuitarSteel_StringHighE_Vel02_C5_01.ogg",
+        "sourceSha256": "24975430cc82db5a9b4c92e36bba084078a53a4fa2ae1a4f41d96d007a18a1fc"
+      }
+    ],
+    "path": "acoustic/steel-string-guitar-2.wav",
+    "sha256": "162f262746f1874837d4230681905050c3570e2876caa4a8e34a33225edfb108",
+    "frames": 44100,
+    "rootMidi": 60.002
+  }
+}
