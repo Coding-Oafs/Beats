@@ -23,3 +23,20 @@ export function editSample(data:Float32Array[],rate:number,mode:SampleEdit):Floa
  if(mode==='trim'){let a=0,b=n,threshold=Math.max(.001,peak*.015);while(a<b-1&&data.every(x=>Math.abs(x[a])<threshold))a++;while(b>a+32&&data.every(x=>Math.abs(x[b-1])<threshold))b--;a=Math.max(0,a-Math.round(rate*.01));b=Math.min(n,b+Math.round(rate*.01));if(b-a<32)throw Error('No useful sound found');return data.map(x=>x.slice(a,b))}
  return data.map(x=>{const y=x.slice();if(mode==='reverse')return y.reverse();const fade=Math.min(Math.floor(n/2),Math.round(rate*.035));for(let i=0;i<n;i++)y[i]*=mode==='normalize'?(peak>0?.9/peak:1):Math.min(1,i/Math.max(1,fade),(n-1-i)/Math.max(1,fade));return y});
 }
+
+// Overlap the tail into the beginning, removing only the overlapped frames.
+// The new first/last frames correspond to adjacent positions in the crossfade.
+export function crossfadeLoop(data:Float32Array[],rate:number,ms=25):Float32Array[]{
+ const n=data[0].length,k=Math.min(Math.floor(n/4),Math.max(1,Math.round(rate*ms/1000)));
+ if(n<32||k<2)throw Error('Select a longer sample for a loop crossfade');
+ return data.map(x=>{const y=x.slice(k);for(let i=0;i<k;i++){const a=i/(k-1);y[y.length-k+i]=x[n-k+i]*(1-a)+x[i]*a}return y})
+}
+export function granularTexture(data:Float32Array[],rate:number,seed=12):Float32Array[]{
+ const n=data[0].length,grain=Math.min(n,Math.round(rate*.12)),hop=Math.max(1,Math.round(grain/4));
+ if(grain<32)throw Error('Select a longer sound for granular texture');
+ let state=seed;const rnd=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+ const out=data.map(()=>new Float32Array(n)),weights=new Float32Array(n);
+ for(let pos=-grain+hop;pos<n;pos+=hop){const src=Math.min(n-grain,Math.max(0,Math.floor(pos+(rnd()-.5)*rate*.7))),reverse=rnd()<.28;
+  for(let i=0;i<grain;i++){const at=pos+i;if(at<0||at>=n)continue;const w=.5-.5*Math.cos(2*Math.PI*i/(grain-1));weights[at]+=w;for(let c=0;c<data.length;c++)out[c][at]+=w*data[c][src+(reverse?grain-1-i:i)]}}
+ for(let i=0;i<n;i++)for(const ch of out)ch[i]/=Math.max(1,weights[i]);return out
+}

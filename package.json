@@ -1,6 +1,6 @@
 {
   "name": "beats",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "",
   "main": "index.js",
   "directories": {
@@ -12,7 +12,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build && node tools/sw.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predev": "node tools/expand-library.mjs",
+    "prebuild": "node tools/expand-library.mjs && node tools/verify-expanded.mjs"
   },
   "keywords": [],
   "author": "",

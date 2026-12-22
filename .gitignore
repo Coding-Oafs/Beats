@@ -3,3 +3,5 @@ dist/
 *.beats
 test-results/
 __pycache__/
+
+public/packs/starter-01/generated/
