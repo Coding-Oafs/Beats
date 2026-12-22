@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  page.get_by_label('Part sound').select_option('Cinder-kick')
  btn('Apply sound').click()
  page.get_by_label('Saved part name').fill('Punchy kick');btn('Save current part').click()
- page.get_by_label('Saved part').select_option(label='Punchy kick · 1 bar')
+ page.get_by_label('Saved part',exact=True).select_option(label='Punchy kick · 1 bar')
  page.get_by_label('Part preset').select_option('rhythm-2');btn('Apply pattern').click()
  btn('Load to preview').click();btn('Apply pattern').click()
  page.get_by_label('Close',exact=True).click()
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
  page.get_by_text('Offline ready',exact=True).wait_for(state='attached',timeout=60000)
  ctx.set_offline(True);page.reload();page.get_by_label('Project title').wait_for()
  assert page.get_by_label('Tempo').input_value()=='174'
- open_parts();select_part('kick');assert 'Punchy kick' in page.get_by_label('Saved part').inner_text()
+ open_parts();select_part('kick');assert 'Punchy kick' in page.get_by_label('Saved part',exact=True).inner_text()
  page.get_by_label('Close',exact=True).click()
  btn('Play').click();btn('Stop').wait_for(timeout=30000);btn('Stop').click()
  assert not errors,errors

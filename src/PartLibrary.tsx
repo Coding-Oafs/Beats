@@ -5,7 +5,7 @@ import './part-library.css';
 
 type Props={p:Project;pattern:Pattern;c:Catalog;initialPart:Part;onApply:(next:Pattern)=>void;onPreview:(next:Pattern,lanes?:string[],bpm?:number,swing?:number)=>Promise<void>;onStop:()=>void;onTempo:(bpm:number,swing:number)=>void;onSave:(part:SavedPart)=>void;onRemove:(id:string)=>void;onCopy:(next:Pattern)=>void;notify:(s:string)=>void};
 const pitched=(part:Part)=>['bass','tone','chords'].includes(part);
-const captions:Record<string,string>={drums:'Swap the whole drum groove',bass:'Low-end rhythms and riffs',tone:'Hooks, runs and melodies',chords:'Chord voicings and rhythms',tempo:'Set the speed and pocket of the whole song'};
+const captions:Record<string,string>={drums:'Swap the whole drum groove',bass:'Low-end rhythms and riffs',tone:'Hooks, runs and melodies · Keys lane',chords:'Chord voicings and rhythms',tempo:'Set the speed and pocket of the whole song'};
 const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 
 export function PartLibrary({p,pattern,c,initialPart,onApply,onPreview,onStop,onTempo,onSave,onRemove,onCopy,notify}:Props){

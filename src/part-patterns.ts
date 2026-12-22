@@ -151,7 +151,7 @@ export function partHits(part:Part,id:string,bars:number,key:MusicalKey,harmony=
   steps.forEach((s,i)=>{const root=chordRoots[(b*(bars===2?2:1)+(bars===2&&s>=8?1:0))%chordRoots.length],until=bars===2?(s<8?8:16):16;
    const length=clamp(p.lengths[i%p.lengths.length],1,until-s),velocity=part==='chords'?.45:part==='bass'?(i===0?.77:.61):i===0?.72:.53+(i%3)*.05;
    const degrees=part==='chords'?(id==='phrase-11'?[p.degrees[i%p.degrees.length]]:p.degrees):[p.degrees[(i+(b%2===1&&part==='tone'?1:0))%p.degrees.length]];
-   for(const d of degrees){let midi=note(key,part==='bass'?1:part==='chords'?3:4,root+d);if(part==='bass')while(midi>48)midi-=12;else if(part==='chords')while(midi>72)midi-=12;else while(midi>84)midi-=12;
+   for(const d of degrees){let midi=note(key,part==='bass'?1:part==='chords'?3:4,root+d);if(part==='bass')while(midi>48)midi-=12;else if(part==='chords')while(midi>84)midi-=12;else while(midi>84)midi-=12;
     hits.push({trackId:part,step:b*16+s,midi,lengthSteps:length,velocity:part==='chords'?velocity/Math.sqrt(degrees.length):velocity})}
   });
  }
