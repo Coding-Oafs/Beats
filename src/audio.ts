@@ -24,7 +24,7 @@ function setMaster(m:ReturnType<typeof master>,mode:MasterMode){m.gain.gain.valu
 export const stretchKey=(pad:Pad,bpm:number,steps:number)=>[pad.clipId,pad.start,pad.end,pad.reverse,pad.semitones,bpm,steps].join(':');
 export function stretchSignature(p:Project){return [...new Set(p.patterns.flatMap(pat=>pat.hits.flatMap(h=>h.pitchLock&&h.fitSteps&&h.pad!==undefined&&p.pads[h.pad]?[stretchKey(p.pads[h.pad]!,p.bpm,h.fitSteps)]:[])))].sort().join('|')}
 export class Engine{
- ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; timer?:number; scheduled:{time:number;step:number;pid:string;sectionId?:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode; activePatternId=''; private loading?:Promise<void>; private captureTask?:Promise<boolean>;private recording=false;private meterTap?:AudioNode;private mediaTest?:HTMLAudioElement;onAudioProblem?:(message:string)=>void; private previewToken=0;private rack?:EffectsRack;private stretched=new Map<string,AudioBuffer>();private stretchJob=Promise.resolve();private processedRevision=0;private masterNodes?:ReturnType<typeof master>;private meters:AnalyserNode[]=[];private synthCache=new Map<string,AudioBuffer>();private lastMaster?:MasterMode;
+ ctx?:AudioContext; bus?:GainNode; mixCapture?:Capture; worklet=false; buffers=new Map<string,AudioBuffer>(); clips=new Map<string,PCM>(); slices=new Map<string,AudioBuffer>(); voices=new Set<AudioBufferSourceNode>(); catalog:Catalog; playing=false; next=0; step=0; timer?:number; scheduled:{time:number;step:number;pid:string;sectionId?:string}[]=[]; currentBpm=90; preview?:AudioBufferSourceNode; activePatternId=''; private loading?:Promise<void>;private pinned=new Set<string>();private clicks=new Set<OscillatorNode>();metronome=false; private captureTask?:Promise<boolean>;private recording=false;private meterTap?:AudioNode;private mediaTest?:HTMLAudioElement;onAudioProblem?:(message:string)=>void; private previewToken=0;private rack?:EffectsRack;private stretched=new Map<string,AudioBuffer>();private stretchJob=Promise.resolve();private processedRevision=0;private masterNodes?:ReturnType<typeof master>;private meters:AnalyserNode[]=[];private synthCache=new Map<string,AudioBuffer>();private lastMaster?:MasterMode;
  constructor(c:Catalog){this.catalog=c}
  // This method is called from the original Play/pad gesture. Resume and a zero-valued
  // one-frame source are started synchronously, before any fetch or worklet promise.
@@ -88,11 +88,13 @@ export class Engine{
  // Load the small starter pack once; load expanded sounds only as needed.
  async preload(project?:Project,extra:string[]=[]){
   const ctx=await this.unlock();
+  if(project)this.pinned=new Set(assetIds(project));
   const required=[...new Set([...Object.keys(this.catalog.assets).filter(id=>!this.catalog.assets[id].path.startsWith('generated/')),...(project?assetIds(project):[]),...extra])];
   const job=(this.loading||Promise.resolve()).catch(()=>{}).then(async()=>{
    const pending=required.filter(id=>this.catalog.assets[id]&&!this.buffers.has(id));
    const load=async()=>{while(pending.length){const id=pending.shift()!,a=this.catalog.assets[id];const r=await deadline(fetch(base+'packs/starter-01/'+a.path),12000,'Sound pack download timed out. Try again.');if(!r.ok)throw Error('Sound pack unavailable. Reconnect and try again.');const b=await deadline(ctx.decodeAudioData(await r.arrayBuffer()),12000,'Sound decoding timed out. Try Restart audio.');this.buffers.set(id,b)}};
    await Promise.all(Array.from({length:appleMobile()?4:8},load));
+   const evictable=[...this.buffers.entries()].filter(([id])=>this.catalog.assets[id]?.path.startsWith('generated/')&&!this.pinned.has(id)&&!extra.includes(id));let bytes=evictable.reduce((n,[,b])=>n+b.length*b.numberOfChannels*4,0);for(const [id,b] of evictable){if(bytes<=12*1024*1024)break;this.buffers.delete(id);bytes-=b.length*b.numberOfChannels*4}
   });
   this.loading=job;try{await job}finally{if(this.loading===job)this.loading=undefined}
  }
@@ -175,11 +177,17 @@ export class Engine{
  }
  stopPreview(){this.previewToken++;try{this.preview?.stop()}catch{}this.preview=undefined}
  async audition(id:string){await this.preload(undefined,[id]);const ctx=await this.unlock();this.stopPreview();const b=this.buffers.get(id);if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=.45;s.buffer=b;s.connect(g).connect(ctx.destination);s.start();this.preview=s;s.onended=()=>{s.disconnect();g.disconnect();if(this.preview===s)this.preview=undefined}}}
+ async auditionMatched(id:string,bpm:number,semitones:number){
+  this.stopPreview();const token=this.previewToken,ctx=await this.unlock();await this.preload(undefined,[id]);const a=this.catalog.assets[id],buffer=this.buffers.get(id);if(!a?.bars||!buffer)throw Error('Loop not available');
+  const duration=a.bars*240/bpm;if(!stretchSupported(buffer.duration,duration,semitones))throw Error('Loop cannot be matched at this tempo');const raw=pcm(buffer),fit=await this.workerStretch(raw,Math.round(raw.rate*duration),semitones);if(token!==this.previewToken)return;
+  const s=ctx.createBufferSource(),gain=ctx.createGain();s.buffer=toBuffer(ctx,fit);gain.gain.value=.48;s.connect(gain).connect(ctx.destination);this.preview=s;s.onended=()=>{s.disconnect();gain.disconnect();if(this.preview===s)this.preview=undefined};s.start()
+ }
  async auditionPattern(p:Project,pat:Pattern){this.stopPreview();const token=this.previewToken,ctx=await this.unlock();const b=await this.renderBuffer({...p,normalize:false},pat.id,false,pat);if(token!==this.previewToken)return;const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start();this.preview=s;s.onended=()=>{s.disconnect();if(this.preview===s)this.preview=undefined}}
  async pad(p:Project,i:number,midi?:number,pat?:Pattern){const ctx=await this.unlock();this.trigger(ctx,this.bus!,p,{trackId:midi===undefined?'pads':'tone',step:0,velocity:.9,pad:midi===undefined?i:undefined,midi},ctx.currentTime,true,pat)}
  async note(p:Project,pat:Pattern,trackId:string,midi:number){await this.preload(p,[soundFor(p,pat,trackId)]);const ctx=await this.unlock();this.trigger(ctx,this.bus!,p,{trackId,step:0,velocity:.75,midi,lengthSteps:2},ctx.currentTime,true,pat,2)}
- start(get:()=>{p:Project;patternId:string;song:boolean;timeline?:boolean},onEnd:()=>void,fromStep=0){
-  if(this.playing)return;if(!this.ctx||this.ctx.state!=='running')throw Error('Audio is not running. Tap Play again.');this.stopPreview();this.playing=true;this.step=fromStep;this.next=this.ctx.currentTime+.08;this.scheduled=[];this.currentBpm=get().p.bpm;this.activePatternId=get().patternId;
+ private click(when:number,accent=false){if(!this.ctx)return;const ctx=this.ctx,osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=accent?1320:880;gain.gain.setValueAtTime(.001,when);gain.gain.linearRampToValueAtTime(.075,when+.005);gain.gain.exponentialRampToValueAtTime(.001,when+.055);osc.connect(gain).connect(ctx.destination);this.clicks.add(osc);osc.start(when);osc.stop(when+.06);osc.onended=()=>{this.clicks.delete(osc);osc.disconnect();gain.disconnect()}}
+ start(get:()=>{p:Project;patternId:string;song:boolean;timeline?:boolean},onEnd:()=>void,fromStep=0,countIn=false){
+  if(this.playing)return;if(!this.ctx||this.ctx.state!=='running')throw Error('Audio is not running. Tap Play again.');this.stopPreview();this.playing=true;this.step=fromStep;this.next=this.ctx.currentTime+.08;this.scheduled=[];this.currentBpm=get().p.bpm;this.activePatternId=get().patternId;if(countIn){for(let i=0;i<4;i++)this.click(this.next+i*60/this.currentBpm,i===0);this.next+=240/this.currentBpm}
   let compiledProject:Project|undefined,compiled:ReturnType<typeof arrangement>|undefined,compiledTimeline=false,eventsByStep=new Map<number,ReturnType<typeof arrangement>['events']>(),kickSteps:number[]=[];
   let lastClock=this.ctx.currentTime,lastAdvance=performance.now();
   const abort=(message:string)=>{this.stop();onEnd();this.onAudioProblem?.(message)};
@@ -197,6 +205,7 @@ export class Engine{
      this.step=0;if(!song){this.activePatternId=patternId;pat=p.patterns.find(x=>x.id===patternId)||p.patterns[0];limit=pat.bars*16}}
     const local=this.step;if(local%16===0)this.currentBpm=p.bpm;
     const delta=(local%2?p.swing*.5:0)*15/this.currentBpm,when=Math.max(this.ctx.currentTime,this.next+delta),tempoProject=p.bpm===this.currentBpm?p:{...p,bpm:this.currentBpm};
+    if(this.metronome&&local%4===0)this.click(when,local%16===0);
     const section=a?.sections.find(s=>local>=s.start&&local<s.end);
     if(a){for(const ev of (eventsByStep.get(local)||[])){const pt=p.patterns.find(pt=>pt.id===ev.patternId);this.trigger(this.ctx,this.bus!,tempoProject,ev.hit,Math.max(this.ctx.currentTime,when+(ev.hit.timing||0)*15/this.currentBpm),true,pt,ev.until-local,undefined,local,kickSteps)}}
     else for(const h of pat.hits.filter(h=>h.step===local))this.trigger(this.ctx,this.bus!,tempoProject,h,Math.max(this.ctx.currentTime,when+(h.timing||0)*15/this.currentBpm),true,pat,limit-local);
@@ -207,7 +216,7 @@ export class Engine{
  }
  position(){return this.ctx?this.scheduled.filter(x=>x.time<=this.ctx!.currentTime).at(-1):undefined}
  playhead(){return this.position()?.step??0}
- stop(){this.mediaTest?.pause();this.mediaTest=undefined;this.playing=false;clearInterval(this.timer);for(const s of this.voices)try{s.stop()}catch{}this.voices.clear();this.rack?.disconnect();this.rack=undefined;this.scheduled=[];this.stopPreview()}
+ stop(){for(const click of this.clicks)try{click.stop()}catch{}this.clicks.clear();this.mediaTest?.pause();this.mediaTest=undefined;this.playing=false;clearInterval(this.timer);for(const s of this.voices)try{s.stop()}catch{}this.voices.clear();this.rack?.disconnect();this.rack=undefined;this.scheduled=[];this.stopPreview()}
  async renderBuffer(p:Project,id:string,song:boolean,override?:Pattern,timeline=false){
   const pat=override||p.patterns.find(x=>x.id===id)||p.patterns[0];
   const a=song?(timeline?compileTimeline(p):arrangement(p)):{steps:pat.bars*16,events:pat.hits.map(h=>({hit:h,step:h.step,patternId:pat.id,until:pat.bars*16}))};

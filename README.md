@@ -73,3 +73,5 @@ Desktop tab capture requires a shareable audio track; mobile support varies. Imp
 ## Checks
 
 `npm test`, `npm run build`, `cd public/packs/starter-01 && python verify.py`. Production CI runs the base smoke, preset/arrangement, local project/composition, creative studio, and studio expansion workflow tests in a mobile-sized Chromium browser. See docs/VERIFICATION.md.
+
+Quick create offers an audible matched-loop preview before adding. Metro click and one-bar record count-in use the same audio clock and cue output (not the mix recording bus); count-in is opt-in. Unused decoded expansion sounds are evicted past a small cache budget.

@@ -12,13 +12,13 @@ with sync_playwright() as pw:
  assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
  btn('✦ Quick create').click();btn('✦ Generate & audition').click();p.get_by_text('Variation 1',exact=False).wait_for()
  btn('Keep as new pattern').click();assert 'hook' in p.get_by_label('Pattern',exact=True).locator('option:checked').inner_text()
- assert p.get_by_label('Keys step 1').get_attribute('aria-pressed')=='true'
+ assert p.get_by_label('Keys step 1',exact=True).get_attribute('aria-pressed')=='true'
  # undo reverts newly generated pattern, then redo restores it
  p.get_by_label('Undo',exact=True).click();p.get_by_label('Redo',exact=True).click()
  btn('✦ Quick create').click();btn('Build from current pattern').click();p.get_by_role('heading',name='Song arrangement').wait_for();assert p.locator('.song-section').count()==6
  # use a new generated kit; existing library IDs remain usable
  btn('▦ Beat').click();p.get_by_label('Drum kit').select_option('Cinder');btn('Play').click();btn('Stop').wait_for(timeout=30000);p.wait_for_timeout(250);btn('Stop').click()
- btn('✦ Quick create').click();p.locator('.smart-loop button').first.click();p.get_by_text('Matched loop added',exact=False).wait_for(timeout=30000)
+ btn('✦ Quick create').click();p.locator('.smart-loop').first.get_by_role('button',name='Fit ',exact=False).click();p.get_by_text('Matched loop added',exact=False).wait_for(timeout=30000)
  assert p.locator('.pad.assigned').count()>=1
  btn('Play').click();btn('Stop').wait_for(timeout=30000);p.wait_for_timeout(300);btn('Stop').click()
  # project reference stays a link, no external request
