@@ -51,3 +51,15 @@ export async function restoreStudio(file:File,c:Catalog,ctx:AudioContext){
  // Atomic additive restore: no current project, previous revision or existing sample is replaced.
  const db=await open();await new Promise<void>((res,rej)=>{const t=db.transaction('projects','readwrite'),store=t.objectStore('projects');for(const s of projects){store.put(s,'project:'+s.project.id);store.put(projectInfo(s.project),'info:'+s.project.id)}for(const s of samples)store.put(s,'sample:'+s.id);t.oncomplete=()=>{db.close();res()};t.onerror=t.onabort=()=>{db.close();rej(t.error)}});return {projects:projects.length,samples:samples.length}
 }
+
+// Reusable MIDI-style parts, independent of project recordings and project slots.
+// Uses the original object store and key namespace, so existing databases need no migration.
+export async function listSharedParts():Promise<import('./part-patterns').SavedPart[]>{
+ const db=await open();return new Promise((resolve,reject)=>{const t=db.transaction('projects'),r=t.objectStore('projects').getAll(IDBKeyRange.bound('shared-part:','shared-part:\uffff'));r.onsuccess=()=>resolve((r.result as import('./part-patterns').SavedPart[]).sort((a,b)=>a.name.localeCompare(b.name)));r.onerror=()=>reject(r.error);t.oncomplete=()=>db.close();t.onabort=()=>{db.close();reject(t.error)}});
+}
+export async function saveSharedPart(part:import('./part-patterns').SavedPart){
+ const db=await open();return new Promise<void>((resolve,reject)=>{const t=db.transaction('projects','readwrite'),store=t.objectStore('projects'),r=store.count(IDBKeyRange.bound('shared-part:','shared-part:\uffff'));let full=false;r.onsuccess=()=>{if(r.result>=64){full=true;t.abort();return}store.put(part,'shared-part:'+part.id)};t.oncomplete=()=>{db.close();resolve()};t.onerror=t.onabort=()=>{db.close();reject(full?Error('Reusable part library is full (64 parts). Delete one first.'):t.error)}});
+}
+export async function removeSharedPart(id:string){
+ const db=await open();return new Promise<void>((resolve,reject)=>{const t=db.transaction('projects','readwrite');t.objectStore('projects').delete('shared-part:'+id);t.oncomplete=()=>{db.close();resolve()};t.onerror=t.onabort=()=>{db.close();reject(t.error)}});
+}

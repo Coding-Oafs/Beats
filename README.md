@@ -6,6 +6,15 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.9 — Song Lab and reusable studio tools
+
+- **Song Lab**: choose one of 24 genre grooves, a traditional/hybrid/electronic melodic palette, major/minor mood, energy, optional root and tempo. Compare three original, four-bar chorus previews; keep one as a separate, editable 32-bar song with intro, verse, chorus, break and outro, bass, chords, lead and independent counter-melody. The selected song is saved atomically without replacing the previous project. Ideas are rule-based composition, not Spotify-derived or AI recordings; harmonic changes and arrangements can be edited in the normal tools.
+- **Mix & match parts**: searchable instrument families, preview a new layer before adding it, and favorite built-in instruments across projects. The existing sound menus and acoustic recording credits remain available.
+- **Reusable parts**: a new device-wide library of up to 64 editable phrases or drum parts, available across projects with key/length matching. The original project-local saved parts remain unchanged. Device-wide favorites and reusable parts are not included in project or studio backups; save important reusable phrases into a project before backing up.
+- **Mixer → Quick layer mix**: volume, mute and solo for pitched layers in one view; switch to all tracks or jump into detailed track tools. No new audio assets, subscriptions, accounts or server calls. Once the offline cache is ready, all new workflows can run offline.
+
+See [the development plan](docs/V0.9_DEVELOPMENT_PLAN.md) for priorities, implementation decisions, tests and future work.
+
 ## v0.6 — Pocket creator
 
 - **Quick create**: generate an editable hook in Chill, Bounce or Hype mode; lock drums, bass, keys or samples; audition different seeds and keep a favorite as a new pattern. Build an archived short, verse/chorus or dance arrangement from your own beat. Smart loop matching ranks known key/scale and tempo, fits with pitch-preserving stretch and suggests transposition; unknown keys are not treated as a match. Fitted loops use a free sample pad, never overwrite existing pads.
