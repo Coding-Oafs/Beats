@@ -1,0 +1,40 @@
+import {useState,useRef,useEffect} from 'react';
+import {type Catalog,type Project,type Pattern,soundFor,canAddLayer,copyPattern,arrangement,defaultKey} from './model';
+import {isPitchedTrack,progressions,defaultHarmony} from './part-patterns';
+import {articulations,expressivePhrase,harmonizePattern,assistArrangement,type Articulation,type HarmonyMode,type TransitionStyle} from './song-assistant';
+import './assistant.css';
+type Result={project:Project;pattern:Pattern;view:'beat'|'song';message:string};
+export function SongAssistant({p,pattern,c,initial,onPreview,onApply,onStop,notify}:{p:Project;pattern:Pattern;c:Catalog;initial:'harmony'|'arrange'|'expression';onPreview:(p:Project,pt:Pattern)=>Promise<void>;onApply:(r:Result)=>void;onStop:()=>void;notify:(message:string)=>void}){
+ const [tab,setTab]=useState(initial),[harmony,setHarmony]=useState(pattern.harmony||defaultHarmony(p.key||defaultKey)),[mode,setMode]=useState<HarmonyMode>('adapt'),[answer,setAnswer]=useState(false),[keepCopy,setKeepCopy]=useState(true),[transition,setTransition]=useState<TransitionStyle>('build');
+ const acoustic=p.tracks.filter(t=>isPitchedTrack(t.id)&&c.assets[soundFor(p,pattern,t.id)]?.recorded);
+ const [lane,setLane]=useState('all'),[expression,setExpression]=useState<Articulation>('natural'),[amount,setAmount]=useState(.55),[humanize,setHumanize]=useState(true);
+ const [candidate,setCandidate]=useState<Result|null>(null),[busy,setBusy]=useState(false);
+ const counter=useRef(0);useEffect(()=>()=>{counter.current++},[]);
+ const selected=lane==='all'?acoustic.map(t=>t.id):[lane];
+ function reset(){counter.current++;onStop();setCandidate(null);setBusy(false)}
+ function build():Result{
+  if(tab==='harmony'){
+   const {project,pattern:pt}=harmonizePattern(p,pattern,harmony,mode,answer,c);
+   if(keepCopy){if(p.patterns.length>=64)throw Error('No free pattern slots. Turn off Save as variation or remove unused patterns.');const cloned=copyPattern(project,pt,pattern.name+' · harmony');return {project:{...project,patterns:[...p.patterns,cloned]},pattern:cloned,view:'beat',message:'Harmonic variation saved · original retained'}}
+   return {project,pattern:pt,view:'beat',message:'Harmony updated · Undo to restore'};
+  }
+  if(tab==='arrange'){const r=assistArrangement(p,pattern,transition);return {project:r.project,pattern:r.transitions[0],view:'song',message:r.transitions.length+' transitions added · original arrangement saved'}}
+  if(!selected.length)throw Error('Choose a recorded acoustic instrument in Mix & match parts first.');
+  const pt=humanize?expressivePhrase(pattern,selected,amount):pattern,project={...p,tracks:p.tracks.map(t=>selected.includes(t.id)?{...t,expression}:t),patterns:p.patterns.map(x=>x.id===pt.id?pt:x)};
+  return {project,pattern:pt,view:'beat',message:'Acoustic expression applied · Undo to restore'};
+ }
+ async function preview(){reset();try{const r=build();setCandidate(r);setBusy(true);const token=++counter.current;await onPreview(r.project,r.pattern);if(token===counter.current)setBusy(false)}catch(e){notify(String(e));setBusy(false)}}
+ function apply(){try{const result=candidate||build();onStop();onApply(result)}catch(e){notify(String(e))}}
+ return <div className="song-assistant">
+  <div className="lab-hero"><div><h3>Shape the music.</h3><p>Refine your existing notes, transitions and instruments.</p></div><span aria-hidden="true">✦</span></div>
+  <div className="part-tabs">{(['harmony','arrange','expression'] as const).map(t=><button key={t} className={tab===t?'on':''} aria-pressed={tab===t} onClick={()=>{reset();setTab(t)}}>{t==='harmony'?'Harmony':t==='arrange'?'Arrangement':'Expression'}</button>)}</div>
+  {tab==='harmony'&&<div className="part-card"><h3>Harmony assistant</h3><p className="hint">Refit the pitched notes in {pattern.name} to one progression and the current key. Drums, loops and samples remain untouched.</p><label className="field-label">Progression<select aria-label="Assistant progression" value={harmony} onChange={e=>{reset();setHarmony(e.target.value)}}>{progressions.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+   <label className="field-label">Approach<select aria-label="Harmony approach" value={mode} onChange={e=>{reset();setMode(e.target.value as HarmonyMode)}}><option value="adapt">Adapt existing notes and rhythms</option><option value="fresh">New chord bed and bass foundation</option></select></label>
+   <label className="assistant-check"><input type="checkbox" checked={answer} disabled={!canAddLayer(p)} onChange={e=>{reset();setAnswer(e.target.checked)}}/> Add an independent chord-tone answer</label><label className="assistant-check"><input type="checkbox" checked={keepCopy} onChange={e=>{reset();setKeepCopy(e.target.checked)}}/> Save as new pattern, keep original</label>
+   </div>}
+  {tab==='arrange'&&<div className="part-card"><h3>Arrangement assistant</h3><p className="hint">{p.sections.length>=2?'Creates independent variations for the last repeat before each new section, maintaining the song’s length.':'Builds a short arrangement from this pattern, then adds transitions.'} Your original patterns and arrangement stay available.</p><label className="field-label">Transition feel<select aria-label="Transition style" value={transition} onChange={e=>{reset();setTransition(e.target.value as TransitionStyle)}}><option value="build">Build into the next section</option><option value="smooth">Subtle turnaround</option><option value="break">Drop out & fill</option></select></label><div className="assistant-caption"><b>{p.sections.length} sections</b><span>{arrangement(p).steps/16} bars currently</span></div>{p.timeline&&<p className="hint">Your custom Timeline remains unchanged. These edits affect the Song view only.</p>}</div>}
+  {tab==='expression'&&<div className="part-card"><h3>Acoustic expression</h3><p className="hint">Recorded samples respond to note velocity with dynamic tone, attack, release and phrasing. Choose an articulation for the whole instrument track.</p>{!acoustic.length?<p>Choose a recorded string, reed, guitar or acoustic key in Mix & match parts first.</p>:<><label className="field-label">Instrument<select aria-label="Expression track" value={lane} onChange={e=>{reset();setLane(e.target.value)}}><option value="all">All recorded instruments in this pattern</option>{acoustic.map(t=><option key={t.id} value={t.id}>{t.name} · {soundFor(p,pattern,t.id)}</option>)}</select></label><label className="field-label">Articulation<select aria-label="Articulation" value={expression} onChange={e=>{reset();setExpression(e.target.value as Articulation)}}>{articulations.map(x=><option key={x} value={x}>{x==='natural'?'Natural dynamics':x==='legato'?'Soft, connected':x==='staccato'?'Short, detached':'Accented attacks'}</option>)}</select></label><label className="assistant-check"><input type="checkbox" checked={humanize} onChange={e=>{reset();setHumanize(e.target.checked)}}/> Humanize this pattern’s velocity and timing</label>{humanize&&<label className="part-range"><span>Expression amount <b>{Math.round(amount*100)}%</b></span><input aria-label="Expression amount" type="range" min="0" max="1" step=".05" value={amount} onChange={e=>{reset();setAmount(+e.target.value)}}/></label>}<p className="hint">These are modeled playing techniques on the existing recordings, not new recordings of alternate articulations.</p></>}</div>}
+  {candidate&&<div className="assistant-caption"><b>{candidate.pattern.name}</b><span>{tab==='arrange'?candidate.project.sections.length+' sections':candidate.pattern.hits.length+' events'}</span></div>}
+  <div className="part-actions"><button disabled={busy||tab==='expression'&&!acoustic.length} onClick={()=>void preview()}>{busy?'Preparing…':'▶ Preview result'}</button><button onClick={()=>{counter.current++;onStop();setBusy(false)}}>■ Stop</button><button className="primary" disabled={busy||tab==='expression'&&!acoustic.length} onClick={apply}>{tab==='arrange'?'Apply transitions':tab==='expression'?'Apply expression':'Apply harmony'}</button></div>
+ </div>
+}

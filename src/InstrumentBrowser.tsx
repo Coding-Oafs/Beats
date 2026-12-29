@@ -1,9 +1,7 @@
 import {useState} from 'react';
 import {type Catalog,type Project} from './model';
 import {instrumentGroups} from './InstrumentOptions';
-const KEY='beats.instrument-favorites.v1';
-export function loadInstrumentFavorites():string[]{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,200):[]}catch{return []}}
-export function saveInstrumentFavorites(ids:string[]){try{localStorage.setItem(KEY,JSON.stringify(ids.slice(0,200)))}catch{/* In private browsing, keep the session's selection. */}}
+export {loadInstrumentFavorites,saveInstrumentFavorites} from './studio-library';
 export function InstrumentBrowser({c,p,value,onChange,favorites,onFavorite,label}:{c:Catalog;p:Project;value:string;onChange:(id:string)=>void;favorites:string[];onFavorite:(id:string)=>void;label:string}){
  const scope=label==='New layer instrument'?'Layer':'Sound';
  const [query,setQuery]=useState(''),[family,setFamily]=useState('all');

@@ -64,7 +64,7 @@ export function generateSongIdeas(c:Catalog,options:LabOptions,seed:number):Song
   const inst:Record<string,string>={tone:lead,bass,chords,'melody-1':answer};
   project.title=pick(firstNames[options.mood],Math.floor(n/3)+i)+' '+pick(secondNames,n);
   project.bpm=bpm;project.swing=g.swing;project.key=key;project.masterMode='clean';project.exportTail=true;
-  project.tracks=[...project.tracks,makeTrack('melody-1','Counter melody',answer)].map(t=>({...t,asset:inst[t.id]??t.asset,gain:levels[t.id]??.55,pan:pan[t.id]??0,name:t.id==='tone'?'Lead melody':t.name}));
+  project.tracks=[...project.tracks,makeTrack('melody-1','Counter melody',answer)].map(t=>({...t,asset:inst[t.id]??t.asset,gain:levels[t.id]??.55,pan:pan[t.id]??0,...(c.assets[inst[t.id]]?.recorded?{expression:'natural' as const}:{}),name:t.id==='tone'?'Lead melody':t.name}));
   project.patterns=[intro,verse,hook,bridge,outro];project.sections=[intro,verse,hook,verse,bridge,hook,outro].map((p,j)=>({id:uid(),patternId:p.id,name:p.name,repeats:j===2?2:1}));
   return {project,hook,description:['Signature groove','Alternate pocket','Fresh hook'][i],instruments:[lead,chords,bass,answer],groove:g.name};
  });

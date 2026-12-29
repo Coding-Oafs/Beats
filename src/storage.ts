@@ -1,3 +1,4 @@
+import {type StudioLibrary,validateStudioLibrary,mergeStudioLibraries,loadInstrumentFavorites,saveInstrumentFavorites} from './studio-library';
 import {zipSync,unzipSync,strToU8,strFromU8} from 'fflate';
 import {type Project,type Catalog,validateProject,uid,assetIds,assetFiles} from './model';
 import {type PCM,toBuffer,wav,pcm} from './audio';
@@ -30,26 +31,27 @@ export async function checkpoint(saved:Saved,force=false){const old=await listCh
 const STUDIO_LIMIT=80*1024*1024;
 export async function studioBackup(current:Saved,c:Catalog){
  const projects=[current];for(const info of await listProjects()){const saved=await loadProject(info.id);if(saved)projects.push(saved)}
- const samples=await listSamples();
+ const samples=await listSamples();const library=await currentStudioLibrary(c);
  const pcmBytes=projects.reduce((n,s)=>n+Object.values(s.clips).reduce((m,r)=>m+r.data.reduce((z,ch)=>z+ch.byteLength,0),0),0)+samples.reduce((n,s)=>n+s.raw.data.reduce((m,ch)=>m+ch.byteLength,0),0);
  if(pcmBytes>STUDIO_LIMIT||projects.length>64||samples.length>64)throw Error('Studio exceeds the portable backup limit. Export individual projects instead.');
- const files:Record<string,Uint8Array>={},manifest={version:1,projects:[] as string[],samples:[] as {name:string;tags:string;favorite:boolean;created:number;file:string}[],hashes:{} as Record<string,string>};let size=0;
+ const files:Record<string,Uint8Array>={},manifest={version:2,library:'library.json',projects:[] as string[],samples:[] as {name:string;tags:string;favorite:boolean;created:number;file:string}[],hashes:{} as Record<string,string>};let size=0;
  for(const [i,s] of projects.entries()){const name='project-'+i+'.beats';const raw=await backup(s.project,new Map(Object.entries(s.clips)),c);size+=raw.byteLength;if(size>STUDIO_LIMIT)throw Error('Studio archive is too large. Export individual projects.');files[name]=raw;manifest.projects.push(name);manifest.hashes[name]=await sha(raw)}
  for(const [i,s] of samples.entries()){const name='sample-'+i+'.wav';const raw=wav(s.raw);size+=raw.byteLength;if(size>STUDIO_LIMIT)throw Error('Studio archive is too large. Export individual projects.');files[name]=raw;manifest.samples.push({name:s.name,tags:s.tags,favorite:s.favorite,created:s.created,file:name});manifest.hashes[name]=await sha(raw)}
- files['studio.json']=strToU8(JSON.stringify(manifest));return zipSync(files,{level:0})
+ const libraryData=strToU8(JSON.stringify(library));size+=libraryData.byteLength;if(size>STUDIO_LIMIT)throw Error('Studio archive is too large. Export the reusable library separately.');files['library.json']=libraryData;manifest.hashes['library.json']=await sha(libraryData);files['studio.json']=strToU8(JSON.stringify(manifest));return zipSync(files,{level:0})
 }
 export async function restoreStudio(file:File,c:Catalog,ctx:AudioContext){
  if(file.size>STUDIO_LIMIT)throw Error('Studio backup exceeds 80 MiB');let size=0;
- const files=unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:f=>{size+=f.originalSize;if(size>STUDIO_LIMIT+1024*1024||!(/^(studio\.json|project-\d+\.beats|sample-\d+\.wav)$/.test(f.name)))throw Error('Invalid studio archive');return true}});
- const meta=JSON.parse(strFromU8(files['studio.json']||new Uint8Array()));if(meta.version!==1||!Array.isArray(meta.projects)||meta.projects.length>64||!Array.isArray(meta.samples)||meta.samples.length>64)throw Error('Unsupported studio backup');const names=[...meta.projects,...meta.samples.map((s:{file:string})=>s.file)];if(new Set(names).size!==names.length||names.length!==Object.keys(files).length-1)throw Error('Invalid backup manifest');
+ const files=unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:f=>{size+=f.originalSize;if(size>STUDIO_LIMIT+1024*1024||!(/^(studio\.json|library\.json|project-\d+\.beats|sample-\d+\.wav)$/.test(f.name)))throw Error('Invalid studio archive');return true}});
+ const meta=JSON.parse(strFromU8(files['studio.json']||new Uint8Array()));if(![1,2].includes(meta.version)||meta.version===2&&meta.library!=='library.json'||!Array.isArray(meta.projects)||meta.projects.length>64||!Array.isArray(meta.samples)||meta.samples.length>64)throw Error('Unsupported studio backup');const names=[...meta.projects,...meta.samples.map((s:{file:string})=>s.file),...(meta.version===2?['library.json']:[])];if(new Set(names).size!==names.length||names.length!==Object.keys(files).length-1)throw Error('Invalid backup manifest');
  const projects:Saved[]=[],samples:PersonalSample[]=[];let pcmSize=0;
  const addPCM=(a:PCM)=>{pcmSize+=a.data.reduce((n,x)=>n+x.byteLength,0);if(pcmSize>STUDIO_LIMIT)throw Error('Decoded studio exceeds the memory budget')};
  for(const name of names){if(!files[name]||await sha(files[name])!==meta.hashes?.[name])throw Error('Corrupt studio backup')}
  for(const name of meta.projects){if(typeof name!=='string'||!/^project-\d+\.beats$/.test(name))throw Error('Invalid project entry');const restored=await restore(new File([new Uint8Array(files[name])],name),c,ctx);Object.values(Object.fromEntries(restored.clips)).forEach(addPCM);projects.push({project:restored.project,clips:Object.fromEntries(restored.clips)})}
  for(const s of meta.samples){if(typeof s.name!=='string'||s.name.length>64||typeof s.tags!=='string'||s.tags.length>128||typeof s.favorite!=='boolean'||!/^sample-\d+\.wav$/.test(s.file))throw Error('Invalid personal sample');const bytes=files[s.file],v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);if(bytes.length<44)throw Error('Invalid sample WAV');const rate=v.getUint32(24,true),channels=v.getUint16(22,true);if(rate<8000||rate>192000||![1,2].includes(channels)||bytes.length>44+rate*30*channels*2)throw Error('Invalid sample length');const off=new OfflineAudioContext(channels,1,rate),raw=pcm(await off.decodeAudioData(new Uint8Array(bytes).buffer));addPCM(raw);samples.push({id:uid(),name:s.name,tags:s.tags,favorite:s.favorite,created:Number(s.created)||Date.now(),raw})}
+ const library=meta.version===2?validateStudioLibrary(JSON.parse(strFromU8(files['library.json'])),c):{version:1 as const,parts:[],favorites:[]};const merged=mergeStudioLibraries(await currentStudioLibrary(c),library);
  const existing=await listSamples();if(existing.length+samples.length>64||existing.reduce((n,s)=>n+s.raw.data.reduce((m,ch)=>m+ch.byteLength,0),0)+samples.reduce((n,s)=>n+s.raw.data.reduce((m,ch)=>m+ch.byteLength,0),0)>96*1024*1024)throw Error('Not enough room in your personal sample library');
  // Atomic additive restore: no current project, previous revision or existing sample is replaced.
- const db=await open();await new Promise<void>((res,rej)=>{const t=db.transaction('projects','readwrite'),store=t.objectStore('projects');for(const s of projects){store.put(s,'project:'+s.project.id);store.put(projectInfo(s.project),'info:'+s.project.id)}for(const s of samples)store.put(s,'sample:'+s.id);t.oncomplete=()=>{db.close();res()};t.onerror=t.onabort=()=>{db.close();rej(t.error)}});return {projects:projects.length,samples:samples.length}
+ const db=await open();await new Promise<void>((res,rej)=>{const t=db.transaction('projects','readwrite'),store=t.objectStore('projects');const count=store.count(IDBKeyRange.bound('shared-part:','shared-part:\uffff'));count.onsuccess=()=>{if(count.result+merged.added.length>64){t.abort();return}for(const s of projects){store.put(s,'project:'+s.project.id);store.put(projectInfo(s.project),'info:'+s.project.id)}for(const s of samples)store.put(s,'sample:'+s.id);for(const part of merged.added)store.put(part,'shared-part:'+part.id)};t.oncomplete=()=>{db.close();res()};t.onerror=t.onabort=()=>{db.close();rej(t.error)}});const favoritesSaved=saveInstrumentFavorites(merged.favorites);return {projects:projects.length,samples:samples.length,parts:merged.added.length,favorites:favoritesSaved?merged.addedFavorites:0,favoritesSaved}
 }
 
 // Reusable MIDI-style parts, independent of project recordings and project slots.
@@ -62,4 +64,22 @@ export async function saveSharedPart(part:import('./part-patterns').SavedPart){
 }
 export async function removeSharedPart(id:string){
  const db=await open();return new Promise<void>((resolve,reject)=>{const t=db.transaction('projects','readwrite');t.objectStore('projects').delete('shared-part:'+id);t.oncomplete=()=>{db.close();resolve()};t.onerror=t.onabort=()=>{db.close();reject(t.error)}});
+}
+
+
+export async function currentStudioLibrary(c:Catalog):Promise<StudioLibrary>{
+ return {version:1,parts:await listSharedParts(),favorites:loadInstrumentFavorites().filter(id=>Object.hasOwn(c.assets,id)&&c.assets[id].kind==='tones')};
+}
+export async function libraryBackup(c:Catalog){
+ const bytes=strToU8(JSON.stringify(await currentStudioLibrary(c)));
+ return zipSync({'library.json':bytes,'sha256.txt':strToU8(await sha(bytes))},{level:1});
+}
+export async function restoreLibrary(file:File,c:Catalog){
+ const limit=12*1024*1024;if(file.size>limit)throw Error('Reusable library backup exceeds 12 MiB');
+ let size=0;const files=unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:f=>{size+=f.originalSize;if(size>limit||!['library.json','sha256.txt'].includes(f.name))throw Error('Invalid reusable library archive');return true}});
+ if(!files['library.json']||!files['sha256.txt']||await sha(files['library.json'])!==strFromU8(files['sha256.txt']))throw Error('Corrupt reusable library backup');
+ const merged=mergeStudioLibraries(await currentStudioLibrary(c),validateStudioLibrary(JSON.parse(strFromU8(files['library.json'])),c));
+ const db=await open();await new Promise<void>((resolve,reject)=>{const t=db.transaction('projects','readwrite'),store=t.objectStore('projects'),count=store.count(IDBKeyRange.bound('shared-part:','shared-part:\uffff'));count.onsuccess=()=>{if(count.result+merged.added.length>64){t.abort();return}for(const part of merged.added)store.put(part,'shared-part:'+part.id)};t.oncomplete=()=>{db.close();resolve()};t.onerror=t.onabort=()=>{db.close();reject(t.error||Error('Reusable library is full'))}});
+ const favoritesSaved=saveInstrumentFavorites(merged.favorites);
+ return {parts:merged.added.length,favorites:favoritesSaved?merged.addedFavorites:0,favoritesSaved};
 }
