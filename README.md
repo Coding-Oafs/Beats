@@ -6,11 +6,20 @@ A small, local-first pocket studio for beats, song arrangements and sampling.
 
 Node 24. `npm ci`, `npm run dev`. Production: `npm run build`, `npm run preview`. Serve over HTTPS for microphone capture and installation (localhost works for development).
 
+## v0.10 — Expressive songwriting studio
+- **Song assistant → Expression** (also in Mixer): recorded tones get velocity-sensitive timbre, shaped attacks and releases, plus natural, soft-connected, detached and accented envelopes. Humanize the selected acoustic tracks' note timing and dynamics; effects are modeled on the existing acoustic recordings, not a new set of recorded articulations.
+- **Song assistant → Harmony** (also in Compose): adapt pitched note rhythms to any of ten progressions or generate a new bass/chord foundation. Add a separate, chord-tone response layer; preview and keep the original pattern as a separate variation or apply with Undo. Existing drums, sampled clips and loops are untouched.
+- **Song assistant → Arrangement**: add tailored drum fills, builds with instrument lifts and breakdown turnarounds before section changes, with unchanged total song duration, archived original sections and independent transition patterns. If a song has fewer than two sections, build a short arrangement first. Manual Timeline data is not changed.
+- **Sample → Make a song from this sample**: analyze a local selection for approximate BPM and pitch/key, choose the groove and melodic palette, adjust root/tempo/fit, and audition an original 32-bar song with the user's recording pitch-locked in the arrangement. Choose sample-forward, fuller or drums-only accompaniment. Creates a new local project, leaving the previous one intact. No music streaming or uploads.
+- **Project → Move or back up the whole studio**: studio archive v2 includes shared parts and favorites; restore supports v1 and v2. A separate, small checksummed reusable-library archive transfers note phrases and favorite built-in instruments without recordings or projects. Identical phrases are skipped and favorite IDs are merged. Capacity and validation checks protect existing content.
+
+See [v0.10 development plan](docs/V0.10_DEVELOPMENT_PLAN.md) for testing and limitations. All features retain the existing purple/orange theme, offline PWA, one audio clock and local storage.
+
 ## v0.9 — Song Lab and reusable studio tools
 
 - **Song Lab**: choose one of 24 genre grooves, a traditional/hybrid/electronic melodic palette, major/minor mood, energy, optional root and tempo. Compare three original, four-bar chorus previews; keep one as a separate, editable 32-bar song with intro, verse, chorus, break and outro, bass, chords, lead and independent counter-melody. The selected song is saved atomically without replacing the previous project. Ideas are rule-based composition, not Spotify-derived or AI recordings; harmonic changes and arrangements can be edited in the normal tools.
 - **Mix & match parts**: searchable instrument families, preview a new layer before adding it, and favorite built-in instruments across projects. The existing sound menus and acoustic recording credits remain available.
-- **Reusable parts**: a new device-wide library of up to 64 editable phrases or drum parts, available across projects with key/length matching. The original project-local saved parts remain unchanged. Device-wide favorites and reusable parts are not included in project or studio backups; save important reusable phrases into a project before backing up.
+- **Reusable parts**: a new device-wide library of up to 64 editable phrases or drum parts, available across projects with key/length matching. The original project-local saved parts remain unchanged. In v0.9 these were excluded from backups; v0.10 adds studio and standalone reusable-library exports.
 - **Mixer → Quick layer mix**: volume, mute and solo for pitched layers in one view; switch to all tracks or jump into detailed track tools. No new audio assets, subscriptions, accounts or server calls. Once the offline cache is ready, all new workflows can run offline.
 
 See [the development plan](docs/V0.9_DEVELOPMENT_PLAN.md) for priorities, implementation decisions, tests and future work.

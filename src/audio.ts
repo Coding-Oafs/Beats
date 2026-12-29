@@ -1,3 +1,4 @@
+import {acousticEnvelope} from './song-assistant';
 import {arrangement,audible,stepTime,soundFor,assetIds,nearestZone,type Catalog,type Project,type Hit,type Pad,type Pattern} from './model';
 import {stretchSupported} from './dsp';
 import {EffectsRack,hasEffects} from './effects';
@@ -157,11 +158,12 @@ export class Engine{
    const period=1/(440*2**(((a.rootMidi??60)-69)/12));const start=Math.ceil(Math.min(.12,b.duration*.22)/period)*period,end=Math.floor(Math.min(.36,b.duration*.72)/period)*period;
    if(end>start+period*2){src.loop=true;src.loopStart=start;src.loopEnd=end;natural=intended}
   }
-  const limit=intended??(maxSteps!==undefined&&(a?.kind==='loops'||h.fitSteps)?maxSteps*15/p.bpm:natural),duration=Math.min(natural,limit),fade=Math.min(zone?.loopEnd!==undefined?.018:.005,duration/2),level=t.gain*h.velocity*(pad?.gain??1);
+  const limit=intended??(maxSteps!==undefined&&(a?.kind==='loops'||h.fitSteps)?maxSteps*15/p.bpm:natural),originalDuration=Math.min(natural,limit),expression=zone&&t.expression?acousticEnvelope(t.expression,h.velocity,originalDuration,this.catalog.assets[asset]?.family):undefined,duration=expression?.duration??originalDuration,fade=Math.min(zone?.loopEnd!==undefined?.018:.005,duration/2),level=t.gain*h.velocity*(pad?.gain??1)*(expression?.level??1);
   if(duration<=0)return;
   if(synth){const attack=Math.min(synth.attack,duration*.4),release=Math.min(synth.release,duration*.4),decay=Math.min(synth.decay,Math.max(0,duration-attack-release));gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+attack);gain.gain.linearRampToValueAtTime(level*synth.sustain,when+attack+decay);gain.gain.setValueAtTime(level*synth.sustain,when+duration-release);gain.gain.linearRampToValueAtTime(0,when+duration)}
+  else if(expression){gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+expression.attack);gain.gain.linearRampToValueAtTime(level*expression.sustain,when+duration-expression.release);gain.gain.linearRampToValueAtTime(0,when+duration)}
   else {gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(level,when+fade);gain.gain.setValueAtTime(level,when+duration-fade);gain.gain.linearRampToValueAtTime(0,when+duration)}
-  pan.pan.value=t.pan;filter.type='lowpass';filter.frequency.value=t.cutoff;let output=bus;if(hasEffects(t)){
+  pan.pan.value=t.pan;filter.type='lowpass';filter.frequency.value=Math.min(t.cutoff,expression?.cutoff??t.cutoff);let output=bus;if(hasEffects(t)){
    if(live&&!this.rack)this.rack=new EffectsRack(ctx,bus);
    output=(rack||(live?this.rack:undefined))?.input(t,p.bpm,when)??bus;
   }
